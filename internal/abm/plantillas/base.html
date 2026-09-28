@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Titulo}} · Singularity ABM</title>
+<style>
+  :root { --tinta:#1d2430; --suave:#5b6474; --linea:#d9dee6; --fondo:#f6f7f9; --acento:#2f5bd3; --ok:#1d7a4a; --mal:#b3261e; --borrador:#8a6d00; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--tinta); background:var(--fondo); }
+  header { background:#fff; border-bottom:1px solid var(--linea); padding:.7rem 1.2rem; display:flex; gap:1.2rem; align-items:center; flex-wrap:wrap; }
+  header b { font-size:1.05rem; } header a { color:var(--tinta); text-decoration:none; } header .der { margin-left:auto; color:var(--suave); font-size:.85rem; display:flex; gap:.8rem; align-items:center; }
+  main { max-width:1100px; margin:1.2rem auto; padding:0 1rem; }
+  h1 { font-size:1.35rem; margin:.2rem 0 1rem; } h2 { font-size:1.05rem; margin:1.6rem 0 .6rem; }
+  .tarjeta { background:#fff; border:1px solid var(--linea); border-radius:8px; padding:1rem 1.1rem; margin-bottom:1rem; }
+  table { width:100%; border-collapse:collapse; background:#fff; } th, td { text-align:left; padding:.5rem .6rem; border-bottom:1px solid var(--linea); vertical-align:top; }
+  th { font-size:.8rem; text-transform:uppercase; letter-spacing:.03em; color:var(--suave); font-weight:600; }
+  .tabla { overflow-x:auto; border:1px solid var(--linea); border-radius:8px; }
+  label { display:block; font-weight:600; font-size:.88rem; margin-bottom:.2rem; }
+  .ayuda { color:var(--suave); font-size:.8rem; font-weight:400; }
+  input[type=text], input[type=password], input[type=number], select, textarea { width:100%; padding:.45rem .55rem; border:1px solid var(--linea); border-radius:6px; font:inherit; background:#fff; }
+  textarea { font-family:ui-monospace, Menlo, monospace; font-size:.85rem; min-height:8rem; }
+  .rejilla { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:.9rem 1rem; }
+  .fila { display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; }
+  button, .boton { display:inline-block; padding:.45rem .9rem; border-radius:6px; border:1px solid var(--acento); background:var(--acento); color:#fff; font:inherit; cursor:pointer; text-decoration:none; }
+  .secundario { background:#fff; color:var(--acento); } .peligro { background:#fff; color:var(--mal); border-color:var(--mal); }
+  .aviso, .error { padding:.6rem .8rem; border-radius:6px; margin-bottom:1rem; }
+  .aviso { background:#e7f5ec; color:var(--ok); } .error { background:#fdecea; color:var(--mal); }
+  .estado { font-size:.75rem; font-weight:700; padding:.1rem .45rem; border-radius:999px; }
+  .PUBLICADO { background:#e7f5ec; color:var(--ok); } .BORRADOR { background:#fff6d6; color:var(--borrador); }
+  code { font-family:ui-monospace, Menlo, monospace; font-size:.85rem; }
+  details summary { cursor:pointer; color:var(--suave); margin:.6rem 0; }
+  .param td input, .param td select { min-width:6rem; }
+</style>
+</head>
+<body>
+{{if .Version}}<header>
+  <b>Singularity · ABM</b>
+  <a href="/fuentes">Fuentes</a>
+  <span class="der">Versión del catálogo: <code>{{.Version}}</code>
+    <form method="post" action="/salir"><button class="secundario" type="submit">Salir</button></form>
+  </span>
+</header>{{end}}
+<main>
+  {{if .Aviso}}<div class="aviso" role="status">{{.Aviso}}</div>{{end}}
+  {{if .Error}}<div class="error" role="alert">{{.Error}}</div>{{end}}
+  {{template "cuerpo" .}}
+</main>
+</body>
+</html>

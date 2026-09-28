@@ -1,0 +1,67 @@
+package postgres
+
+import (
+	"strconv"
+
+	"errors"
+	"singularity/internal/abm"
+	"testing"
+
+	"singularity/internal/contrato"
+)
+
+func TestTraducirSQLState(t *testing.T) {
+	c := errors.New("x")
+	if e := traducirSQLState("P0001", "  Saldo insuficiente ", c); e.Estado != 400 || e.Detalles != "Saldo insuficiente" {
+		t.Errorf("P0001: %+v", e)
+	}
+	if e := traducirSQLState("23505", "duplicate key value violates unique constraint \"pk\"", c); e.Estado != 502 || e.Detalles != "" {
+		t.Errorf("otro: %+v", e)
+	}
+	if e := traducirSQLState("57014", "canceling statement", c); e.Codigo != contrato.TiempoAgotado {
+		t.Errorf("57014: %+v", e)
+	}
+}
+
+func TestSentenciaSinConcatenarValores(t *testing.T) {
+	c := &Conector{cfg: &config{}}
+	c.cfg.Retorno.SalidaCodigo, c.cfg.Retorno.SalidaCabeceras, c.cfg.Retorno.SalidaRespuesta = "codigo_http", "cabeceras", "respuesta"
+	sql, vals, err := c.sentencia("fuente.f", FormaTerna, []contrato.Parametro{
+		{NombreDestino: "p_a", Destino: contrato.DestinoParamDB, Valor: contrato.Cadena("'); DROP TABLE x; --")},
+		{NombreDestino: "p_b", Destino: contrato.DestinoParamDB, Valor: contrato.Decimal("1.50")},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if sql != "SELECT codigo_http, cabeceras::text, respuesta::text FROM fuente.f(p_a => $1, p_b => $2)" || vals[1] != "1.50" {
+		t.Errorf("%s %v", sql, vals)
+	}
+	for _, malo := range [][2]string{{"fuente.f; drop", "p"}, {"a.b.c", "p"}, {"fuente.f", "p => 1); --"}} {
+		if _, _, err := c.sentencia(malo[0], FormaTerna, []contrato.Parametro{{NombreDestino: malo[1], Destino: contrato.DestinoParamDB, Valor: contrato.Cadena("v")}}); err == nil {
+			t.Errorf("aceptado: %v", malo)
+		}
+	}
+}
+
+func TestValidarServicio(t *testing.T) {
+	c := &Conector{}
+	if err := c.ValidarServicio(contrato.ServicioDeclarado{Operacion: "fuente.f", FormaRetorno: FormaJSONClob}); err != nil {
+		t.Error(err)
+	}
+	for _, s := range []contrato.ServicioDeclarado{
+		{Operacion: "fuente.f", FormaRetorno: "OBJETO"},
+		{Operacion: "fuente.f", FormaRetorno: FormaTerna, Wildcard: true},
+		{Operacion: "fuente.f", FormaRetorno: FormaTerna, Parametros: []contrato.ParametroDeclarado{{NombreDestino: "a", Destino: contrato.DestinoHeader}}},
+	} {
+		if err := c.ValidarServicio(s); err == nil {
+			t.Errorf("aceptado: %+v", s)
+		}
+	}
+}
+
+// Los defectos que muestra el ABM deben ser los que aplica este conector.
+func TestDefectosCoincidenConABM(t *testing.T) {
+	if d := abm.DefectosDe(Tipo); d["pool.max_abiertas"] != strconv.Itoa(DefectoMaxAbiertas) {
+		t.Errorf("ABM muestra max_abiertas = %q; el conector aplica %d", d["pool.max_abiertas"], DefectoMaxAbiertas)
+	}
+}

@@ -1,0 +1,62 @@
+{{define "cuerpo"}}
+{{$f := .Fuente}}{{$v := .Valores}}
+<p><a href="/fuentes">← Fuentes</a></p>
+<div class="fila" style="justify-content:space-between">
+  <h1>{{if .Nuevo}}Nueva fuente <code>{{$f.Tipo}}</code>{{else}}{{$f.Nombre}} <code>{{$f.Tipo}}</code> <span class="estado {{$f.Estado}}">{{$f.Estado}}</span>{{end}}</h1>
+  {{if not .Nuevo}}<div class="fila">
+    {{if eq $f.Estado "BORRADOR"}}<form method="post" action="/fuentes/{{$f.ID}}/publicar"><button type="submit">Publicar</button></form>
+    {{else}}<a class="boton peligro" href="/fuentes/{{$f.ID}}/despublicar">Despublicar…</a>{{end}}
+  </div>{{end}}
+</div>
+
+<form method="post" action="{{if .Nuevo}}/fuentes{{else}}/fuentes/{{$f.ID}}{{end}}" class="tarjeta">
+  {{if .Nuevo}}<input type="hidden" name="tipo" value="{{$f.Tipo}}">{{end}}
+  <div class="rejilla">
+    <div><label for="nombre">Nombre</label><input type="text" id="nombre" name="nombre" value="{{$f.Nombre}}" required maxlength="100"></div>
+    <div><label for="descripcion">Descripción</label><input type="text" id="descripcion" name="descripcion" value="{{$f.Descripcion}}" maxlength="500"></div>
+  </div>
+  <h2>Conexión</h2>
+  <div class="rejilla">
+  {{range campos $f.Tipo}}
+    <div>
+      <label for="d.{{.Ruta}}">{{.Etiqueta}}{{if .Requerido}} *{{end}}</label>
+      {{if eq .Tipo "opcion"}}
+        {{$act := index $v .Ruta}}
+        <select id="d.{{.Ruta}}" name="d.{{.Ruta}}">{{range .Opciones}}<option value="{{.}}" {{if eq . $act}}selected{{end}}>{{if .}}{{.}}{{else}}(sin especificar){{end}}</option>{{end}}</select>
+      {{else if eq .Tipo "secreto"}}
+        {{$lit := printf "%s.literal" .Ruta}}
+        <input type="text" id="d.{{.Ruta}}" name="d.{{.Ruta}}" value="{{index $v .Ruta}}" placeholder="NOMBRE_DE_VARIABLE" autocomplete="off" spellcheck="false">
+        {{if index $v $lit}}<input type="hidden" name="d.{{$lit}}" value="1"><span class="ayuda" style="color:var(--mal)">Hay un valor literal guardado (no se muestra). Reemplazalo por una referencia.</span>{{end}}
+      {{else}}
+        <input type="{{if eq .Tipo "numero"}}number{{else}}text{{end}}" {{if eq .Tipo "numero"}}min="0"{{end}} id="d.{{.Ruta}}" name="d.{{.Ruta}}" value="{{index $v .Ruta}}" {{if .Defecto}}placeholder="defecto: {{.Defecto}}"{{end}} {{if .Requerido}}required{{end}}>
+      {{end}}
+      {{if .Ayuda}}<span class="ayuda">{{.Ayuda}}</span>{{end}}
+      {{if and .Defecto (ne (index $v .Ruta) .Defecto)}}<span class="ayuda">Por defecto: {{.Defecto}}</span>{{end}}
+    </div>
+  {{end}}
+  </div>
+  <details {{if .Avanzado}}open{{end}}><summary>Avanzado: JSON adicional de <code>detalles_conexion</code> (por ejemplo, <code>retorno</code>)</summary>
+    <textarea name="avanzado" aria-label="JSON adicional">{{.Avanzado}}</textarea>
+    <span class="ayuda">Los campos del formulario prevalecen sobre este JSON. Los secretos van siempre como <code>{"$secreto":"NOMBRE"}</code>.</span>
+  </details>
+  <p><button type="submit">Guardar</button></p>
+</form>
+
+{{if not .Nuevo}}
+<div class="fila" style="justify-content:space-between">
+  <h2>Servicios</h2>
+  <a class="boton" href="/fuentes/{{$f.ID}}/servicios/nuevo">Nuevo servicio</a>
+</div>
+<div class="tabla"><table>
+  <thead><tr><th>Método</th><th>Ruta</th><th>Nombre</th><th>Operación</th><th>Estado</th></tr></thead>
+  <tbody>
+  {{range .Servicios}}
+    <tr><td><code>{{.Metodo}}</code></td><td><a href="/servicios/{{.ID}}"><code>{{.Endpoint}}</code></a></td><td>{{.Nombre}}</td><td><code>{{.Operacion}}</code></td><td><span class="estado {{.Estado}}">{{.Estado}}</span></td></tr>
+  {{else}}
+    <tr><td colspan="5">Sin servicios.</td></tr>
+  {{end}}
+  </tbody>
+</table></div>
+{{if not .Servicios}}<form method="post" action="/fuentes/{{$f.ID}}/eliminar" style="margin-top:1rem"><button class="peligro" type="submit">Eliminar fuente</button></form>{{end}}
+{{end}}
+{{end}}

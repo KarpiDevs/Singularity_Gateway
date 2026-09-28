@@ -1,0 +1,21 @@
+{{define "cuerpo"}}
+<div class="fila" style="justify-content:space-between">
+  <h1>Fuentes</h1>
+  <form method="get" action="/fuentes/nueva" class="fila">
+    <select name="tipo" aria-label="Tipo de la nueva fuente">{{range .Tipos}}<option>{{.}}</option>{{end}}</select>
+    <button type="submit">Nueva fuente</button>
+  </form>
+</div>
+<div class="tabla"><table>
+  <thead><tr><th>Nombre</th><th>Tipo</th><th>Estado</th><th>Servicios</th><th>Descripción</th></tr></thead>
+  <tbody>
+  {{range .Fuentes}}
+    <tr><td><a href="/fuentes/{{.ID}}">{{.Nombre}}</a></td><td><code>{{.Tipo}}</code></td>
+      <td><span class="estado {{.Estado}}">{{.Estado}}</span></td><td>{{.Publicados}} publicados de {{.Servicios}}</td><td>{{.Descripcion}}</td></tr>
+  {{else}}
+    <tr><td colspan="5">Todavía no hay fuentes.</td></tr>
+  {{end}}
+  </tbody>
+</table></div>
+<p class="ayuda">Los cambios se aplican en el gateway en el próximo sondeo (hasta 60 s). Para aplicarlos ya: <code>POST /recarga</code> en el listener administrativo de cada réplica.</p>
+{{end}}

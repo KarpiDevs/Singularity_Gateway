@@ -1,0 +1,13 @@
+{{define "cuerpo"}}
+{{$f := .Fuente}}
+<p><a href="/fuentes/{{$f.ID}}">← {{$f.Nombre}}</a></p>
+<h1>Despublicar {{$f.Nombre}}</h1>
+<form method="post" action="/fuentes/{{$f.ID}}/despublicar" class="tarjeta">
+  {{if .Publicados}}
+  <p>Se despublicarán también, en la misma operación, estos servicios (A36). Sus rutas dejarán de existir en el gateway y responderán <code>404</code>:</p>
+  <ul>{{range .Publicados}}<li><code>{{.Metodo}} {{.Endpoint}}</code> · {{.Nombre}}<input type="hidden" name="servicio" value="{{.ID}}"></li>{{end}}</ul>
+  {{else}}<p>La fuente no tiene servicios publicados.</p>{{end}}
+  <p><label><input type="checkbox" name="confirmo" value="si" required> Confirmo la despublicación{{if .Publicados}} de la fuente y de {{len .Publicados}} servicio(s){{end}}.</label></p>
+  <button class="peligro" type="submit">Despublicar</button>
+</form>
+{{end}}

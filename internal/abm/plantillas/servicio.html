@@ -1,0 +1,75 @@
+{{define "cuerpo"}}
+{{$f := .Fuente}}{{$s := .Servicio}}{{$d := .}}
+<p><a href="/fuentes/{{$f.ID}}">← {{$f.Nombre}}</a></p>
+<div class="fila" style="justify-content:space-between">
+  <h1>{{if .Nuevo}}Nuevo servicio en {{$f.Nombre}}{{else}}{{$s.Nombre}} <span class="estado {{$s.Estado}}">{{$s.Estado}}</span>{{end}}</h1>
+  {{if not .Nuevo}}<div class="fila">
+    <form method="post" action="/servicios/{{$s.ID}}/estado">
+      {{if eq $s.Estado "BORRADOR"}}<input type="hidden" name="estado" value="PUBLICADO"><button type="submit">Publicar</button>
+      {{else}}<input type="hidden" name="estado" value="BORRADOR"><button class="peligro" type="submit">Despublicar</button>{{end}}
+    </form>
+    {{if eq $s.Estado "BORRADOR"}}<form method="post" action="/servicios/{{$s.ID}}/eliminar"><button class="peligro" type="submit">Eliminar</button></form>{{end}}
+  </div>{{end}}
+</div>
+
+<form method="post" action="{{if .Nuevo}}/fuentes/{{$f.ID}}/servicios{{else}}/servicios/{{$s.ID}}{{end}}" class="tarjeta">
+  <div class="rejilla">
+    <div><label for="nombre">Nombre</label><input type="text" id="nombre" name="nombre" value="{{$s.Nombre}}" required maxlength="100"></div>
+    <div><label for="metodo">Método</label><select id="metodo" name="metodo">{{range .Metodos}}<option {{if eq . $s.Metodo}}selected{{end}}>{{.}}</option>{{end}}</select></div>
+    <div><label for="endpoint">Ruta pública</label><input type="text" id="endpoint" name="endpoint" value="{{$s.Endpoint}}" required placeholder="/clientes/{cedula}">
+      <span class="ayuda">Variables entre llaves. {{if eq $f.Tipo "http"}}<code>/**</code> al final para un passthrough.{{end}}</span></div>
+    <div><label for="operacion">Operación</label><input type="text" id="operacion" name="operacion" value="{{$s.Operacion}}" required>
+      <span class="ayuda">{{if eq $f.Tipo "oracle"}}ESQUEMA.PAQUETE.PROCEDIMIENTO{{else if eq $f.Tipo "postgres"}}esquema.funcion{{else if eq $f.Tipo "http"}}Ruta del upstream, con {variables}; termina en <code>/**</code> si la pública es wildcard{{end}}</span></div>
+    {{with formas $f.Tipo}}<div><label for="forma_retorno">Forma de retorno</label>
+      <select id="forma_retorno" name="forma_retorno">{{range .}}<option {{if eq . $s.FormaRetorno}}selected{{end}}>{{.}}</option>{{end}}</select></div>{{end}}
+    <div><label for="cuota_por_minuto">Cuota por minuto</label><input type="number" min="1" id="cuota_por_minuto" name="cuota_por_minuto" value="{{deref $s.CuotaPorMinuto}}" placeholder="sin cuota"><span class="ayuda">Por consumidor y réplica (A34). Vacío: sin cuota</span></div>
+    <div><label for="plazo_ms">Plazo (ms)</label><input type="number" min="1" max="60000" id="plazo_ms" name="plazo_ms" value="{{deref $s.PlazoMs}}" placeholder="defecto: {{defPlazo}}"><span class="ayuda">Por defecto y máximo: {{defPlazo}} ms</span></div>
+    <div><label for="cuerpo_max_bytes">Cuerpo máximo (bytes)</label><input type="number" min="1" id="cuerpo_max_bytes" name="cuerpo_max_bytes" value="{{deref $s.CuerpoMaxBytes}}" placeholder="defecto: {{defCuerpo}}"><span class="ayuda">Por defecto: {{defCuerpo}} bytes (10 MB, A42); solo tiene efecto si es menor</span></div>
+    <div><label for="descripcion">Descripción</label><input type="text" id="descripcion" name="descripcion" value="{{$s.Descripcion}}" maxlength="500"></div>
+  </div>
+  <p><button type="submit">Guardar</button></p>
+</form>
+
+{{if not .Nuevo}}
+<h2>Parámetros</h2>
+<p class="ayuda">Orden en que se validan (A40). Los no declarados se descartan. BODY toma el cuerpo completo (tipo JSON, sin nombre de origen); CONSTANTE declara su valor en «valor por defecto».</p>
+<datalist id="vocab-contexto">{{range .Contexto}}<option value="{{.}}">{{end}}</datalist>
+<div class="tabla"><table class="param">
+  <thead><tr><th>Orden</th><th>Origen</th><th>Nombre de origen</th><th>Destino</th><th>Nombre de destino</th><th>Tipo</th><th>Oblig.</th><th>Valor por defecto</th><th></th></tr></thead>
+  <tbody>
+  {{range .Parametros}}{{$p := .}}
+  <tr>
+    <td colspan="9" style="padding:0">
+    <form method="post" action="/parametros/{{$p.ID}}" style="display:grid;grid-template-columns:4rem 8rem 1fr 7rem 1fr 7.5rem 3rem 1fr auto;gap:.4rem;padding:.4rem .6rem;align-items:center">
+      <input type="hidden" name="servicio" value="{{$s.ID}}">
+      <input type="number" name="orden" value="{{$p.Orden}}" aria-label="Orden">
+      <select name="origen" aria-label="Origen">{{range $d.Origenes}}<option {{if eq . $p.Origen}}selected{{end}}>{{.}}</option>{{end}}</select>
+      <input type="text" name="nombre_origen" value="{{$p.NombreOrigen}}" list="vocab-contexto" aria-label="Nombre de origen">
+      <select name="destino" aria-label="Destino">{{range destinos $f.Tipo}}<option {{if eq . $p.Destino}}selected{{end}}>{{.}}</option>{{end}}</select>
+      <input type="text" name="nombre_destino" value="{{$p.NombreDestino}}" aria-label="Nombre de destino" required>
+      <select name="tipo_dato" aria-label="Tipo">{{range $d.TiposDato}}<option {{if eq . $p.TipoDato}}selected{{end}}>{{.}}</option>{{end}}</select>
+      <input type="checkbox" name="obligatorio" {{if $p.Obligatorio}}checked{{end}} aria-label="Obligatorio">
+      <input type="text" name="valor_defecto" value="{{deref $p.ValorDefecto}}" aria-label="Valor por defecto">
+      <span class="fila"><button class="secundario" type="submit">Guardar</button>
+        <button class="peligro" type="submit" formaction="/parametros/{{$p.ID}}/eliminar">Quitar</button></span>
+    </form>
+    </td>
+  </tr>
+  {{end}}
+  <tr><td colspan="9" style="padding:0;background:#fafbfc">
+    <form method="post" action="/servicios/{{$s.ID}}/parametros" style="display:grid;grid-template-columns:4rem 8rem 1fr 7rem 1fr 7.5rem 3rem 1fr auto;gap:.4rem;padding:.4rem .6rem;align-items:center">
+      <input type="number" name="orden" value="{{.SiguienteOrden}}" aria-label="Orden">
+      <select name="origen" aria-label="Origen">{{range .Origenes}}<option>{{.}}</option>{{end}}</select>
+      <input type="text" name="nombre_origen" list="vocab-contexto" placeholder="nombre en la petición" aria-label="Nombre de origen">
+      <select name="destino" aria-label="Destino">{{range destinos $f.Tipo}}<option>{{.}}</option>{{end}}</select>
+      <input type="text" name="nombre_destino" placeholder="{{if eq $f.Tipo "http"}}nombre en el upstream{{else}}argumento{{end}}" aria-label="Nombre de destino" required>
+      <select name="tipo_dato" aria-label="Tipo">{{range .TiposDato}}<option>{{.}}</option>{{end}}</select>
+      <input type="checkbox" name="obligatorio" aria-label="Obligatorio">
+      <input type="text" name="valor_defecto" aria-label="Valor por defecto">
+      <button type="submit">Agregar</button>
+    </form>
+  </td></tr>
+  </tbody>
+</table></div>
+{{end}}
+{{end}}

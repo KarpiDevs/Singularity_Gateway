@@ -1,0 +1,59 @@
+# Entorno de desarrollo.
+#   docker compose up -d                    -> PostgreSQL de configuración
+#   docker compose --profile oracle up -d   -> además, Oracle Free de pruebas
+#   docker compose --profile gateway up -d  -> además, el gateway desde la imagen
+services:
+  catalogo:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: singularity
+      POSTGRES_PASSWORD: singularity
+      POSTGRES_DB: catalogo
+    ports: ["5432:5432"]
+    volumes: [catalogo-datos:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U singularity -d catalogo"]
+      interval: 2s
+      retries: 30
+
+  oracle:
+    profiles: [oracle]
+    image: gvenzl/oracle-free:23-slim-faststart
+    environment:
+      ORACLE_PASSWORD: singularity
+      APP_USER: fuente
+      APP_USER_PASSWORD: fuente
+    ports: ["1521:1521"]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 5s
+      retries: 60
+
+  # Upstream HTTP de ejemplo para el passthrough (Release 2).
+  upstream:
+    profiles: [upstream]
+    image: nginx:1.27-alpine
+
+  # Administración visual del catálogo: http://localhost:8090
+  abm:
+    profiles: [abm]
+    build: {context: ., target: abm}
+    depends_on:
+      catalogo: {condition: service_healthy}
+    environment:
+      SING_CATALOGO_DSN: postgres://singularity:singularity@catalogo:5432/catalogo?sslmode=disable
+      SING_ABM_CREDENCIAL: dev-abm
+    ports: ["8090:8090"]
+
+  gateway:
+    profiles: [gateway]
+    build: .
+    depends_on:
+      catalogo: {condition: service_healthy}
+    env_file: [dev.env]
+    ports: ["8080:8080"]          # solo el público; el admin (9090) no se publica (A42)
+    volumes: [snapshot:/var/lib/singularity]
+
+volumes:
+  catalogo-datos:
+  snapshot:
