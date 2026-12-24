@@ -43,7 +43,11 @@ function epigrafe(tipo, n, titulo) {
 function imagen(ruta) {
   const datos = fs.readFileSync(ruta);
   const w = datos.readUInt32BE(16), h = datos.readUInt32BE(20);
-  const ancho = Math.round(ANCHO / 15); // DXA → píxeles a 96 ppp
+  // DXA → píxeles a 96 ppp; una imagen vertical (p. ej. un documento escaneado)
+  // se limita en alto para que entre en la página junto con su epígrafe.
+  const altoMax = 760;
+  let ancho = Math.round(ANCHO / 15);
+  if ((ancho * h) / w > altoMax) ancho = Math.round((altoMax * w) / h);
   return new Paragraph({
     alignment: AlignmentType.CENTER, keepNext: true, indent: { left: SANGRIA, firstLine: 0 },
     spacing: { line: 240, before: 240, after: 60 },
