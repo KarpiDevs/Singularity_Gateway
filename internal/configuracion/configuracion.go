@@ -31,6 +31,7 @@ const (
 	VarProporcionTrazas      = "SING_TRAZAS_PROPORCION"
 	VarCuerpoMaxBytes        = "SING_CUERPO_MAX_BYTES"
 	VarRespuestaMaxBytes     = "SING_RESPUESTA_MAX_BYTES"
+	VarCuerposEnVueloMax     = "SING_CUERPOS_EN_VUELO_MAX_BYTES"
 	VarNivelLog              = "SING_LOG_NIVEL"
 	VarTiempoMaxVerificacion = "SING_VERIFICACION_TIEMPO_MAX"
 	VarLimiteCardinalidad    = "SING_METRICAS_LIMITE_CARDINALIDAD"
@@ -67,6 +68,9 @@ type Config struct {
 
 	CuerpoMaxBytes    int64 // A42 §4: 10 MB
 	RespuestaMaxBytes int64 // A42 §4: 32 MB
+	// CuerposEnVueloMax acota la suma de cuerpos entrantes en vuelo (D1):
+	// 64 MB. No puede ser menor que CuerpoMaxBytes.
+	CuerposEnVueloMax int64
 
 	NivelLog string // DEBUG | INFO | WARN | ERROR
 
@@ -94,6 +98,7 @@ const (
 	DefectoProporcionTrazas      = 0.10
 	DefectoCuerpoMaxBytes        = 10 << 20
 	DefectoRespuestaMaxBytes     = 32 << 20
+	DefectoCuerposEnVueloMax     = 64 << 20
 	DefectoNivelLog              = "INFO"
 	DefectoTiempoMaxVerificacion = 10 * time.Second
 	DefectoLimiteCardinalidad    = 2000
@@ -120,6 +125,7 @@ func Cargar(buscar func(string) (string, bool)) (Config, error) {
 		ProporcionTrazas:      l.proporcion(VarProporcionTrazas, DefectoProporcionTrazas),
 		CuerpoMaxBytes:        l.bytes(VarCuerpoMaxBytes, DefectoCuerpoMaxBytes),
 		RespuestaMaxBytes:     l.bytes(VarRespuestaMaxBytes, DefectoRespuestaMaxBytes),
+		CuerposEnVueloMax:     l.bytes(VarCuerposEnVueloMax, DefectoCuerposEnVueloMax),
 		NivelLog:              l.nivel(VarNivelLog, DefectoNivelLog),
 		TiempoMaxVerificacion: l.duracion(VarTiempoMaxVerificacion, DefectoTiempoMaxVerificacion),
 		LimiteCardinalidad:    int(l.bytes(VarLimiteCardinalidad, DefectoLimiteCardinalidad)),
@@ -128,6 +134,12 @@ func Cargar(buscar func(string) (string, bool)) (Config, error) {
 	if c.DireccionPublica != "" && c.DireccionPublica == c.DireccionAdmin {
 		// A42 §3: el listener administrativo va en puerto separado.
 		l.errs = append(l.errs, fmt.Errorf("%s y %s no pueden coincidir", VarDireccionPublica, VarDireccionAdmin))
+	}
+	if c.CuerposEnVueloMax < c.CuerpoMaxBytes {
+		// D1: con un presupuesto menor que el límite de cuerpo, un cuerpo
+		// admitido por A42 no entraría nunca.
+		l.errs = append(l.errs, fmt.Errorf("%s (%d) no puede ser menor que %s (%d)",
+			VarCuerposEnVueloMax, c.CuerposEnVueloMax, VarCuerpoMaxBytes, c.CuerpoMaxBytes))
 	}
 	if err := errors.Join(l.errs...); err != nil {
 		return Config{}, fmt.Errorf("configuración inválida: %w", err)

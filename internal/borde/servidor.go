@@ -2,11 +2,13 @@ package borde
 
 import (
 	"context"
+	"errors"
 	"net/http"
 	"net/netip"
 	"strings"
 	"time"
 
+	"singularity/internal/contrato"
 	"singularity/internal/nucleo/errores"
 	"singularity/internal/nucleo/peticion"
 )
@@ -34,6 +36,8 @@ func NuevoServidor(direccion string, h http.Handler) *http.Server {
 type OpcionesPublico struct {
 	Confiables     []netip.Prefix
 	CuerpoMaxBytes int64
+	// Presupuesto acota la suma de cuerpos en vuelo (D1). nil: sin tope.
+	Presupuesto *Presupuesto
 	// AlCompletar se invoca una vez por petición, después de escribir la
 	// respuesta (A32, condición 1): ahí se emite peticion_completada.
 	AlCompletar func(*peticion.Contexto)
@@ -90,9 +94,26 @@ func Publico(siguiente http.Handler, op OpcionesPublico) http.Handler {
 			}
 			r.Body = http.MaxBytesReader(rw, r.Body, op.CuerpoMaxBytes)
 		}
+		// D1: la reserva se toma antes de leer el cuerpo y se sostiene hasta
+		// el final de la petición, porque el cuerpo (y sus copias hacia el
+		// driver) vive mientras dura la delegación. Sin lugar: 503 SATURACION,
+		// el símbolo de A27 para «el gateway no admite más trabajo ahora».
+		if n := reserva(r.ContentLength, op.CuerpoMaxBytes); n > 0 && op.Presupuesto != nil {
+			if !op.Presupuesto.Reservar(n) {
+				e := contrato.ErrSaturacion(errPresupuesto)
+				p.Codigo, p.Error = e.Codigo, e
+				rw.Header().Set("Connection", "close") // no se drena un cuerpo que no se va a leer
+				errores.Escribir(rw, e, 0)
+				return
+			}
+			defer op.Presupuesto.Liberar(n)
+		}
 		siguiente.ServeHTTP(rw, r.WithContext(peticion.Con(ctx, p)))
 	})
 }
+
+// errPresupuesto es la causa del rechazo por D1. Va al log, no al consumidor.
+var errPresupuesto = errors.New("presupuesto de cuerpos en vuelo agotado (D1)")
 
 // Registrador captura el código y los bytes escritos.
 type Registrador struct {

@@ -3,3 +3,6 @@
 *.test
 *.out
 docs/
+# Variables locales de desarrollo y clave privada de prueba: no se versionan.
+dev.env
+herramientas/tokens/prueba/clave_privada.pem

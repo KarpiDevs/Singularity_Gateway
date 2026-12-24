@@ -51,8 +51,8 @@ func TestMigrarBaseVaciaEIdempotente(t *testing.T) {
 	if err := conn.QueryRow(ctx, `SELECT version FROM sing_catalogo_version`).Scan(&version); err != nil {
 		t.Fatal(err)
 	}
-	if version != 2 {
-		t.Errorf("version = %d; cada semilla (dos) la incrementa una vez (A44 §3)", version)
+	if version != 3 {
+		t.Errorf("version = %d; cada semilla (tres) la incrementa una vez (A44 §3)", version)
 	}
 }
 

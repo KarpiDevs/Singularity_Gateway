@@ -169,8 +169,12 @@ func (g *Gestor) inicializar(ctx context.Context, f *snapshot.Fuente, version in
 	detalles, _, err := snapshot.ResolverSecretos(f.Detalles, g.secretos)
 	if err != nil {
 		var noRes snapshot.ErrSecretoNoResuelto
-		if errors.As(err, &noRes) {
+		var fuera snapshot.ErrSecretoFueraDeEspacio
+		switch {
+		case errors.As(err, &noRes):
 			r.referencia = noRes.Referencia
+		case errors.As(err, &fuera):
+			r.referencia = fuera.Referencia
 		}
 		r.err, r.clase = err, ClaseConstruccion
 		r.inst = nuevaInstancia(nil)
@@ -438,7 +442,9 @@ func (c *Conjunto) Tomar(id int64) (*Instancia, error) {
 
 // RegistrarResultado aplica A41: tres fallas consecutivas de adquisición
 // (FUENTE_NO_DISPONIBLE) degradan la fuente; las fallas de ejecución no
-// alteran el estado —el motor respondió— y restablecen la racha.
+// alteran el estado —el motor respondió— y restablecen la racha. D2: la
+// pérdida de una conexión ya adquirida (502 con ConexionPerdida) cuenta
+// como falla de conexión aunque no cambie el código de respuesta.
 func (c *Conjunto) RegistrarResultado(id int64, err error) {
 	r := c.ranuras[id]
 	if r == nil {
@@ -448,7 +454,7 @@ func (c *Conjunto) RegistrarResultado(id int64, err error) {
 	var eg *contrato.ErrorGateway
 	errors.As(err, &eg)
 	switch {
-	case eg != nil && eg.Codigo == contrato.FuenteNoDisponible:
+	case eg != nil && (eg.Codigo == contrato.FuenteNoDisponible || eg.ConexionPerdida):
 		e.mu.Lock()
 		e.fallasConexion++
 		degradar := e.fallasConexion >= FallasConexionParaDegradar && e.Estado().Sirve()

@@ -130,14 +130,14 @@ func TestFlujoCompletoYSnapshot(t *testing.T) {
 	v0 := e.version(t)
 
 	c, body, ruta := e.post(t, "/fuentes", url.Values{"tipo": {"oracle"}, "nombre": {"ora-abm"},
-		"d.conexion.cadena": {"db:1521/FREEPDB1"}, "d.conexion.usuario": {"fuente"}, "d.conexion.clave": {"ORA_ABM_CLAVE"},
+		"d.conexion.cadena": {"db:1521/FREEPDB1"}, "d.conexion.usuario": {"fuente"}, "d.conexion.clave": {"SING_SECRETO_ORA_ABM_CLAVE"},
 		"d.pool.max_abiertas": {"8"}, "d.modo_invocacion": {"direct"}, "avanzado": {`{"retorno":{"salida_codigo":"P_COD"}}`}})
 	if c != 200 || !strings.HasPrefix(ruta, "/fuentes/") || !strings.Contains(body, "Fuente guardada") {
 		t.Fatalf("alta de fuente: %d %s", c, ruta)
 	}
 	fuente := strings.TrimPrefix(ruta, "/fuentes/")
 	det := e.escalar(t, `SELECT detalles_conexion::text FROM sing_fuentes_servicios WHERE nombre = 'ora-abm'`)
-	for _, quiero := range []string{`"clave":{"$secreto":"ORA_ABM_CLAVE"}`, `"max_abiertas":8`, `"salida_codigo":"P_COD"`, `"cadena":"db:1521/FREEPDB1"`} {
+	for _, quiero := range []string{`"clave":{"$secreto":"SING_SECRETO_ORA_ABM_CLAVE"}`, `"max_abiertas":8`, `"salida_codigo":"P_COD"`, `"cadena":"db:1521/FREEPDB1"`} {
 		if !strings.Contains(det, quiero) {
 			t.Errorf("detalles_conexion sin %s: %s", quiero, det)
 		}

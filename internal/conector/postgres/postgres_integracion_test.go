@@ -100,6 +100,32 @@ func TestTraduccion(t *testing.T) {
 	}
 }
 
+// R16: el servidor termina la sesión mientras ejecuta (pg_terminate_backend,
+// 57P01): 502 sin detalle, marcado como conexión perdida.
+func TestSesionTerminadaDuranteLaEjecucion(t *testing.T) {
+	c, dsn := conectar(t, "")
+	adm := pgprueba.Conectar(t, dsn)
+	hecho := make(chan struct{})
+	defer func() { <-hecho }() // la goroutine usa adm: termina antes que el Cleanup
+	go func() {
+		defer close(hecho)
+		for i := 0; i < 50; i++ {
+			time.Sleep(100 * time.Millisecond)
+			var n int
+			_ = adm.QueryRow(context.Background(),
+				`SELECT count(pg_terminate_backend(pid)) FROM pg_stat_activity WHERE query LIKE '%fuente.lento%' AND pid <> pg_backend_pid()`).Scan(&n)
+			if n > 0 {
+				return
+			}
+		}
+	}()
+	_, err, _ := ejecutar(c, "fuente.lento", FormaTerna, p("p_segundos", contrato.Entero(10)))
+	var eg *contrato.ErrorGateway
+	if !errors.As(err, &eg) || eg.Estado != 502 || eg.Codigo != contrato.FalloServicio || eg.Detalles != "" || !eg.ConexionPerdida {
+		t.Fatalf("sesión terminada: %+v (%v)", eg, err)
+	}
+}
+
 // JSON (no jsonb) conserva el cuerpo sin normalizarlo; UTF-8 multibyte > 32 KB.
 func TestJSONClobYCuerpo(t *testing.T) {
 	c, _ := conectar(t, "")

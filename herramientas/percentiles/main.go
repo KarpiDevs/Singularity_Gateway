@@ -18,7 +18,7 @@ func main() {
 	flag.Parse()
 	inf, err := evaluacion.Analizar(os.Stdin, *esperadas)
 	if inf != nil {
-		fmt.Printf("líneas: %d · versiones: %v\n", inf.Lineas, inf.Versiones)
+		fmt.Printf("líneas: %d · versiones: %v · rechazadas en el borde: %d\n", inf.Lineas, inf.Versiones, inf.SinVersion)
 		ids := make([]string, 0, len(inf.Servicios))
 		for id := range inf.Servicios {
 			ids = append(ids, id)

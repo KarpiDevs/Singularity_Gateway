@@ -54,7 +54,7 @@ func catalogo(version int64, escenario string) *snapshot.Catalogo {
 	return &snapshot.Catalogo{
 		VersionCatalogo: version,
 		Fuentes: []snapshot.FuenteFila{{ID: 1, Nombre: "f", Tipo: conectorfalso.Tipo, Estado: "PUBLICADO",
-			Detalles: json.RawMessage(`{"escenario":"` + escenario + `","clave":{"$secreto":"CLAVE_F"}}`)}},
+			Detalles: json.RawMessage(`{"escenario":"` + escenario + `","clave":{"$secreto":"SING_SECRETO_CLAVE_F"}}`)}},
 		Servicios: []snapshot.ServicioFila{{ID: 10, FuenteID: 1, Nombre: "s", Metodo: "GET", Endpoint: "/s/{id}",
 			PatronNormalizado: "/s/{}", Operacion: "op", Estado: "PUBLICADO", PlazoMs: new(int(2000)),
 			Parametros: []snapshot.ParametroFila{{ID: 1, Origen: "PATH", NombreOrigen: "id", NombreDestino: "ID", Destino: "PARAM_DB", TipoDato: "ENTERO", Obligatorio: true}}}},
@@ -75,7 +75,7 @@ func nuevaPrueba(t *testing.T) *prueba {
 		ahora: time.Date(2026, 9, 22, 10, 0, 0, 0, time.UTC)}
 	log := slog.New(slog.NewJSONHandler(p.log, nil))
 	sec := func(n string) (string, bool) {
-		if n == "CLAVE_F" {
+		if n == "SING_SECRETO_CLAVE_F" {
 			return "valor-resuelto-no-persistible", true
 		}
 		return "", false

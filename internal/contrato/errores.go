@@ -67,6 +67,12 @@ type ErrorGateway struct {
 	CodigoNativo string
 	// Causa es el error nativo. Solo va a slog; nunca al consumidor (A5, A26).
 	Causa error
+	// ConexionPerdida marca un 502 por pérdida de una conexión ya adquirida:
+	// el resultado de la operación es incierto (no es 503 ni se reintenta),
+	// pero la falla cuenta para la racha de A41 igual que una adquisición
+	// fallida (D2, Release 3). El núcleo solo lee la marca; quién la fija y
+	// con qué criterio es del conector (A17).
+	ConexionPerdida bool
 }
 
 func (e *ErrorGateway) Error() string {
@@ -141,6 +147,15 @@ func ErrFalloServicioAplicacion(texto, codigoNativo string, causa error) *ErrorG
 func ErrFalloServicio(codigoNativo string, causa error) *ErrorGateway {
 	e := nuevo(FalloServicio, http.StatusBadGateway, "", causa)
 	e.CodigoNativo = codigoNativo
+	return e
+}
+
+// ErrFalloServicioConexion: la conexión ya adquirida se perdió durante la
+// ejecución. 502 sin detalles como ErrFalloServicio, con ConexionPerdida
+// para que alimente la regla de tres fallas (D2).
+func ErrFalloServicioConexion(codigoNativo string, causa error) *ErrorGateway {
+	e := ErrFalloServicio(codigoNativo, causa)
+	e.ConexionPerdida = true
 	return e
 }
 

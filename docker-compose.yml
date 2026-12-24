@@ -2,6 +2,7 @@
 #   docker compose up -d                    -> PostgreSQL de configuración
 #   docker compose --profile oracle up -d   -> además, Oracle Free de pruebas
 #   docker compose --profile gateway up -d  -> además, el gateway desde la imagen
+#   docker compose --profile estres up -d   -> laboratorio de estrés (herramientas/estres)
 services:
   catalogo:
     image: postgres:17
@@ -17,7 +18,7 @@ services:
       retries: 30
 
   oracle:
-    profiles: [oracle]
+    profiles: [oracle, estres, seguridad]
     image: gvenzl/oracle-free:23-slim-faststart
     environment:
       ORACLE_PASSWORD: singularity
@@ -31,7 +32,7 @@ services:
 
   # Upstream HTTP de ejemplo para el passthrough (Release 2).
   upstream:
-    profiles: [upstream]
+    profiles: [upstream, estres, seguridad]
     image: nginx:1.27-alpine
 
   # Administración visual del catálogo: http://localhost:8090
@@ -54,6 +55,133 @@ services:
     ports: ["8080:8080"]          # solo el público; el admin (9090) no se publica (A42)
     volumes: [snapshot:/var/lib/singularity]
 
+  # Laboratorio de estrés (2.3.6). Recursos fijos: los límites que se midan se
+  # reportan contra esta asignación. Catálogo propio (semillas/estres, A44 §3).
+  gateway-estres:
+    profiles: [estres]
+    build: .
+    image: singularity-gateway:estres
+    depends_on:
+      catalogo: {condition: service_healthy}
+      oracle: {condition: service_healthy}
+      upstream: {condition: service_started}
+    env_file: [dev.env]
+    environment:
+      SING_CATALOGO_DSN: postgres://singularity:singularity@catalogo:5432/catalogo_estres?sslmode=disable
+      SING_LOG_NIVEL: INFO
+      # Costo de observar (Fase 11): la proporción se fija desde el host; defecto A33.
+      SING_TRAZAS_PROPORCION: ${SING_TRAZAS_PROPORCION:-0.10}
+      SING_SECRETO_ORACLE_ESTRES_CLAVE: fuente
+      SING_SECRETO_POSTGRES_ESTRES_CLAVE: singularity
+    # GATEWAY_CPUS=1.5 reproduce la cuota de una réplica de api-helios (requests = limits).
+    cpus: ${GATEWAY_CPUS:-2}
+    mem_limit: 512m
+    memswap_limit: 512m
+    volumes: [snapshot-estres:/var/lib/singularity]
+    # Sin puertos publicados: k6 y el muestreo llegan por la red del compose (A42).
+
+  # Lee /metricas del listener administrativo cada 5 s (A29).
+  muestreo:
+    profiles: [estres]
+    image: curlimages/curl:8.10.1
+    depends_on: [gateway-estres]
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        while true; do
+          echo "# t=$$(date +%s)"
+          curl -s -m 4 http://gateway-estres:9090/metricas | grep -E '^(gateway_|http_server_|go_goroutines|go_memstats_(heap_inuse|heap_alloc|sys)_bytes|process_(resident_memory_bytes|cpu_seconds_total|open_fds))'
+          sleep 5
+        done
+
+  k6:
+    profiles: [estres-carga]
+    image: grafana/k6:1.0.0
+    volumes:
+      - ./herramientas/estres/k6:/scripts:ro
+      - ./docs/release3/estres/corridas:/resultados
+
+  # Verificación de seguridad (2.3.5) contra la imagen: catálogo propio
+  # (semillas/seguridad). Los valores secretos son distintivos para poder
+  # buscarlos en logs, endpoints y disco; ninguno es un secreto real.
+  gateway-seguridad:
+    profiles: [seguridad]
+    build: .
+    image: singularity-gateway:estres
+    depends_on:
+      catalogo: {condition: service_healthy}
+      oracle: {condition: service_healthy}
+      upstream: {condition: service_started}
+    env_file: [dev.env]
+    environment:
+      SING_CATALOGO_DSN: postgres://singularity:singularity@catalogo:5432/catalogo_seguridad?sslmode=disable
+      SING_CREDENCIAL_ADMIN: adm-c4e1-SEG-9d07
+      SING_LOG_NIVEL: DEBUG
+      SING_SECRETO_ORACLE_SEG_CLAVE: Ora_7b31_SEG_e2f8
+      SING_SECRETO_POSTGRES_SEG_CLAVE: pg_5ac9_SEG_0d6e
+    volumes: [snapshot-seguridad:/var/lib/singularity]
+
+  # Cliente de la verificación: sin privilegios, en la misma red que el gateway.
+  cliente-seguridad:
+    profiles: [seguridad]
+    image: curlimages/curl:8.10.1
+    entrypoint: ["sleep", "infinity"]
+
+  # Caso de prueba del relevamiento (anteproyecto §2.3.1): el mismo procedimiento
+  # (PKG_ESTRES.CONSULTAR) expuesto por ORDS y por el gateway, contra un Oracle
+  # propio para no tocar el del laboratorio de estrés. Misma cuota de CPU para
+  # los dos (la de una réplica de api-helios). Ver herramientas/ords/.
+  oracle-ords:
+    profiles: [ords]
+    image: gvenzl/oracle-free:23-slim-faststart
+    environment:
+      ORACLE_PASSWORD: singularity
+      APP_USER: fuente
+      APP_USER_PASSWORD: fuente
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 5s
+      retries: 60
+
+  ords:
+    profiles: [ords]
+    image: container-registry.oracle.com/database/ords:26.3.2
+    depends_on:
+      oracle-ords: {condition: service_healthy}
+    environment:
+      DBHOST: oracle-ords
+      DBPORT: "1521"
+      DBSERVICENAME: FREEPDB1
+      ORACLE_PWD: singularity
+      ORACLE_USER_PWD: OrdsPublico_2026
+      # Vacío = heap por defecto de la JVM (25 % del límite). Solo para la
+      # corrida de diagnóstico: ORDS_JVM=-Xmx1536m COMPARADO_CPUS=4.
+      JDK_JAVA_OPTIONS: ${ORDS_JVM:-}
+    cpus: ${COMPARADO_CPUS:-1.5}
+    mem_limit: 2g
+    volumes: [ords-config:/etc/ords/config]
+
+  gateway-ords:
+    profiles: [ords]
+    build: .
+    image: singularity-gateway:estres
+    depends_on:
+      catalogo: {condition: service_healthy}
+      oracle-ords: {condition: service_healthy}
+    env_file: [dev.env]
+    environment:
+      SING_CATALOGO_DSN: postgres://singularity:singularity@catalogo:5432/catalogo_ords?sslmode=disable
+      SING_LOG_NIVEL: INFO
+      SING_SECRETO_ORACLE_ESTRES_CLAVE: fuente
+    cpus: ${COMPARADO_CPUS:-1.5}
+    mem_limit: 512m
+    memswap_limit: 512m
+    volumes: [snapshot-ords:/var/lib/singularity]
+
 volumes:
   catalogo-datos:
   snapshot:
+  snapshot-estres:
+  snapshot-seguridad:
+  snapshot-ords:
+  ords-config:

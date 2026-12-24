@@ -2,6 +2,7 @@ package oracle
 
 import (
 	"context"
+	"database/sql"
 	"database/sql/driver"
 	"errors"
 	"fmt"
@@ -26,6 +27,14 @@ const (
 	rangoAplicacionHasta = 20999
 	oraCancelacion       = 1013
 )
+
+// codigosConexionPerdida son los ORA que indican que la sesión ya adquirida
+// dejó de existir durante la ejecución (D2): fin de canal, contacto perdido,
+// cierre o caída de la instancia, proceso de servidor terminado.
+var codigosConexionPerdida = map[int]bool{
+	28: true, 1012: true, 1033: true, 1034: true, 1089: true, 1092: true,
+	3113: true, 3114: true, 3135: true, 12537: true, 12547: true, 12570: true,
+}
 
 var rePrefijo = regexp.MustCompile(`^ORA-\d{5}:\s*`)
 
@@ -52,8 +61,9 @@ func (c *Conector) TraducirError(err error) *contrato.ErrorGateway {
 	if oe, ok := godror.AsOraErr(err); ok {
 		return traducirCodigo(oe.Code(), oe.Message(), err)
 	}
-	if errors.Is(err, driver.ErrBadConn) {
-		return contrato.ErrFalloServicio("", err) // falla de red durante la ejecución
+	if errors.Is(err, driver.ErrBadConn) || errors.Is(err, sql.ErrConnDone) {
+		// D2: falla de red durante la ejecución; 502, cuenta para la racha.
+		return contrato.ErrFalloServicioConexion("", err)
 	}
 	return contrato.ErrFalloServicio("", err)
 }
@@ -68,6 +78,8 @@ func traducirCodigo(codigo int, mensaje string, causa error) *contrato.ErrorGate
 		// A26: 400 con el texto, recortado su prefijo para no exponer el
 		// número de excepción; se descartan las líneas de pila (ORA-06512).
 		return contrato.ErrFalloServicioAplicacion(recortar(mensaje), nativo, causa)
+	case codigosConexionPerdida[codigo]:
+		return contrato.ErrFalloServicioConexion(nativo, causa)
 	}
 	return contrato.ErrFalloServicio(nativo, causa)
 }

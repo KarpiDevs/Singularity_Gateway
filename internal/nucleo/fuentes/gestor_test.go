@@ -30,7 +30,7 @@ func nuevoLog() (*slog.Logger, *bufLog) {
 	return slog.New(slog.NewJSONHandler(b, nil)), b
 }
 
-var entorno = map[string]string{"CLAVE": "valor-secreto"}
+var entorno = map[string]string{"SING_SECRETO_CLAVE": "valor-secreto"}
 
 func secretos(n string) (string, bool) { v, ok := entorno[n]; return v, ok }
 
@@ -44,7 +44,7 @@ func snap(fs ...snapshot.FuenteFila) *snapshot.Snapshot {
 
 func fuenteFalsa(id int64, escenario string) snapshot.FuenteFila {
 	return snapshot.FuenteFila{ID: id, Nombre: escenario, Tipo: conectorfalso.Tipo, Estado: "PUBLICADO",
-		Detalles: json.RawMessage(`{"escenario":"` + escenario + `","clave":{"$secreto":"CLAVE"}}`)}
+		Detalles: json.RawMessage(`{"escenario":"` + escenario + `","clave":{"$secreto":"SING_SECRETO_CLAVE"}}`)}
 }
 
 func estadoDe(g *Gestor, id int64) InfoFuente {
@@ -65,12 +65,15 @@ func TestInicializacionYEstados(t *testing.T) {
 	s := snap(fuenteFalsa(1, "ini-declarado"), fuenteFalsa(2, "ini-base"), fuenteFalsa(3, "ini-falla"),
 		snapshot.FuenteFila{ID: 4, Nombre: "sin-conector", Tipo: "inexistente", Estado: "PUBLICADO", Detalles: json.RawMessage(`{}`)},
 		snapshot.FuenteFila{ID: 5, Nombre: "sin-secreto", Tipo: conectorfalso.Tipo, Estado: "PUBLICADO",
-			Detalles: json.RawMessage(`{"escenario":"ini-base","clave":{"$secreto":"AUSENTE"}}`)})
+			Detalles: json.RawMessage(`{"escenario":"ini-base","clave":{"$secreto":"SING_SECRETO_AUSENTE"}}`)},
+		// D3: referencia a la configuración del proceso, fuera del espacio.
+		snapshot.FuenteFila{ID: 6, Nombre: "intrusa", Tipo: conectorfalso.Tipo, Estado: "PUBLICADO",
+			Detalles: json.RawMessage(`{"escenario":"ini-base","clave":{"$secreto":"SING_CATALOGO_DSN"}}`)})
 	c := g.Construir(context.Background(), s)
 	g.Activar(c)
 	defer g.Apagar()
 
-	quiero := map[int64]Estado{1: Disponible, 2: NoValidado, 3: NoDisponible, 4: NoDisponible, 5: NoDisponible}
+	quiero := map[int64]Estado{1: Disponible, 2: NoValidado, 3: NoDisponible, 4: NoDisponible, 5: NoDisponible, 6: NoDisponible}
 	for id, e := range quiero {
 		if got := estadoDe(g, id).Estado; got != e {
 			t.Errorf("fuente %d: estado %s, quiero %s (A21)", id, got, e)
@@ -79,10 +82,16 @@ func TestInicializacionYEstados(t *testing.T) {
 	if cl := estadoDe(g, 5).ClaseFallo; cl != ClaseConstruccion {
 		t.Errorf("secreto ausente: clase %q", cl)
 	}
+	if cl := estadoDe(g, 6).ClaseFallo; cl != ClaseConstruccion {
+		t.Errorf("secreto fuera del espacio: clase %q", cl)
+	}
 	// A22: se registra el nombre de la referencia, nunca un valor.
 	salida := buf.String()
-	if !strings.Contains(salida, `"referencia_secreto":"AUSENTE"`) {
+	if !strings.Contains(salida, `"referencia_secreto":"SING_SECRETO_AUSENTE"`) {
 		t.Error("falta la referencia en el evento verificacion_fuente")
+	}
+	if !strings.Contains(salida, `"referencia_secreto":"SING_CATALOGO_DSN"`) {
+		t.Error("falta la referencia fuera del espacio en el evento verificacion_fuente")
 	}
 	if strings.Contains(salida, "valor-secreto") {
 		t.Fatal("un valor de secreto resuelto llegó al log")
@@ -226,6 +235,33 @@ func TestFallasDeConexionConsecutivas(t *testing.T) {
 		synctest.Wait()
 		if e := estadoDe(g, 1); e.Estado != Disponible {
 			t.Fatalf("no se recuperó: %+v", e)
+		}
+	})
+}
+
+// D2: la pérdida de una conexión ya adquirida responde 502 pero cuenta para
+// la racha de A41, mezclada con adquisiciones fallidas.
+func TestConexionPerdidaCuentaParaLaRacha(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		conectorfalso.Nuevo("perdida")
+		log, _ := nuevoLog()
+		g := NuevoGestor(DefectosCore, secretos, log)
+		c := g.Construir(context.Background(), snap(fuenteFalsa(1, "perdida")))
+		g.Activar(c)
+		defer g.Apagar()
+
+		perdida := contrato.ErrFalloServicioConexion("ORA-03135", errors.New("connection lost contact"))
+		if perdida.Estado != 502 || perdida.Codigo != contrato.FalloServicio {
+			t.Fatalf("la pérdida de conexión debe seguir siendo 502 FALLO_SERVICIO: %+v", perdida)
+		}
+		c.RegistrarResultado(1, perdida)
+		c.RegistrarResultado(1, contrato.ErrFuenteNoDisponible(errors.New("ORA-12541")))
+		if e := estadoDe(g, 1); e.Estado != Disponible {
+			t.Fatalf("degradó antes de tres: %+v", e)
+		}
+		c.RegistrarResultado(1, perdida)
+		if e := estadoDe(g, 1); e.Estado != NoDisponible || e.ClaseFallo != ClaseConexion {
+			t.Fatalf("tras tres fallas de conexión: %+v", e)
 		}
 	})
 }

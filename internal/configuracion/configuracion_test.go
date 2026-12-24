@@ -36,6 +36,9 @@ func TestCargarDefectos(t *testing.T) {
 	if c.CuerpoMaxBytes != 10<<20 || c.RespuestaMaxBytes != 32<<20 {
 		t.Errorf("límites = %d/%d (A42)", c.CuerpoMaxBytes, c.RespuestaMaxBytes)
 	}
+	if c.CuerposEnVueloMax != 64<<20 {
+		t.Errorf("cuerpos en vuelo = %d, quiero 64 MB (D1)", c.CuerposEnVueloMax)
+	}
 	if c.ProporcionTrazas != 0.10 {
 		t.Errorf("proporción = %v, quiero 0.10 (A33)", c.ProporcionTrazas)
 	}
@@ -65,11 +68,12 @@ func TestCargarValoresInvalidos(t *testing.T) {
 	m[VarProporcionTrazas] = "1.5"
 	m[VarProxiesConfiables] = "10.0.0.0/8, no-es-ip"
 	m[VarDireccionAdmin] = DefectoDireccionPublica
+	m[VarCuerposEnVueloMax] = "1048576" // D1: menor que el límite de cuerpo (10 MB)
 	_, err := Cargar(entorno(m))
 	if err == nil {
 		t.Fatal("se esperaba error")
 	}
-	for _, v := range []string{VarIntervaloPolling, VarProporcionTrazas, VarProxiesConfiables, VarDireccionAdmin} {
+	for _, v := range []string{VarIntervaloPolling, VarProporcionTrazas, VarProxiesConfiables, VarDireccionAdmin, VarCuerposEnVueloMax} {
 		if !strings.Contains(err.Error(), v) {
 			t.Errorf("el error no menciona %s: %v", v, err)
 		}

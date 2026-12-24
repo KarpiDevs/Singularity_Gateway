@@ -248,6 +248,90 @@ func TestCuerpoExcedidoSinLeer(t *testing.T) {
 	}
 }
 
+// D1: la suma de cuerpos en vuelo está acotada. Con el presupuesto tomado
+// por una petición que todavía no terminó, la siguiente se rechaza con 503
+// SATURACION sin leer su cuerpo; al terminar la primera, se devuelve.
+func TestPresupuestoCuerposEnVuelo(t *testing.T) {
+	c := nuevoCiclo(t)
+	dentro, soltar := make(chan struct{}), make(chan struct{})
+	m := &despacho.Manejador{Vigente: c.Vigente, Procesar: func(w http.ResponseWriter, r *http.Request, p *peticion.Contexto, res despacho.Resuelta) {
+		io.Copy(io.Discard, r.Body)
+		if r.Header.Get("X-Bloquear") != "" {
+			dentro <- struct{}{}
+			<-soltar
+		}
+		w.WriteHeader(http.StatusOK)
+	}}
+	pres := NuevoPresupuesto(1500)
+	var completadas []*peticion.Contexto
+	h := Publico(m, OpcionesPublico{CuerpoMaxBytes: 1000, Presupuesto: pres,
+		AlCompletar: func(p *peticion.Contexto) { completadas = append(completadas, p) }})
+
+	pedir := func(n int, bloquear bool, cl int64) (*httptest.ResponseRecorder, *lectorContado) {
+		cuerpo := &lectorContado{}
+		req := httptest.NewRequest("GET", "/clientes/1/cuentas", io.NopCloser(io.LimitReader(cuerpo, int64(n)))) // GET con cuerpo: la ruta del catálogo de prueba
+		req.ContentLength = cl
+		if bloquear {
+			req.Header.Set("X-Bloquear", "1")
+		}
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, req)
+		return rec, cuerpo
+	}
+
+	hecho := make(chan *httptest.ResponseRecorder)
+	go func() { rec, _ := pedir(900, true, 900); hecho <- rec }()
+	<-dentro
+	if u := pres.Usado(); u != 900 {
+		t.Fatalf("reservado %d, quiero 900", u)
+	}
+	// 900 + 900 > 1500: rechazo sin leer.
+	rec, cuerpo := pedir(900, false, 900)
+	if rec.Code != 503 || !strings.Contains(rec.Body.String(), `"SATURACION"`) {
+		t.Errorf("con el presupuesto tomado: %d %s", rec.Code, rec.Body)
+	}
+	if cuerpo.n.Load() != 0 {
+		t.Errorf("se leyeron %d bytes de un cuerpo rechazado", cuerpo.n.Load())
+	}
+	if rec.Header().Get("X-Request-Id") == "" {
+		t.Error("el rechazo no lleva X-Request-Id (A26)")
+	}
+	// Sin Content-Length (chunked) se reserva el límite de cuerpo: 900 + 1000 > 1500.
+	if rec, _ := pedir(10, false, -1); rec.Code != 503 {
+		t.Errorf("chunked con el presupuesto tomado: %d", rec.Code)
+	}
+	// Una que entra (900 + 500 ≤ 1500) y una sin cuerpo pasan.
+	if rec, _ := pedir(500, false, 500); rec.Code != 200 {
+		t.Errorf("dentro del presupuesto: %d", rec.Code)
+	}
+	if rec, _ := pedir(0, false, 0); rec.Code != 200 {
+		t.Errorf("sin cuerpo: %d", rec.Code)
+	}
+	close(soltar)
+	if rec := <-hecho; rec.Code != 200 {
+		t.Errorf("la primera: %d", rec.Code)
+	}
+	if u := pres.Usado(); u != 0 {
+		t.Errorf("quedaron %d bytes reservados", u)
+	}
+	if rec, _ := pedir(900, false, 900); rec.Code != 200 {
+		t.Errorf("tras liberar: %d", rec.Code)
+	}
+	// A32: una línea por petición, también para los rechazos; con el código.
+	if len(completadas) != 6 {
+		t.Fatalf("completadas = %d, quiero 6", len(completadas))
+	}
+	rechazos := 0
+	for _, p := range completadas {
+		if p.Codigo == "SATURACION" {
+			rechazos++
+		}
+	}
+	if rechazos != 2 {
+		t.Errorf("rechazos registrados = %d, quiero 2", rechazos)
+	}
+}
+
 // --- listener administrativo ---
 
 func admin(t *testing.T, c *ciclo.Ciclo, pprof bool) http.Handler {

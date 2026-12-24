@@ -342,6 +342,41 @@ func TestParametroInvalidoDetalles(t *testing.T) {
 	}
 }
 
+// D4 (IN13): una consulta que no se descompone limpia se rechaza con 400
+// antes de tomar conexión, sin devolver el texto; también en el passthrough.
+func TestConsultaMalFormada(t *testing.T) {
+	e := montar(t, "consulta-mal-formada")
+	tok := e.token("app-demo", "")
+	for _, ruta := range []string{
+		"/clientes/1?monto=1;DROP",
+		"/clientes/1?pagina=2&monto=%zz",
+		"/clientes/1?x=1;y=2", // aunque el par defectuoso no esté declarado
+		"/proxy/algo?a=1;b=2",
+	} {
+		rec := e.pedir("GET", ruta, tok, nil, nil)
+		if rec.Code != 400 {
+			t.Errorf("%s: %d", ruta, rec.Code)
+			continue
+		}
+		if cod, det := cuerpoError(t, rec); cod != "PARAMETRO_INVALIDO" || det != "consulta" {
+			t.Errorf("%s: %s %v", ruta, cod, det)
+		}
+		if strings.Contains(rec.Body.String(), "DROP") {
+			t.Errorf("%s: el texto de la consulta volvió al consumidor", ruta)
+		}
+	}
+	if n := e.esc.Ejecuciones.Load(); n != 0 {
+		t.Errorf("se delegó con una consulta mal formada: %d ejecuciones", n)
+	}
+	// Entorno nuevo: /clientes tiene cuota de 3 por minuto.
+	e = montar(t, "consulta-codificada")
+	if rec := e.pedir("GET", "/clientes/1?monto=1%3BDROP", e.token("app-demo", ""), nil, nil); rec.Code != 400 {
+		t.Errorf("';' codificado: %d (debía fallar la conversión a DECIMAL)", rec.Code)
+	} else if _, det := cuerpoError(t, rec); det != "monto" {
+		t.Errorf("';' codificado: detalles %v, quiero monto", det)
+	}
+}
+
 // Plan: una fuente que devuelve 500 produce 502 ENVELOPE_NO_CONFORME.
 func TestFuente500(t *testing.T) {
 	e := montar(t, "quinientos")

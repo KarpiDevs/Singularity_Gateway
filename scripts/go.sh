@@ -2,7 +2,7 @@
 # Ejecuta el toolchain de Go dentro del contenedor golang (Go no está instalado en el host).
 # Los cachés de módulos y de compilación persisten en volúmenes de Docker.
 set -euo pipefail
-IMAGEN="${SING_GO_IMAGE:-golang:1.26-bookworm}"
+IMAGEN="${SING_GO_IMAGE:-golang:1.26.12-bookworm}"
 RAIZ="$(cd "$(dirname "$0")/.." && pwd)"
 args=(--rm -i
   -v "$RAIZ":/src -w /src

@@ -47,8 +47,8 @@ func catalogoValido() *Catalogo {
 		VersionCatalogo: 7,
 		Fuentes: []FuenteFila{
 			{ID: 1, Nombre: "ora", Tipo: "estricto_snapshot", Estado: "PUBLICADO",
-				Detalles: json.RawMessage(`{"conexion":{"usuario":"u","clave":{"$secreto":"CLAVE_ORA"}},"pool":{"max_abiertas":20}}`)},
-			{ID: 2, Nombre: "erp", Tipo: "libre_snapshot", Estado: "PUBLICADO", Detalles: json.RawMessage(`{"token":{"$secreto":"ERP_TOKEN"}}`)},
+				Detalles: json.RawMessage(`{"conexion":{"usuario":"u","clave":{"$secreto":"SING_SECRETO_CLAVE_ORA"}},"pool":{"max_abiertas":20}}`)},
+			{ID: 2, Nombre: "erp", Tipo: "libre_snapshot", Estado: "PUBLICADO", Detalles: json.RawMessage(`{"token":{"$secreto":"SING_SECRETO_ERP_TOKEN"}}`)},
 		},
 		Servicios: []ServicioFila{
 			{ID: 10, FuenteID: 1, Nombre: "consultar", Metodo: "GET", Endpoint: "/clientes/{cedula}", PatronNormalizado: "/clientes/{}",
@@ -172,9 +172,9 @@ func TestConstruirRechazaCandidatoInvalido(t *testing.T) {
 }
 
 func TestResolverSecretos(t *testing.T) {
-	entorno := map[string]string{"CLAVE_ORA": "s3cr3t-valor"}
+	entorno := map[string]string{"SING_SECRETO_CLAVE_ORA": "s3cr3t-valor"}
 	buscar := func(n string) (string, bool) { v, ok := entorno[n]; return v, ok }
-	det := json.RawMessage(`{"conexion":{"usuario":"u","clave":{"$secreto":"CLAVE_ORA"},"puerto":1521.0},"lista":[{"$secreto":"CLAVE_ORA"}],"no_ref":{"$secreto":"X","otra":1}}`)
+	det := json.RawMessage(`{"conexion":{"usuario":"u","clave":{"$secreto":"SING_SECRETO_CLAVE_ORA"},"puerto":1521.0},"lista":[{"$secreto":"SING_SECRETO_CLAVE_ORA"}],"no_ref":{"$secreto":"X","otra":1}}`)
 	out, refs, err := ResolverSecretos(det, buscar)
 	if err != nil {
 		t.Fatal(err)
@@ -195,10 +195,33 @@ func TestResolverSecretos(t *testing.T) {
 	if len(refs) != 2 {
 		t.Errorf("refs = %v", refs)
 	}
-	_, _, err = ResolverSecretos(json.RawMessage(`{"a":{"$secreto":"AUSENTE"}}`), buscar)
+	_, _, err = ResolverSecretos(json.RawMessage(`{"a":{"$secreto":"SING_SECRETO_AUSENTE"}}`), buscar)
 	var noRes ErrSecretoNoResuelto
-	if !errors.As(err, &noRes) || noRes.Referencia != "AUSENTE" {
+	if !errors.As(err, &noRes) || noRes.Referencia != "SING_SECRETO_AUSENTE" {
 		t.Errorf("referencia ausente: %v", err)
+	}
+}
+
+// D3: una referencia fuera de SING_SECRETO_* falla sin consultar el origen,
+// aunque la variable exista (configuración del propio proceso).
+func TestResolverSecretosFueraDeEspacio(t *testing.T) {
+	consultadas := []string{}
+	buscar := func(n string) (string, bool) { consultadas = append(consultadas, n); return "valor-del-proceso", true }
+	for _, nombre := range []string{"SING_CATALOGO_DSN", "SING_CREDENCIAL_ADMIN", "PATH", "SING_SECRETO_", "sing_secreto_X"} {
+		_, refs, err := ResolverSecretos(json.RawMessage(`{"clave":{"$secreto":"`+nombre+`"}}`), buscar)
+		var fuera ErrSecretoFueraDeEspacio
+		if !errors.As(err, &fuera) || fuera.Referencia != nombre {
+			t.Errorf("%s: %v", nombre, err)
+		}
+		if strings.Contains(err.Error(), "valor-del-proceso") {
+			t.Errorf("%s: el error expone el valor", nombre)
+		}
+		if len(refs) != 1 {
+			t.Errorf("%s: refs = %v", nombre, refs)
+		}
+	}
+	if len(consultadas) != 0 {
+		t.Errorf("se consultó el origen para nombres fuera del espacio: %v", consultadas)
 	}
 }
 
@@ -255,7 +278,7 @@ func TestArchivoSinSecretosResueltos(t *testing.T) {
 	if strings.Contains(string(b), valor) {
 		t.Fatal("el archivo persistido contiene un secreto resuelto")
 	}
-	if !strings.Contains(string(b), `{"$secreto":"CLAVE_ORA"}`) {
+	if !strings.Contains(string(b), `{"$secreto":"SING_SECRETO_CLAVE_ORA"}`) {
 		t.Error("el archivo debe conservar la referencia sin resolver")
 	}
 }

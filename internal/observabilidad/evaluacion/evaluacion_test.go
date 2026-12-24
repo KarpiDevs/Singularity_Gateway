@@ -49,4 +49,9 @@ func TestDescarteDeCorrida(t *testing.T) {
 	if _, err := Analizar(strings.NewReader(lineaPC("10", 3, "", 1, 1, 1)), 2); !errors.Is(err, ErrLineas) {
 		t.Errorf("A32: %v", err)
 	}
+	// Un rechazo del borde (versión 0) no es una recarga, pero cuenta como línea.
+	inf, err := Analizar(strings.NewReader(lineaPC("10", 3, "", 1, 1, 1)+"\n"+lineaPC("", 0, "SATURACION", 1, 0, 0)+"\n"), 2)
+	if err != nil || inf.SinVersion != 1 || len(inf.Versiones) != 1 {
+		t.Errorf("rechazo del borde: %v %+v", err, inf)
+	}
 }

@@ -9,6 +9,7 @@ import (
 	"io"
 	"mime"
 	"net/http"
+	"net/url"
 	"strconv"
 	"time"
 
@@ -22,6 +23,11 @@ import (
 // cuerpo en detalles: no tiene nombre de origen (A44) y el nombre de
 // destino es interno de la fuente.
 const NombreCuerpo = "cuerpo"
+
+// NombreConsulta es el nombre público con que se informa una cadena de
+// consulta que no se puede descomponer (D4): el par defectuoso no tiene un
+// nombre confiable.
+const NombreConsulta = "consulta"
 
 // ErrCuerpoExcedido indica que el cuerpo superó el límite mientras se leía
 // (A42 §4): se responde 413.
@@ -51,7 +57,13 @@ type Entrada struct {
 // El error lleva el nombre del parámetro, nunca su valor.
 func Extraer(srv *snapshot.Servicio, e Entrada) (Resultado, error) {
 	var res Resultado
-	consulta := e.Peticion.URL.Query()
+	// D4 (Release 3): una consulta que no se descompone limpia —';' sin
+	// codificar, escape inválido— se rechaza. URL.Query() descarta el par en
+	// silencio y el parámetro llegaría como ausente, o con su defecto.
+	consulta, err := url.ParseQuery(e.Peticion.URL.RawQuery)
+	if err != nil {
+		return res, contrato.ErrParametroInvalido(NombreConsulta, err)
+	}
 	declaradasQuery := map[string]bool{}
 
 	for _, p := range srv.Parametros {

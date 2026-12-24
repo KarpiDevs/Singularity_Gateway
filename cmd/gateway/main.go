@@ -71,7 +71,8 @@ func ejecutar() error {
 	defectos := fuentes.DefectosCore
 	defectos.TiempoMaxVerificacion = cfg.TiempoMaxVerificacion
 	defectos.RespuestaMaxBytes = cfg.RespuestaMaxBytes
-	// A22: las referencias {"$secreto":"NOMBRE"} se resuelven contra el entorno.
+	// A22: las referencias {"$secreto":"NOMBRE"} se resuelven contra el
+	// entorno; D3: solo nombres SING_SECRETO_* (lo aplica ResolverSecretos).
 	gestor := fuentes.NuevoGestor(defectos, os.LookupEnv, log)
 	var cicloRef *ciclo.Ciclo // lo leen los instrumentos observables después del arranque
 	metricas, err := obs.NuevasMetricas(cfg.LimiteCardinalidad, obs.Lecturas{
@@ -141,6 +142,7 @@ func ejecutar() error {
 		borde.OpcionesPublico{
 			Confiables:     cfg.ProxiesConfiables,
 			CuerpoMaxBytes: cfg.CuerpoMaxBytes,
+			Presupuesto:    borde.NuevoPresupuesto(cfg.CuerposEnVueloMax), // D1
 			AlCompletar:    completador.Completar,
 			Trazador:       trazas,
 		},

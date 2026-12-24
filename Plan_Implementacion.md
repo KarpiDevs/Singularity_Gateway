@@ -258,9 +258,11 @@ Se parte en dos por la dependencia externa.
 
 ## Fase 11 · Release 3
 
+> **Ajuste de alcance (30/10/2026, con el autor).** Release 3 entrega estrés, seguridad, comparativa con la línea base e informe. El conector LLM pasa a una fase posterior de mejoras; el experimento 2 queda fuera (sin la firma del paquete core). La comparativa usa los datos del laboratorio frente a la línea base de producción: api-helios no se puede levantar en el equipo del laboratorio. Detalle en `docs/fase11.md`.
+
 **Alcance**
 
-- Conector LLM en modo no incremental (A19), con proveedor a definir.
+- Conector LLM en modo no incremental (A19), con proveedor a definir. *(Movido a mejoras.)*
 - **Experimento 1**: gateway frente a línea base, misma operación, misma condición de TLS, misma configuración de catálogo.
 - **Experimento 2**: brazos `legacy_dispatch`, `direct` y la variante con configuración cacheada en PL/SQL, que sigue sin responsable asignado.
 - Pruebas de estrés: carga incremental, sostenida, pico y recuperación, incluida la relación entre límite de cuerpo, concurrencia y memoria (A42).

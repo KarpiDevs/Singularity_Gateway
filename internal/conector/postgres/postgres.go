@@ -9,6 +9,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
+	"net"
 	"regexp"
 	"strconv"
 	"strings"
@@ -361,12 +363,26 @@ func (c *Conector) TraducirError(err error) *contrato.ErrorGateway {
 		return traducirSQLState(pe.Code, pe.Message, err)
 	case errors.Is(err, pgx.ErrNoRows):
 		return contrato.ErrFalloServicio("", fmt.Errorf("%w: la función no devolvió fila", comun.ErrEnvelopeInvalido))
+	case conexionPerdida(err):
+		// R16: la conexión ya adquirida se perdió durante la ejecución; 502,
+		// cuenta para la racha de A41.
+		return contrato.ErrFalloServicioConexion("", err)
 	}
 	return contrato.ErrFalloServicio("", err)
 }
 
+// conexionPerdida reconoce, fuera de un PgError, la caída del canal con una
+// conexión ya adquirida: fin de flujo o error de red que no es un plazo (los
+// plazos ya se tradujeron a TIEMPO_AGOTADO).
+func conexionPerdida(err error) bool {
+	var ne net.Error
+	return errors.Is(err, io.EOF) || errors.Is(err, io.ErrUnexpectedEOF) || errors.Is(err, net.ErrClosed) ||
+		(errors.As(err, &ne) && !ne.Timeout())
+}
+
 // traducirSQLState aplica R7: P0001 (RAISE EXCEPTION sin ERRCODE) es error
-// de aplicación, 400 con el MESSAGE; el resto, 502 sin detalle.
+// de aplicación, 400 con el MESSAGE; el resto, 502 sin detalle. R16: los
+// códigos de sesión terminada siguen en 502 pero marcan la conexión perdida.
 func traducirSQLState(codigo, mensaje string, causa error) *contrato.ErrorGateway {
 	nativo := "SQLSTATE " + codigo
 	switch codigo {
@@ -374,6 +390,12 @@ func traducirSQLState(codigo, mensaje string, causa error) *contrato.ErrorGatewa
 		return contrato.ErrFalloServicioAplicacion(strings.TrimSpace(mensaje), nativo, causa)
 	case "57014": // query_canceled: cancelación por plazo
 		return contrato.ErrTiempoAgotado(causa)
+	case "57P01", "57P02", "57P03": // admin_shutdown, crash_shutdown, cannot_connect_now
+		// R16: el servidor terminó la sesión durante la ejecución.
+		return contrato.ErrFalloServicioConexion(nativo, causa)
+	}
+	if strings.HasPrefix(codigo, "08") { // clase 08: connection_exception (R16)
+		return contrato.ErrFalloServicioConexion(nativo, causa)
 	}
 	return contrato.ErrFalloServicio(nativo, causa)
 }

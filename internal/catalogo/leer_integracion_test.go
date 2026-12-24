@@ -36,8 +36,8 @@ func TestLeerSemillaYConstruir(t *testing.T) {
 	l, _ := lectorSembrado(t)
 	ctx := context.Background()
 	v, err := l.Version(ctx)
-	if err != nil || v != 2 {
-		t.Fatalf("versión = %d, %v", v, err)
+	if err != nil || v != 3 {
+		t.Fatalf("versión = %d, %v (tres semillas dev)", v, err)
 	}
 	cat, err := l.Leer(ctx)
 	if err != nil {
@@ -72,6 +72,12 @@ func TestLeerSemillaYConstruir(t *testing.T) {
 	// Los detalles llegan sin resolver (A22).
 	if got := string(srv.Fuente.Detalles); !strings.Contains(got, `"$secreto"`) {
 		t.Errorf("detalles: %s", got)
+	}
+	// D3: la semilla 0003 llevó todas las referencias al espacio SING_SECRETO_.
+	for _, f := range cat.Fuentes {
+		if _, _, err := snapshot.ResolverSecretos(f.Detalles, func(string) (string, bool) { return "v", true }); err != nil {
+			t.Errorf("fuente %s: %v · %s", f.Nombre, err, f.Detalles)
+		}
 	}
 }
 

@@ -17,7 +17,7 @@ Reglas de trabajo con ese documento:
 
 | # | Tema | Resolución | Ajusta a |
 |---|---|---|---|
-| R1 | Versión de Go | **Go 1.26** (§1.4 «target 1.26»; `testing/synctest` de A34 exige ≥ 1.25) | CLAUDE.md anterior (1.23) |
+| R1 | Versión de Go | **Go 1.26** (§1.4 «target 1.26»; `testing/synctest` de A34 exige ≥ 1.25); parche fijado en 1.26.12 (R20) | CLAUDE.md anterior (1.23) |
 | R2 | Dependencias | Aprobado el stack de §1.4: `pgx/v5`, `godror`, `golang-jwt/jwt/v5`, OpenTelemetry Go + exportador Prometheus / `client_golang`, `testcontainers-go`. Migraciones con **runner propio** (`embed` + tabla de versiones), sin herramienta externa | A44 §3 |
 | R3 | DER | No existe DER final (§13.2.2). El DDL se deriva de §6, A14, A31, A34, A35, A40–A44; las columnas inferidas quedan marcadas en `docs/fase1.md` | — |
 | R4 | `modo_invocacion` | Vive en `detalles_conexion` (A41). **Lo informa el conector** en el grabador de la petición, igual que las marcas de A28; el núcleo solo lo transporta a métricas, trazas y `peticion_completada`. La `Solicitud` no lo lleva | A15 |
@@ -31,6 +31,13 @@ Reglas de trabajo con ese documento:
 | R12 | Alcance del ABM v1 | Fuentes, servicios y parámetros (sin consumidores ni grants) | A36 |
 | R13 | `detalles_conexion` en el ABM | Formulario por tipo + sección JSON avanzada; secretos solo como referencia | A22 |
 | R14 | Acceso al ABM | Credencial propia `SING_ABM_CREDENCIAL`, sesión con cookie `HttpOnly`/`SameSite=Strict` | A42 |
+| R15 | Cuerpos concurrentes (OOM en Release 3) | Presupuesto de bytes de cuerpo **en vuelo** en el borde, `SING_CUERPOS_EN_VUELO_MAX_BYTES` (64 MB, ≥ límite de cuerpo). Reserva el `Content-Length` (o el límite si es chunked) antes de leer; sin lugar → 503 `SATURACION` | A27, A42 §4 |
+| R16 | Corte de una conexión ya adquirida (Oracle y PostgreSQL) | Sigue **502** `FALLO_SERVICIO` (resultado incierto, no se reintenta) pero **cuenta para la regla de tres fallas**: `ErrorGateway.ConexionPerdida`, la fija el conector | A41, R9 |
+| R17 | Espacio de nombres de secretos | `{"$secreto":…}` solo resuelve nombres `SING_SECRETO_*`; otro nombre → fallo de construcción de la fuente. No separa secretos entre fuentes (limitación documentada) | A22, 2.3.5 |
+| R18 | Query que no se descompone (`;` sin codificar, escape inválido) | 400 `PARAMETRO_INVALIDO` con `detalles: "consulta"`, antes de delegar | A40 |
+| R19 | Rechazo de cuerpos grandes sin leerlos (R15 y 413) | Se responde y se cierra sin drenar; el cliente puede ver un corte en lugar del 503. **Se documenta** (`docs/operacion.md`: `Expect: 100-continue`), no se cambia | A42 §4 |
+| R20 | Vulnerabilidades de la stdlib Go 1.26.8 y `x/net` v0.58.0 (govulncheck) | Durante las corridas de Release 3 no se actualizó. **Revisada el 24/12** (pedido de la revisión del libro): Go **1.26.12**, `x/net` v0.64.0, OpenTelemetry v1.47.0; govulncheck sin hallazgos; regresión repetida (unidad, integración, 62 casos de seguridad, incremental 1,5 CPU) | §1.4 |
+| R21 | «Margen de variabilidad» del criterio de aceptación (fijado el 05/12, antes de ver los datos) | **Desvío robusto** (RIQ ÷ 1,349) del p95 diario de api-helios, **solo días hábiles**. Se compara con el propio p95 **global a 1000 rps con 1,5 CPU** (1,60 ms) y también con **registro único** (1,34 ms). Cumple si la sobrecarga es menor en ambos; **no concluyente** si difieren en menos de 1 ms (resolución de las cubetas). Rango, desvío y RIQ se reportan como contexto | Criterio de la Entrega 1; A28 |
 
 ## Invariantes que no se negocian
 
@@ -46,7 +53,7 @@ Reglas de trabajo con ese documento:
 
 ## Stack
 
-- Go 1.26, `CGO_ENABLED=1` (godror requiere cgo e Instant Client en runtime — A39)
+- Go 1.26 (parche 1.26.12, imágenes base fijadas por digest en el Dockerfile), `CGO_ENABLED=1` (godror requiere cgo e Instant Client en runtime — A39)
 - Base de configuración: PostgreSQL (`pgx/v5`)
 - Observabilidad: `log/slog` en JSON, OpenTelemetry (métricas y trazas), exportación Prometheus
 - Sin framework web: `net/http` de la biblioteca estándar
@@ -107,9 +114,10 @@ make dev-up       # docker compose up -d (PostgreSQL de configuración)
 
 ## Fuera de alcance por ahora
 
-No implementes sin que te lo pidan: CORS (diferido, A42 §5), streaming (A19), conector LLM (Release 3), ABM más allá de R12 (consumidores, grants, versionado con reversión), rate limiting distribuido, obtención de claves por JWKS remoto, `multipart/form-data`.
+No implementes sin que te lo pidan: CORS (diferido, A42 §5), streaming (A19), conector LLM (pasó a la fase de «mejoras»; ya no es Release 3), ABM más allá de R12 (consumidores, grants, versionado con reversión), rate limiting distribuido, obtención de claves por JWKS remoto, `multipart/form-data`.
 
 ## Pendientes conocidos
 
 - Conector Oracle: faltan la definición del object type de api-helios y la firma del paquete core para `legacy_dispatch` (A41). Implementar primero `direct` con formas de retorno `TERNA` y `JSON_CLOB`.
-- Proveedor del conector LLM: sin definir (Release 3).
+- Proveedor del conector LLM: sin definir (fase de mejoras, fuera de Release 3).
+- Release 3 = estrés, seguridad, comparativa con la línea base e informe. La comparativa usa los datos del laboratorio frente a la línea base de producción: api-helios no se puede levantar en esta máquina (ver `docs/fase11.md`).

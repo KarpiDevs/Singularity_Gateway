@@ -8,17 +8,17 @@ import (
 )
 
 func TestFormularioIdaYVuelta(t *testing.T) {
-	orig := []byte(`{"conexion":{"cadena":"h:1521/s","usuario":"u","clave":{"$secreto":"CLAVE_X"}},"pool":{"max_abiertas":20},
-		"retorno":{"tipo_objeto":"HELIOS.T_RESPUESTA"},"verificacion":{"operacion":"A.B.C","tiempo_maximo_s":5}}`)
+	orig := []byte(`{"conexion":{"cadena":"h:1521/s","usuario":"u","clave":{"$secreto":"SING_SECRETO_CLAVE_X"}},"pool":{"max_abiertas":20},
+		"retorno":{"tipo_objeto":"ESQUEMA.T_RESPUESTA"},"verificacion":{"operacion":"A.B.C","tiempo_maximo_s":5}}`)
 	v, av, err := ValoresDeFormulario("oracle", orig)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if v["conexion.clave"] != "CLAVE_X" || v["pool.max_abiertas"] != "20" || v["verificacion.operacion"] != "A.B.C" {
+	if v["conexion.clave"] != "SING_SECRETO_CLAVE_X" || v["pool.max_abiertas"] != "20" || v["verificacion.operacion"] != "A.B.C" {
 		t.Errorf("valores: %v", v)
 	}
 	// Lo que el formulario cubre no se repite en la sección avanzada.
-	if strings.Contains(av, "cadena") || strings.Contains(av, "max_abiertas") || !strings.Contains(av, "HELIOS.T_RESPUESTA") {
+	if strings.Contains(av, "cadena") || strings.Contains(av, "max_abiertas") || !strings.Contains(av, "ESQUEMA.T_RESPUESTA") {
 		t.Errorf("avanzado: %s", av)
 	}
 	form := url.Values{"avanzado": {av}}
@@ -66,14 +66,15 @@ func TestValidacionesDelFormulario(t *testing.T) {
 		"número inválido":     {"d.conexion.cadena": {"h"}, "d.conexion.usuario": {"u"}, "d.pool.max_abiertas": {"diez"}},
 		"secreto como valor":  {"d.conexion.cadena": {"h"}, "d.conexion.usuario": {"u"}, "d.conexion.clave": {"p@ss w0rd"}},
 		"avanzado no es JSON": {"d.conexion.cadena": {"h"}, "d.conexion.usuario": {"u"}, "avanzado": {"{"}},
+		"secreto sin prefijo": {"d.conexion.cadena": {"h"}, "d.conexion.usuario": {"u"}, "d.conexion.clave": {"SING_CATALOGO_DSN"}},
 	}
 	for n, f := range casos {
 		if _, err := DetallesDeFormulario("oracle", f, nil); err == nil {
 			t.Errorf("%s: aceptado", n)
 		}
 	}
-	d, err := DetallesDeFormulario("http", url.Values{"d.base": {"http://x"}, "d.credencial": {"ERP_TOKEN"}}, nil)
-	if err != nil || string(d) != `{"base":"http://x","credencial":{"$secreto":"ERP_TOKEN"}}` {
+	d, err := DetallesDeFormulario("http", url.Values{"d.base": {"http://x"}, "d.credencial": {"SING_SECRETO_ERP_TOKEN"}}, nil)
+	if err != nil || string(d) != `{"base":"http://x","credencial":{"$secreto":"SING_SECRETO_ERP_TOKEN"}}` {
 		t.Errorf("http: %s %v", d, err)
 	}
 }

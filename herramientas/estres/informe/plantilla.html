@@ -1,0 +1,842 @@
+<title>Pruebas de Release 3</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Misma identidad que «Línea base de api-helios»: papel gris azulado, datos en azul, cola en ámbar.
+   Layout: una columna de lectura con figuras a todo el ancho; resumen antes que detalle. */
+:root{
+  --paper:#F2F4F6; --surface:#FFFFFF; --ink:#16202A; --muted:#5A6977; --line:#D6DDE3;
+  --data:#1D5F8A; --data-soft:#9CC3DB; --tail:#B9741F; --err:#B0433B; --ok:#2F7D5B; --ref:#7A5BA6;
+  --sans:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --cond:"IBM Plex Sans Condensed","Arial Narrow","IBM Plex Sans",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#10171E; --surface:#17212A; --ink:#E5EBF0; --muted:#94A3B1; --line:#2A3743;
+    --data:#62A9D6; --data-soft:#2E5878; --tail:#E3A653; --err:#E37B70; --ok:#5DBB8F; --ref:#B49BDB;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10171E; --surface:#17212A; --ink:#E5EBF0; --muted:#94A3B1; --line:#2A3743;
+  --data:#62A9D6; --data-soft:#2E5878; --tail:#E3A653; --err:#E37B70; --ok:#5DBB8F; --ref:#B49BDB;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+main{max-width:1180px;margin:0 auto;padding-block:40px 72px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:var(--cond);font-weight:600;font-size:clamp(30px,4.4vw,46px);line-height:1.08;margin:0 0 6px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-family:var(--cond);font-weight:600;font-size:24px;line-height:1.2;margin:0 0 4px;text-wrap:balance}
+h3{font-size:15px;font-weight:600;margin:0 0 8px}
+p{margin:0 0 12px;max-width:72ch}
+.lede{color:var(--muted);font-size:16px}
+section{margin-top:56px}
+.intro{color:var(--muted);margin-bottom:20px}
+.facts{display:flex;flex-wrap:wrap;margin:22px 0 0;padding:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{padding:12px 28px 12px 0;margin-right:28px;border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts dt{color:var(--muted);font-size:13px}
+.facts dd{margin:0;font-family:var(--cond);font-size:22px;font-weight:600}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:20px;min-width:0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.note{font-size:13.5px;color:var(--muted)}
+code,.mono{font-family:var(--mono);font-size:.92em}
+/* cifras clave */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:18px 0 22px}
+.kpi{padding:14px 18px 14px 0;border-right:1px solid var(--line);margin-right:18px}
+.kpi:last-child{border-right:0;margin-right:0}
+.kpi .k{color:var(--muted);font-size:13px}
+.kpi .v{font-family:var(--cond);font-weight:600;font-size:38px;line-height:1.05}
+.kpi .v small{font-size:16px;font-weight:500;color:var(--muted);margin-left:3px}
+.kpi .n{color:var(--muted);font-size:13px}
+.kpi.ok .v{color:var(--ok)} .kpi.data .v{color:var(--data)} .kpi.tail .v{color:var(--tail)}
+/* gráficos */
+.fig{width:100%;height:auto;display:block;overflow:visible}
+.fig text{font-family:var(--sans);font-size:12px;fill:var(--muted)}
+.fig .eje{stroke:var(--line);stroke-width:1}
+.fig .grid{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4}
+.fig .ref{stroke:var(--ref);stroke-width:1.2;stroke-dasharray:4 3}
+.fig .ref-t{fill:var(--ref);font-size:11.5px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:14px;height:3px;margin-right:6px;vertical-align:3px;border-radius:2px}
+.legend i.sq{width:10px;height:10px;vertical-align:-1px}
+/* estado */
+.checks{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.checks li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.checks p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.st{font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:10px;justify-self:start;height:fit-content;white-space:nowrap}
+.st.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.st.run{background:color-mix(in srgb,var(--tail) 20%,transparent);color:var(--tail)}
+.st.no{background:color-mix(in srgb,var(--err) 16%,transparent);color:var(--err)}
+.st.pen{background:color-mix(in srgb,var(--muted) 18%,transparent);color:var(--muted)}
+/* tablas */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.tablewrap.alto{max-height:560px;overflow-y:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{position:sticky;top:0;background:var(--surface);font-weight:600;color:var(--muted);z-index:1}
+td.l,th.l{text-align:left}
+td.w{white-space:normal;min-width:260px;max-width:520px}
+tr.codo td{background:color-mix(in srgb,var(--tail) 9%,transparent)}
+tr.cap td{background:color-mix(in srgb,var(--ok) 9%,transparent)}
+.mal{color:var(--err);font-weight:600}
+/* matriz de seguridad */
+.matriz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.punto{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.punto .cab{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.punto .cab b{font-weight:600}
+.punto .cnt{font-family:var(--cond);font-weight:600;font-size:22px}
+.punto .barra{height:6px;border-radius:3px;background:color-mix(in srgb,var(--err) 30%,transparent);overflow:hidden}
+.punto .barra span{display:block;height:100%;background:var(--ok)}
+.punto p{margin:0;color:var(--muted);font-size:13px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{font:inherit;font-size:13.5px;background:var(--surface);color:var(--ink);border:0;padding:6px 12px;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--data);color:var(--surface)}
+button:focus-visible{outline:2px solid var(--tail);outline-offset:2px}
+/* hallazgos */
+.hallazgos{display:flex;flex-direction:column;gap:12px}
+.hallazgo{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px}
+.hallazgo h3{margin-bottom:4px}
+.hallazgo p{margin:0 0 6px;font-size:14px}
+.hallazgo p.q{color:var(--muted)}
+.perfil{margin-top:36px}
+.perfil:first-child{margin-top:8px}
+.perfil > p{color:var(--muted)}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:12px 0 16px}
+.mini div{padding:10px 14px 10px 0;margin-right:14px;border-right:1px solid var(--line)}
+.mini div:last-child{border-right:0;margin-right:0}
+.mini dt{color:var(--muted);font-size:12.5px}
+.mini dd{margin:0;font-family:var(--cond);font-size:24px;font-weight:600}
+.mini dd small{font-size:14px;color:var(--muted);font-weight:500;margin-left:2px}
+.mini .ok dd{color:var(--ok)} .mini .mal dd{color:var(--err)}
+footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media (max-width:860px){
+  .grid2,.matriz{grid-template-columns:1fr}
+  .mini{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mini div:nth-child(2){border-right:0;margin-right:0}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi:nth-child(2){border-right:0;margin-right:0}
+  .checks li,.hallazgo{grid-template-columns:1fr;gap:6px}
+}
+/* referencias */
+.guia{margin-top:16px;font-size:14px;color:var(--muted)}
+.guia a{color:var(--data)}
+a.mref{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;margin-left:4px;border-radius:50%;
+  font-size:10.5px;font-weight:600;line-height:1;text-decoration:none;vertical-align:2px;color:var(--data);
+  background:color-mix(in srgb,var(--data) 14%,transparent)}
+a.mref:hover{background:var(--data);color:var(--surface)}
+a.mref:focus-visible{outline:2px solid var(--tail);outline-offset:1px}
+.refs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grupo{grid-column:1/-1;font-family:var(--cond);font-weight:600;font-size:18px;margin:14px 0 0}
+.def{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 16px;min-width:0;scroll-margin-top:16px}
+.def:target{border-color:var(--data);box-shadow:0 0 0 2px color-mix(in srgb,var(--data) 30%,transparent)}
+.def h3{margin:0 0 6px}
+.def p{margin:0 0 6px;font-size:14px}
+.def p.calc,.def p.ver{color:var(--muted);font-size:13.5px}
+.def p b{color:var(--ink);font-weight:600}
+pre.cmd{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;overflow-x:auto;
+  font-family:var(--mono);font-size:12.5px;line-height:1.6;margin:0 0 12px;white-space:pre}
+.suma{font-family:var(--cond);font-size:20px;font-weight:600;margin:12px 0 4px}
+.suma span{color:var(--muted);font-weight:500;font-size:15px}
+@media (max-width:860px){.refs{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<main>
+<header>
+  <h1>Pruebas de Release 3</h1>
+  <p class="lede">Resultados de las pruebas de estrés (2.3.6) y de seguridad (2.3.5) del anteproyecto sobre la imagen de Singularity Gateway, en el laboratorio local, y su comparación con la línea base de producción de api-helios (2.3.4). api-helios no se puede levantar en el laboratorio: la comparación cruza mediciones del laboratorio con mediciones de producción.</p>
+  <dl class="facts" id="facts"></dl>
+  <p class="guia">Cada cifra lleva un enlace <a class="mref" href="#referencias" aria-label="Referencias">?</a> a su definición en <a href="#referencias">Referencias</a>, al final de la página: qué mide, cómo se calcula y en qué archivo se puede verificar.</p>
+</header>
+
+<section>
+  <h2>Estado de los entregables</h2>
+  <p class="intro">Los cuatro entregables de Release 3. El conector LLM pasó a la fase de mejoras.</p>
+  <ul class="checks" id="estado"></ul>
+</section>
+
+<section id="sec-incremental">
+  <h2>Carga incremental</h2>
+  <p class="intro">Escalones de tasa de llegada de 100 a 4000 peticiones por segundo, 90 s cada uno, con la mezcla de la línea base: 85,7 % registro único, 9,6 % escritura y 4,7 % conjunto de resultados. Las latencias son de las peticiones atendidas (2xx); los rechazos se cuentan aparte. Percentiles exactos desde el registro por petición.</p>
+  <div class="kpis" id="kpis-inc"></div>
+  <div class="panel">
+    <h3>Latencia p95 por escalón</h3>
+    <svg class="fig" id="fig-lat" viewBox="0 0 1000 340" role="img" aria-label="Latencia p95 total, propia del gateway, de runtime y de espera de conexión frente a la tasa de llegada"></svg>
+    <div class="legend">
+      <span><i style="background:var(--tail)"></i>Total</span>
+      <span><i style="background:var(--data)"></i>Gateway propio</span>
+      <span><i style="background:var(--data-soft)"></i>Runtime</span>
+      <span><i style="background:var(--err)"></i>Espera de conexión</span>
+      <span><i style="background:var(--ref)"></i>Referencias de producción</span>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:20px">
+    <div class="panel">
+      <h3>Rechazos explícitos (503 SATURACION)</h3>
+      <svg class="fig" id="fig-rech" viewBox="0 0 520 260" role="img" aria-label="Porcentaje de rechazos por escalón"></svg>
+      <p class="note">Ningún 500, 502 ni 504 en toda la corrida: el exceso se rechaza en la cola de la fuente (A27).</p>
+    </div>
+    <div class="panel">
+      <h3>CPU y memoria</h3>
+      <svg class="fig" id="fig-rec" viewBox="0 0 520 260" role="img" aria-label="CPU del gateway y de Oracle y memoria del gateway por escalón"></svg>
+      <div class="legend">
+        <span><i style="background:var(--data)"></i>CPU gateway (de 200 %)</span>
+        <span><i style="background:var(--tail)"></i>CPU Oracle</span>
+        <span><i style="background:var(--ok)"></i>Memoria gateway (de 512 MB)</span>
+      </div>
+    </div>
+  </div>
+  <h3 style="margin-top:24px">Detalle por escalón</h3>
+  <div class="tablewrap"><table id="tabla-inc"></table></div>
+  <p class="note" style="margin-top:10px" id="nota-inc"></p>
+  <div id="cmp-cpu" hidden>
+    <h3 style="margin-top:24px">Con la cuota de una réplica de api-helios (1,5 CPU) frente a 2 CPU</h3>
+    <p class="intro">Las réplicas de api-helios corren en OpenShift con 1,5 CPU (requests = limits), dos réplicas fijas. Misma carga, misma imagen; solo cambia la CPU del gateway.</p>
+    <div class="tablewrap"><table id="tabla-cpu"></table></div>
+    <p class="note" style="margin-top:10px" id="nota-cpu"></p>
+  </div>
+</section>
+
+<section id="sec-perfiles">
+  <h2>Perfiles en el tiempo</h2>
+  <p class="intro">Una corrida por perfil, en ventanas de 10 s tomadas del registro por petición. «Atendidas» son las respuestas 2xx; «rechazadas», los 503 SATURACION o FUENTE_NO_DISPONIBLE. La latencia es el p95 total de cada ventana, en escala logarítmica.</p>
+  <div id="perfiles"></div>
+</section>
+
+<section id="sec-observar">
+  <h2>Costo de observar</h2>
+  <p class="intro">Tres corridas iguales de la carga sostenida (600 rps, 8 min, mezcla de la línea base) que solo cambian la proporción de peticiones con traza (A33). El log por petición y las métricas no se pueden apagar: están en todas las cifras de esta página.</p>
+  <div class="tablewrap"><table id="tabla-obs"></table></div>
+  <p class="note" style="margin-top:10px" id="nota-obs"></p>
+</section>
+
+<section id="sec-comparativa">
+  <h2>Comparativa con la línea base de api-helios</h2>
+  <p class="intro">La línea base es de producción (01/08–30/09/2026, 285 M de peticiones, dos réplicas); el gateway se midió en el laboratorio. La latencia total no es comparable, porque las bases son otras; sí lo son el peso del costo propio del gateway dentro de la latencia actual, la capacidad frente a la demanda y el costo de rechazar una ruta inexistente, donde ninguno de los dos llega a la base.</p>
+  <div class="kpis" id="kpis-comp"></div>
+  <div class="grid2" style="margin-top:20px">
+    <div class="panel"><h3>Costo propio del gateway frente al p95 de producción</h3><div class="tablewrap"><table id="tabla-comp"></table></div></div>
+    <div class="panel"><h3>Rechazo de una ruta inexistente (lado servidor)</h3><div class="tablewrap"><table id="tabla-404"></table></div><p class="note" style="margin-top:10px">api-helios registra cada petición en la base dentro de la latencia (~0,8 ms); el gateway registra después de responder (A32). El gateway resuelve la ruta antes de verificar el token. Hardware distinto.</p></div>
+  </div>
+  <p class="note" style="margin-top:12px">El criterio de aceptación pide que la sobrecarga quede dentro del margen de variabilidad de la línea base. Ese margen requiere el p95 por día, que la línea base no tiene todavía: se obtiene del registro por petición de producción sin replicar api-helios.</p>
+</section>
+
+<section id="sec-seguridad">
+  <h2>Verificación de seguridad</h2>
+  <p class="intro" id="intro-seg"></p>
+  <div class="matriz" id="matriz"></div>
+  <div class="toolbar"><div class="seg" id="filtro-seg" role="group" aria-label="Filtrar casos"></div></div>
+  <div class="tablewrap alto"><table id="tabla-seg"></table></div>
+</section>
+
+<section>
+  <h2>Hallazgos y decisiones</h2>
+  <p class="intro">Lo que las pruebas encontraron y ninguna decisión de arquitectura cubría. Cada punto se resolvió con el autor (R15–R20) y, donde correspondía, se corrigió y se volvió a medir.</p>
+  <div class="hallazgos" id="hallazgos"></div>
+</section>
+
+<section>
+  <h2>Corridas</h2>
+  <p class="intro">Todas las corridas de estrés del laboratorio. Cada una arranca un gateway nuevo y se valida sola: las líneas <code>peticion_completada</code> deben coincidir con las peticiones que envió k6, y no puede haber recarga del catálogo durante la corrida (A31, A32).</p>
+  <div class="tablewrap"><table id="tabla-corridas"></table></div>
+</section>
+
+<section>
+  <h2>Condiciones del laboratorio</h2>
+  <ul class="checks" id="condiciones"></ul>
+</section>
+
+<section id="referencias">
+  <h2>Referencias</h2>
+  <p class="intro">Qué mide cada cifra de esta página, cómo se calcula y de qué archivo sale. Las carpetas de cada corrida están en la tabla «Corridas»; todas las rutas son relativas a la raíz del repositorio.</p>
+
+  <h3 style="font-size:17px">Una petición, paso a paso</h3>
+  <p>Cada petición deja una sola línea <code>peticion_completada</code> en el log del gateway, después de escribir la respuesta (A32). Esta es una línea real de la corrida <code>20261031-003612-sostenida</code>, una consulta de registro único a Oracle:</p>
+  <div class="tablewrap" style="margin-bottom:12px"><table>
+    <thead><tr><th class="l">Campo</th><th>Valor</th><th class="l">Qué es</th></tr></thead>
+    <tbody>
+      <tr><td class="l mono">ruta_patron</td><td class="mono">/e/clientes/{id}</td><td class="l w">El servicio del catálogo que atendió la petición.</td></tr>
+      <tr><td class="l mono">codigo_estado</td><td class="mono">200</td><td class="l w">Código HTTP de la respuesta. <code>codigo</code> lleva el símbolo de error (por ejemplo <code>SATURACION</code>) cuando lo hay.</td></tr>
+      <tr><td class="l mono">duracion_total_ns</td><td class="mono">3.582.500</td><td class="l w">Latencia total, en nanosegundos: 3,58 ms.</td></tr>
+      <tr><td class="l mono">duracion_adquisicion_ns</td><td class="mono">50.250</td><td class="l w">Espera de conexión del pool: 0,05 ms.</td></tr>
+      <tr><td class="l mono">duracion_runtime_ns</td><td class="mono">1.864.583</td><td class="l w">Tiempo dentro de Oracle: 1,86 ms.</td></tr>
+      <tr><td class="l mono">duracion_gateway_propio_ns</td><td class="mono">1.667.667</td><td class="l w">Costo propio del gateway: 1,67 ms.</td></tr>
+      <tr><td class="l mono">version_snapshot</td><td class="mono">2</td><td class="l w">Versión del catálogo con la que se atendió.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="suma">3,58 ms = 1,67 + 1,86 + 0,05 <span>total = propio + runtime + espera de conexión</span></p>
+  <p class="note">Las marcas de la espera y del runtime las toma el conector con reloj monótono, justo antes y después de pedir la conexión y de llamar a la fuente (A28). El costo propio no se mide aparte: es lo que queda del total. El cálculo está en <code>internal/contrato/grabador.go</code> (función <code>Descomponer</code>).</p>
+
+  <div class="refs">
+    <h3 class="grupo">Tiempos</h3>
+    <div class="def" id="m-total"><h3>Latencia total</h3><p>Cuánto tarda el gateway en atender una petición, del lado del servidor.</p><p class="calc"><b>Cálculo.</b> Desde que la petición llega al gateway hasta que terminó de escribir la respuesta. No incluye la red entre el cliente y el gateway.</p><p class="ver"><b>Dónde verificarlo.</b> Campo <code>duracion_total_ns</code> de cada línea <code>peticion_completada</code> en <code>docs/release3/estres/corridas/&lt;carpeta&gt;/gateway.log.gz</code>.</p></div>
+    <div class="def" id="m-propio"><h3>Costo propio del gateway</h3><p>Lo que cuesta la capa de integración: validar el token, resolver la ruta, convertir los parámetros, armar y escribir la respuesta. Es la cifra que se compara con la línea base.</p><p class="calc"><b>Cálculo.</b> Latencia total − runtime − espera de conexión.</p><p class="ver"><b>Dónde verificarlo.</b> Campo <code>duracion_gateway_propio_ns</code>; columna <code>propio_p95_ms</code> de <code>ventanas.csv</code>.</p></div>
+    <div class="def" id="m-runtime"><h3>Runtime</h3><p>El tiempo dentro de la fuente: el procedimiento de Oracle, la función de PostgreSQL o el upstream HTTP.</p><p class="calc"><b>Cálculo.</b> Entre las marcas que toma el conector inmediatamente antes y después de la llamada (A28).</p><p class="ver"><b>Dónde verificarlo.</b> Campo <code>duracion_runtime_ns</code>. Falta en las peticiones rechazadas antes de llegar a la fuente.</p></div>
+    <div class="def" id="m-adq"><h3>Espera de conexión</h3><p>El tiempo esperando una conexión libre del pool de la fuente. Crece cuando el pool está lleno y las peticiones hacen cola (A27).</p><p class="calc"><b>Cálculo.</b> Entre las marcas antes y después de pedir la conexión al pool.</p><p class="ver"><b>Dónde verificarlo.</b> Campo <code>duracion_adquisicion_ns</code>; columna <code>adquisicion_p95_ms</code> de <code>ventanas.csv</code>.</p></div>
+    <div class="def" id="m-cliente"><h3>Latencia vista por k6</h3><p>La que mide el generador de carga: suma la red interna de Docker y el propio k6. Por eso es mayor que la del servidor.</p><p class="calc"><b>Cálculo.</b> Métrica <code>http_req_duration</code> de k6.</p><p class="ver"><b>Dónde verificarlo.</b> <code>docs/release3/estres/corridas/&lt;carpeta&gt;/resumen.json</code> y <code>k6.txt</code>. Es la columna «p95 total» de la tabla «Corridas».</p></div>
+    <h3 class="grupo">Percentiles y ventanas</h3>
+    <div class="def" id="m-pct"><h3>p50, p95 y p99</h3><p>El valor por debajo del cual queda el 50, el 95 o el 99 % de las peticiones. El p95 deja afuera solo al 5 % más lento.</p><p class="calc"><b>Cálculo.</b> Exactos sobre todas las líneas de la corrida, no sobre una muestra: se ordenan los valores y se toma el de rango más cercano.</p><p class="ver"><b>Dónde verificarlo.</b> <code>docs/release3/estres/corridas/&lt;carpeta&gt;/percentiles.txt</code>, que produce <code>herramientas/percentiles</code> a partir del log.</p></div>
+    <div class="def" id="m-ventana"><h3>Ventanas de 10 s</h3><p>Los gráficos en el tiempo y las «medianas de ventanas» agrupan las peticiones en tramos de 10 segundos. La mediana de los p95 de cada ventana resume una corrida sin que un tramo malo la domine.</p><p class="calc"><b>Cálculo.</b> Las líneas se agrupan por el instante en que terminaron; en cada grupo se calculan los percentiles y se cuentan los códigos.</p><p class="ver"><b>Dónde verificarlo.</b> <code>docs/release3/estres/corridas/&lt;carpeta&gt;/ventanas.csv</code> (total) y <code>ventanas_fuente.csv</code> (por fuente), de <code>herramientas/estres/ventanas</code>.</p></div>
+    <h3 class="grupo">Carga y rechazos</h3>
+    <div class="def" id="m-rps"><h3>Peticiones por segundo (rps)</h3><p>«Ofrecidas» es la tasa que genera k6. «Atendidas» son las respuestas 2xx por segundo. k6 usa un modelo abierto: si el gateway se demora, no baja la tasa.</p><p class="calc"><b>Cálculo.</b> Peticiones de cada ventana ÷ 10 s.</p><p class="ver"><b>Dónde verificarlo.</b> Columnas <code>rps</code> y <code>2xx</code> de <code>ventanas.csv</code>; la tasa pedida está en <code>herramientas/estres/k6/&lt;perfil&gt;.js</code>.</p></div>
+    <div class="def" id="m-rechazo"><h3>Rechazos (503)</h3><p>Peticiones que el gateway rechaza a propósito para protegerse. <code>SATURACION</code>: la cola de la fuente está llena (A27) o se agotó el presupuesto de cuerpos (R15). <code>FUENTE_NO_DISPONIBLE</code>: la fuente está caída (A21).</p><p class="calc"><b>Cálculo.</b> Líneas con <code>codigo_estado</code> 503, separadas por el campo <code>codigo</code>.</p><p class="ver"><b>Dónde verificarlo.</b> Columnas <code>SATURACION</code> y <code>FUENTE_NO_DISPONIBLE</code> de <code>ventanas.csv</code>.</p></div>
+    <div class="def" id="m-5xx"><h3>Errores no controlados</h3><p>Respuestas 500, 502 o 504: fallas que no son un rechazo deliberado. Un 502 indica que la fuente falló durante la ejecución.</p><p class="calc"><b>Cálculo.</b> Todo 5xx que no sea un 503.</p><p class="ver"><b>Dónde verificarlo.</b> Columna <code>5xx</code> menos los rechazos en <code>ventanas.csv</code>; códigos por estado en <code>resumen.json</code>.</p></div>
+    <div class="def" id="m-cap"><h3>Capacidad operativa</h3><p>La mayor carga que el gateway atiende sin degradarse, en la corrida incremental.</p><p class="calc"><b>Cálculo.</b> Último escalón con menos de 0,5 % de rechazos y un p95 total menor al doble del primer escalón. Es un criterio de esta página, no una decisión de arquitectura.</p><p class="ver"><b>Dónde verificarlo.</b> Fila resaltada en verde de «Detalle por escalón»; corrida la última incremental con 2 CPU.</p></div>
+    <div class="def" id="m-codo"><h3>Codo</h3><p>El primer escalón después de la capacidad operativa: ahí la espera de conexión pasa a dominar y empiezan los rechazos.</p><p class="calc"><b>Cálculo.</b> El escalón siguiente al de la capacidad operativa.</p><p class="ver"><b>Dónde verificarlo.</b> Fila resaltada en ámbar de «Detalle por escalón».</p></div>
+    <h3 class="grupo">Recursos</h3>
+    <div class="def" id="m-cpu"><h3>CPU</h3><p>Uso de CPU del contenedor. El gateway tiene 2 CPU asignadas, así que su máximo es 200 %.</p><p class="calc"><b>Cálculo.</b> Lo informa <code>docker stats</code>, muestreado cada ~2 s durante la corrida.</p><p class="ver"><b>Dónde verificarlo.</b> <code>docs/release3/estres/corridas/&lt;carpeta&gt;/recursos.csv</code>, columna <code>cpu</code> de cada contenedor.</p></div>
+    <div class="def" id="m-cpupet"><h3>CPU por petición</h3><p>Cuánta CPU consume el gateway para atender una petición, incluidos el log, las métricas y el trazado. Permite estimar cuántos núcleos hacen falta para una carga dada.</p><p class="calc"><b>Cálculo.</b> Aumento de <code>process_cpu_seconds_total</code> entre la primera y la última muestra ÷ peticiones atendidas.</p><p class="ver"><b>Dónde verificarlo.</b> <code>docs/release3/estres/corridas/&lt;carpeta&gt;/metricas.txt.gz</code>, muestras de <code>/metricas</code> cada 5 s.</p></div>
+    <div class="def" id="m-mem"><h3>Memoria</h3><p>Memoria del contenedor del gateway. El límite es 512 MB sin swap: si lo supera, el sistema mata el proceso (OOM, salida 137).</p><p class="calc"><b>Cálculo.</b> Lo informa <code>docker stats</code>; el máximo de la corrida es la mayor muestra.</p><p class="ver"><b>Dónde verificarlo.</b> <code>docs/release3/estres/corridas/&lt;carpeta&gt;/recursos.csv</code>, columna <code>memoria</code>; el OOM figura en <code>corrida.txt</code> (<code>oom=true</code>).</p></div>
+    <h3 class="grupo">Validez de una corrida</h3>
+    <div class="def" id="m-valida"><h3>Corrida válida</h3><p>Una corrida cuenta solo si el registro está completo y el catálogo no cambió durante la carga.</p><p class="calc"><b>Cálculo.</b> Las líneas <code>peticion_completada</code> coinciden con las peticiones que envió k6 (A32), y todas usan la misma versión de catálogo (A31). Los rechazos del borde (versión 0) se cuentan aparte. Las corridas que atravesaron un reposo del equipo se descartan a mano.</p><p class="ver"><b>Dónde verificarlo.</b> Primera línea de <code>docs/release3/estres/corridas/&lt;carpeta&gt;/percentiles.txt</code>; <code>DESCARTADA.txt</code> en las descartadas.</p></div>
+    <h3 class="grupo">Comparativa</h3>
+    <div class="def" id="m-base"><h3>Línea base de api-helios</h3><p>Latencia de producción de la capa que el gateway busca reemplazar: 285 millones de peticiones del 01/08 al 30/09/2026, ambas réplicas.</p><p class="calc"><b>Cálculo.</b> Fin − inicio de cada petición en el registro por petición de producción; percentiles sobre un histograma con error máximo de 0,1 ms bajo 10 ms y de 1 ms hasta 1 s.</p><p class="ver"><b>Dónde verificarlo.</b> Tablero <code>docs/Línea base de api-helios.html</code> y Entrega 2, sección 1.</p></div>
+    <div class="def" id="m-prop"><h3>Proporción costo propio / p95</h3><p>Cuánto pesa la capa del gateway dentro de la latencia que hoy observa un consumidor de api-helios.</p><p class="calc"><b>Cálculo.</b> Costo propio p95 del gateway (laboratorio) ÷ p95 total de api-helios (producción) del mismo perfil.</p><p class="ver"><b>Dónde verificarlo.</b> Costo propio en <code>percentiles.txt</code> de <code>20261029-001249-sostenida</code> y en «Detalle por escalón»; p95 de api-helios en la línea base.</p></div>
+    <h3 class="grupo">Seguridad</h3>
+    <div class="def" id="m-caso"><h3>Caso de seguridad</h3><p>Una verificación de caja negra contra la imagen real: una petición o una inspección, con el resultado esperado y el obtenido.</p><p class="calc"><b>Cálculo.</b> Cumple cuando lo obtenido coincide con lo esperado.</p><p class="ver"><b>Dónde verificarlo.</b> Una fila de <code>docs/release3/seguridad/&lt;fecha&gt;/resultados.tsv</code>; la petición y la respuesta en <code>respuestas/&lt;id&gt;.txt</code>; el script en <code>herramientas/seguridad/verificar.sh</code>; la relación con los tests en <code>docs/release3/seguridad/matriz_2.3.5.md</code>.</p></div>
+  </div>
+
+  <h3 style="font-size:17px;margin-top:28px">Archivos de cada corrida</h3>
+  <div class="tablewrap" style="margin-bottom:16px"><table>
+    <thead><tr><th class="l">Archivo</th><th class="l">Contenido</th></tr></thead>
+    <tbody>
+      <tr><td class="l mono">corrida.txt</td><td class="l w">Perfil, parámetros, imagen, recursos asignados, entorno del gateway, energía y estado final del proceso.</td></tr>
+      <tr><td class="l mono">gateway.log.gz</td><td class="l w">Log completo del gateway: una línea <code>peticion_completada</code> por petición. Es la fuente de todas las latencias.</td></tr>
+      <tr><td class="l mono">percentiles.txt</td><td class="l w">Validación de la corrida y percentiles exactos por servicio.</td></tr>
+      <tr><td class="l mono">ventanas.csv · ventanas_fuente.csv</td><td class="l w">Percentiles y códigos por ventana de 10 s, total y por fuente.</td></tr>
+      <tr><td class="l mono">recursos.csv</td><td class="l w">CPU y memoria de cada contenedor, de <code>docker stats</code>.</td></tr>
+      <tr><td class="l mono">metricas.txt.gz</td><td class="l w">Muestras de <code>/metricas</code> del gateway cada 5 s.</td></tr>
+      <tr><td class="l mono">resumen.json · k6.txt · k6.csv.gz</td><td class="l w">Lo que midió k6: totales, códigos y cada petición.</td></tr>
+      <tr><td class="l mono">estado_inicial.json · estado_final.json</td><td class="l w">Estado de las fuentes antes y después de la carga.</td></tr>
+      <tr><td class="l mono">eventos.txt</td><td class="l w">Solo en la caída de una fuente: cuándo se detuvo y cuándo volvió Oracle.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 style="font-size:17px">Cómo recalcular una cifra</h3>
+  <p>Desde la raíz del repositorio. Go corre en un contenedor, a través de <code>scripts/go.sh</code>.</p>
+  <pre class="cmd"># Validación y percentiles por servicio (N = peticiones que envió k6, en resumen.json)
+gzip -dc docs/release3/estres/corridas/&lt;carpeta&gt;/gateway.log.gz \
+  | ./scripts/go.sh run ./herramientas/percentiles -esperadas N
+
+# Ver una línea peticion_completada
+gzip -dc docs/release3/estres/corridas/&lt;carpeta&gt;/gateway.log.gz | grep peticion_completada | head -1
+
+# Ventanas de 10 s
+gzip -dc docs/release3/estres/corridas/&lt;carpeta&gt;/gateway.log.gz | ./scripts/go.sh run ./herramientas/estres/ventanas
+
+# Repetir una corrida o la verificación de seguridad
+herramientas/estres/correr.sh &lt;perfil&gt; [VAR=valor ...]
+herramientas/seguridad/verificar.sh</pre>
+</section>
+
+<footer id="pie"></footer>
+</main>
+
+<script>
+const D = /*__DATOS__*/null;
+const $ = (id) => document.getElementById(id);
+const fmt = (v, d = 1) => v == null ? "—" : v.toLocaleString("es-PY", { minimumFractionDigits: d, maximumFractionDigits: d });
+const ent = (v) => v == null ? "—" : Math.round(v).toLocaleString("es-PY");
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs = {}, txt) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (txt != null) e.textContent = txt;
+  return e;
+}
+
+/* ---------- encabezado ---------- */
+const inc = D.incremental?.escalones || [];
+const PERFILES = [
+  ["incremental", "Carga incremental"], ["sostenida", "Carga sostenida"], ["picos", "Picos de carga"],
+  ["ruptura", "Punto de ruptura"], ["saturacion", "Saturación de una fuente"], ["aislamiento", "Caída de una fuente"], ["memoria", "Memoria: cuerpo × concurrencia"],
+  ["rechazo", "Costo mínimo (404)"],
+];
+const terminadas = (p) => D.corridas.filter((c) => c.perfil === p && c.fin && !c.descartada);
+const enCurso = D.corridas.filter((c) => !c.fin).map((c) => c.perfil);
+const nTerm = PERFILES.filter(([p]) => terminadas(p).length).length;
+
+$("facts").innerHTML = [
+  ["Entorno", "Laboratorio local"],
+  ["Gateway", "2 CPU · 512 MB"],
+  ["Pool por fuente", "10 conexiones · cola 20"],
+  ["Perfiles de estrés", `${nTerm} de ${PERFILES.length}`],
+  ["Seguridad", D.seguridad ? `${D.seguridad.casos.filter((c) => c.resultado === "✓").length} de ${D.seguridad.casos.length} casos` : "—"],
+].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+
+/* ---------- estado ---------- */
+const est = (cls, txt) => `<span class="st ${cls}">${txt}</span>`;
+const perfilesTxt = PERFILES.map(([p, n]) => {
+  const t = terminadas(p);
+  return `${n}: ${t.length ? (t.length > 1 ? `${t.length} corridas` : "terminada") : enCurso.includes(p) ? "en curso" : "pendiente"}`;
+}).join(" · ");
+const seg = D.seguridad?.casos || [];
+const segOk = seg.filter((c) => c.resultado === "✓").length;
+$("estado").innerHTML = [
+  [nTerm === PERFILES.length ? est("ok", "Completo") : est("run", "En curso"), "Pruebas de estrés", `Los cuatro perfiles de 2.3.6, la caída de una fuente, la saturación de un pool y la memoria con cuerpos grandes; la caída y la memoria se repitieron después de corregir los hallazgos (R15, R16); el 04/12 se repitieron incremental, sostenida, picos, ruptura y saturación con el código corregido, y la incremental también con 1,5 CPU (la cuota de una réplica de api-helios). ${perfilesTxt}.`],
+  [seg.length ? est(segOk === seg.length ? "ok" : "run", `${segOk}/${seg.length}`) : est("pen", "Pendiente"), "Pruebas de seguridad", "Caja negra contra la imagen y fuentes reales, más los tests de unidad e integración y <code>govulncheck</code> (12 vulnerabilidades de la biblioteca estándar de Go 1.26.8, ninguna en código propio; se dejan como limitación, R20). Transporte cifrado: sin TLS en el laboratorio."],
+  [est("ok", "Hecha"), "Evaluación comparativa", "Laboratorio frente a la línea base de producción: costo propio del gateway, capacidad frente a la demanda y costo de rechazar una ruta inexistente. La comparación sobre la misma infraestructura, con api-helios instrumentado (A28), queda para el informe final."],
+  [est("run", "Borrador"), "Informe final", "<code>docs/release3/Entrega_3.md</code>: costo de la arquitectura, costo de observarla y línea base, por separado."],
+].map(([s, t, p]) => `<li>${s}<div><h3>${t}</h3><p>${p}</p></div></li>`).join("");
+
+/* ---------- incremental ---------- */
+if (!inc.length) {
+  $("sec-incremental").hidden = true;
+} else {
+  // Capacidad operativa: último escalón con < 0,5 % de rechazos y p95 total < 2× el del primer escalón.
+  const base = inc[0].total_p95;
+  let cap = inc[0];
+  for (const e of inc) { if (e.sat_pct < 0.5 && e.total_p95 < 2 * Math.max(base, 2)) cap = e; else break; }
+  const codo = inc[inc.indexOf(cap) + 1];
+  const otros = inc.reduce((a, e) => a + e.otros5xx, 0);
+  const memMax = Math.max(...inc.map((e) => e.mem_gw || 0));
+  $("kpis-inc").innerHTML = [
+    ["ok", "Capacidad operativa", `${ent(cap.objetivo)}<small>rps</small>`, `${fmt(cap.sat_pct, 1)} % de rechazos · ${(cap.objetivo / 518).toFixed(1).replace(".", ",")}× el pico de producción`],
+    ["data", `Gateway propio p95 a ${ent(cap.objetivo)} rps`, `${fmt(cap.propio_p95, 2)}<small>ms</small>`, `total p95 ${fmt(cap.total_p95, 2)} ms`],
+    ["tail", "Codo", codo ? `${ent(codo.objetivo)}<small>rps</small>` : "—", codo ? `espera de conexión p95 ${fmt(codo.adq_p95, 1)} ms` : ""],
+    ["", "Errores no controlados", `${otros}<small>5xx</small>`, `memoria máxima ${ent(memMax)} MB de 512`],
+  ].map(([c, k, v, n]) => `<div class="kpi ${c}"><div class="k">${k}</div><div class="v">${v}</div><div class="n">${n}</div></div>`).join("");
+
+  // Latencia: eje x lineal en rps, eje y logarítmico en ms.
+  const svg = $("fig-lat"), W = 1000, H = 340, m = { l: 56, r: 20, t: 16, b: 40 };
+  const xmax = 4200, x = (v) => m.l + (v / xmax) * (W - m.l - m.r);
+  const ymin = 0.005, ymax = 100, y = (v) => m.t + (1 - (Math.log10(Math.max(v, ymin)) - Math.log10(ymin)) / (Math.log10(ymax) - Math.log10(ymin))) * (H - m.t - m.b);
+  for (const t of [0.01, 0.1, 1, 10, 100]) {
+    svg.append(el("line", { class: "grid", x1: m.l, x2: W - m.r, y1: y(t), y2: y(t) }));
+    svg.append(el("text", { x: m.l - 8, y: y(t) + 4, "text-anchor": "end" }, `${String(t).replace(".", ",")} ms`));
+  }
+  for (const t of [0, 1000, 2000, 3000, 4000]) {
+    svg.append(el("text", { x: x(t), y: H - m.b + 18, "text-anchor": "middle" }, `${t.toLocaleString("es-PY")}`));
+  }
+  svg.append(el("text", { x: W - m.r, y: H - 4, "text-anchor": "end" }, "peticiones por segundo"));
+  svg.append(el("line", { class: "eje", x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b }));
+  for (const [v, t, dy] of [[88.6, "operación normal 88,6", 0], [518, "pico de producción 518", 14]]) {
+    svg.append(el("line", { class: "ref", x1: x(v), x2: x(v), y1: m.t, y2: H - m.b }));
+    svg.append(el("text", { class: "ref-t", x: x(v) + 5, y: m.t + 10 + dy }, t));
+  }
+  const serie = (k, color, w = 2.2) => {
+    const pts = inc.filter((e) => e[k] != null);
+    svg.append(el("polyline", { points: pts.map((e) => `${x(e.objetivo)},${y(e[k])}`).join(" "), fill: "none", stroke: color, "stroke-width": w, "stroke-linejoin": "round" }));
+    for (const e of pts) {
+      const c = el("circle", { cx: x(e.objetivo), cy: y(e[k]), r: 3.4, fill: color });
+      c.append(el("title", {}, `${e.objetivo} rps · ${fmt(e[k], 3)} ms`));
+      svg.append(c);
+    }
+  };
+  serie("adq_p95", "var(--err)", 1.6);
+  serie("runtime_p95", "var(--data-soft)", 2);
+  serie("propio_p95", "var(--data)");
+  serie("total_p95", "var(--tail)");
+  if (codo) {
+    svg.append(el("line", { class: "ref", x1: x(codo.objetivo), x2: x(codo.objetivo), y1: m.t, y2: H - m.b, style: "stroke:var(--tail)" }));
+    svg.append(el("text", { x: x(codo.objetivo) + 5, y: m.t + 10, style: "fill:var(--tail);font-size:11.5px" }, `codo ${codo.objetivo}`));
+  }
+
+  // Barras: rechazos por escalón.
+  const barras = (id, valor, max, color, etq) => {
+    const s = $(id), W = 520, H = 260, m = { l: 44, r: 8, t: 14, b: 38 };
+    const bw = (W - m.l - m.r) / inc.length;
+    const yy = (v) => m.t + (1 - v / max) * (H - m.t - m.b);
+    for (let t = 0; t <= max; t += max / 4) {
+      s.append(el("line", { class: "grid", x1: m.l, x2: W - m.r, y1: yy(t), y2: yy(t) }));
+      s.append(el("text", { x: m.l - 6, y: yy(t) + 4, "text-anchor": "end" }, etq(t)));
+    }
+    inc.forEach((e, i) => {
+      const v = valor(e), h = (H - m.t - m.b) - (yy(v) - m.t);
+      const r = el("rect", { x: m.l + i * bw + 3, y: yy(v), width: bw - 6, height: Math.max(h, v > 0 ? 1 : 0), fill: color, rx: 2 });
+      r.append(el("title", {}, `${e.objetivo} rps · ${fmt(v, 2)}`));
+      s.append(r);
+      s.append(el("text", { x: m.l + i * bw + bw / 2, y: H - m.b + 14, "text-anchor": "middle", style: "font-size:10.5px" }, e.objetivo >= 1000 ? `${e.objetivo / 1000}k`.replace(".", ",") : e.objetivo));
+    });
+    s.append(el("line", { class: "eje", x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b }));
+    s.append(el("text", { x: W - m.r, y: H - 4, "text-anchor": "end" }, "rps objetivo"));
+    return { s, yy, bw, m, W, H };
+  };
+  barras("fig-rech", (e) => e.sat_pct, 100, "var(--err)", (t) => `${t} %`);
+
+  // Recursos: líneas sobre la misma escala porcentual.
+  const r = $("fig-rec"), RW = 520, RH = 260, rm = { l: 44, r: 8, t: 14, b: 38 };
+  const rx = (i) => rm.l + (i + 0.5) * (RW - rm.l - rm.r) / inc.length;
+  const ry = (v) => rm.t + (1 - v / 200) * (RH - rm.t - rm.b);
+  for (const t of [0, 50, 100, 150, 200]) {
+    r.append(el("line", { class: "grid", x1: rm.l, x2: RW - rm.r, y1: ry(t), y2: ry(t) }));
+    r.append(el("text", { x: rm.l - 6, y: ry(t) + 4, "text-anchor": "end" }, `${t} %`));
+  }
+  inc.forEach((e, i) => r.append(el("text", { x: rx(i), y: RH - rm.b + 14, "text-anchor": "middle", style: "font-size:10.5px" }, e.objetivo >= 1000 ? `${e.objetivo / 1000}k`.replace(".", ",") : e.objetivo)));
+  r.append(el("line", { class: "eje", x1: rm.l, x2: RW - rm.r, y1: RH - rm.b, y2: RH - rm.b }));
+  r.append(el("text", { x: RW - rm.r, y: RH - 4, "text-anchor": "end" }, "rps objetivo"));
+  const linea = (f, color, tip) => {
+    r.append(el("polyline", { points: inc.map((e, i) => `${rx(i)},${ry(f(e))}`).join(" "), fill: "none", stroke: color, "stroke-width": 2.2 }));
+    inc.forEach((e, i) => { const c = el("circle", { cx: rx(i), cy: ry(f(e)), r: 3.2, fill: color }); c.append(el("title", {}, tip(e))); r.append(c); });
+  };
+  linea((e) => e.cpu_gw || 0, "var(--data)", (e) => `${e.objetivo} rps · CPU gateway ${fmt(e.cpu_gw, 0)} %`);
+  linea((e) => e.cpu_ora || 0, "var(--tail)", (e) => `${e.objetivo} rps · CPU Oracle ${fmt(e.cpu_ora, 0)} %`);
+  linea((e) => (e.mem_gw || 0) / 512 * 200, "var(--ok)", (e) => `${e.objetivo} rps · memoria ${fmt(e.mem_gw, 0)} MB`);
+
+  $("tabla-inc").innerHTML = `<thead><tr><th>rps objetivo</th><th>rps medido</th><th>total p50</th><th>total p95</th><th>total p99</th><th>propio p50</th><th>propio p95</th><th>propio p99</th><th>runtime p95</th><th>espera p95</th><th>rechazos</th><th>CPU gw</th><th>mem gw</th><th>CPU Oracle</th></tr></thead><tbody>` +
+    inc.map((e) => `<tr class="${e === cap ? "cap" : e === codo ? "codo" : ""}"><td>${ent(e.objetivo)}</td><td>${ent(e.real)}</td><td>${fmt(e.total_p50, 2)}</td><td>${fmt(e.total_p95, 2)}</td><td>${fmt(e.total_p99, 2)}</td><td>${fmt(e.propio_p50, 2)}</td><td>${fmt(e.propio_p95, 2)}</td><td>${fmt(e.propio_p99, 2)}</td><td>${fmt(e.runtime_p95, 2)}</td><td>${fmt(e.adq_p95, 2)}</td><td class="${e.sat_pct >= 1 ? "mal" : ""}">${fmt(e.sat_pct, 1)} %</td><td>${fmt(e.cpu_gw, 0)} %</td><td>${fmt(e.mem_gw, 0)} MB</td><td>${fmt(e.cpu_ora, 0)} %</td></tr>`).join("") + "</tbody>";
+  $("nota-inc").innerHTML = `Latencias en milisegundos, solo peticiones atendidas; quedan fuera la rampa y los primeros 10 s de cada meseta. En verde, el último escalón dentro de la capacidad operativa (menos de 0,5 % de rechazos y p95 total por debajo del doble del inicial); en ámbar, el codo. En el codo sube la espera por conexión del pool mientras la CPU del gateway queda por debajo de su límite; la comparación con 1,5 CPU (más abajo) da el mismo codo. Corrida <code>${esc(D.incremental.dir)}</code>.`;
+}
+
+/* ---------- incremental: comparación por CPU ---------- */
+{
+  const porCpu = new Map();
+  for (const c of D.incrementales || []) porCpu.set(c.cpus, c); // la última de cada cuota
+  const cs = [...porCpu.values()].sort((a, b) => a.cpus - b.cpus);
+  if (cs.length > 1) {
+    $("cmp-cpu").hidden = false;
+    const objetivos = [...new Set(cs.flatMap((c) => c.escalones.map((e) => e.objetivo)))].sort((a, b) => a - b)
+      .filter((o) => cs.every((c) => c.escalones.some((e) => e.objetivo === o)));
+    const cpuTxt = (c) => `${String(c.cpus).replace(".", ",")} CPU`;
+    $("tabla-cpu").innerHTML = `<thead><tr><th rowspan="2">rps objetivo</th>${cs.map((c) => `<th colspan="5">${cpuTxt(c)}</th>`).join("")}</tr><tr>${cs.map(() => "<th>atendidas</th><th>total p95</th><th>propio p95</th><th>espera p95</th><th>rechazos</th>").join("")}</tr></thead><tbody>` +
+      objetivos.map((o) => `<tr><td>${ent(o)}</td>${cs.map((c) => { const e = c.escalones.find((x) => x.objetivo === o); const at = e.real * (1 - e.sat_pct / 100); return `<td>${ent(at)}</td><td>${fmt(e.total_p95, 2)}</td><td>${fmt(e.propio_p95, 2)}</td><td>${fmt(e.adq_p95, 2)}</td><td class="${e.sat_pct >= 1 ? "mal" : ""}">${fmt(e.sat_pct, 1)} %</td>`; }).join("")}</tr>`).join("") + "</tbody>";
+    $("nota-cpu").innerHTML = `Latencias en milisegundos. El codo cae en el mismo escalón con las dos cuotas: lo marca la espera por conexión del pool de la fuente, no la CPU del gateway. Corridas ${cs.map((c) => `<code>${esc(c.dir)}</code>`).join(", ")}.`;
+  }
+}
+
+/* ---------- perfiles en el tiempo ---------- */
+{
+  const ultima = (p) => D.corridas.filter((c) => c.perfil === p && c.series).at(-1);
+  const minutos = (t) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}`;
+
+  // Gráfico genérico de series temporales. series: [{pts:[[t,v]], color, w, dash, nombre}]
+  function grafico(series, { log = false, ymax, ymin = 0, etqY = (v) => ent(v), marcas = [], refs = [], alto = 240 } = {}) {
+    const svg = el("svg", { class: "fig", viewBox: `0 0 520 ${alto}`, role: "img" });
+    const W = 520, H = alto, m = { l: 50, r: 10, t: 14, b: 32 };
+    const todos = series.flatMap((s) => s.pts);
+    const tmax = Math.max(...todos.map((p) => p[0]), 60);
+    const vmax = ymax ?? Math.max(...todos.map((p) => p[1] ?? 0), 1) * 1.08;
+    const x = (t) => m.l + (t / tmax) * (W - m.l - m.r);
+    const lo = log ? Math.log10(ymin) : ymin, hi = log ? Math.log10(vmax) : vmax;
+    const y = (v) => m.t + (1 - ((log ? Math.log10(Math.max(v, ymin)) : v) - lo) / (hi - lo)) * (H - m.t - m.b);
+    const ticks = log ? [0.1, 1, 10, 100, 1000, 10000].filter((t) => t >= ymin && t <= vmax) : [0, 1, 2, 3, 4].map((i) => (vmax / 4) * i);
+    for (const t of ticks) {
+      svg.append(el("line", { class: "grid", x1: m.l, x2: W - m.r, y1: y(t), y2: y(t) }));
+      svg.append(el("text", { x: m.l - 6, y: y(t) + 4, "text-anchor": "end" }, etqY(t)));
+    }
+    const paso = tmax > 1200 ? 300 : tmax > 400 ? 120 : 60;
+    for (let t = 0; t <= tmax; t += paso) svg.append(el("text", { x: x(t), y: H - m.b + 16, "text-anchor": "middle" }, minutos(t)));
+    svg.append(el("line", { class: "eje", x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b }));
+    for (const [t0, t1, txt] of marcas) {
+      svg.append(el("rect", { x: x(t0), y: m.t, width: Math.max(x(t1) - x(t0), 1), height: H - m.t - m.b, fill: "var(--err)", opacity: 0.07 }));
+      svg.append(el("text", { x: x(t0) + 4, y: m.t + 11, style: "fill:var(--err);font-size:11px" }, txt));
+    }
+    for (const [v, txt] of refs) {
+      svg.append(el("line", { class: "ref", x1: m.l, x2: W - m.r, y1: y(v), y2: y(v) }));
+      svg.append(el("text", { class: "ref-t", x: W - m.r - 4, y: y(v) - 5, "text-anchor": "end" }, txt));
+    }
+    for (const s of series) {
+      const pts = s.pts.filter((p) => p[1] != null);
+      const pl = el("polyline", { points: pts.map((p) => `${x(p[0])},${y(p[1])}`).join(" "), fill: "none", stroke: s.color, "stroke-width": s.w || 2, "stroke-linejoin": "round", ...(s.dash ? { "stroke-dasharray": s.dash } : {}) });
+      pl.append(el("title", {}, s.nombre));
+      svg.append(pl);
+    }
+    return svg;
+  }
+  const leyenda = (items) => `<div class="legend">${items.map(([c, t, d]) => `<span><i style="background:${c}${d ? ";opacity:.6" : ""}"></i>${t}</span>`).join("")}</div>`;
+  const mini = (items) => `<dl class="mini">${items.map(([k, v, c]) => `<div class="${c || ""}"><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
+  const pts = (se, f) => se.t.map((t, i) => [t, f(se.v[i])]);
+  const ptsF = (rows, f) => (rows || []).map((r) => [r.t, f(r)]);
+  const rps = (k) => (v) => v[k] / 10;
+  const p95 = (v) => (v["2xx"] > 0 ? v.total_p95_ms : null);
+  const cont = $("perfiles");
+  let hay = false;
+
+  function bloque(titulo, intro, kpis, paneles, nota) {
+    hay = true;
+    const d = document.createElement("div");
+    d.className = "perfil";
+    d.innerHTML = `<h3 style="font-size:17px">${titulo}</h3><p>${intro}</p>${mini(kpis)}<div class="grid2"></div>${nota ? `<p class="note" style="margin-top:10px">${nota}</p>` : ""}`;
+    const g = d.querySelector(".grid2");
+    for (const [h, svg, ley] of paneles) {
+      const p = document.createElement("div");
+      p.className = "panel";
+      p.innerHTML = `<h3>${h}</h3>`;
+      p.append(svg);
+      if (ley) p.insertAdjacentHTML("beforeend", ley);
+      g.append(p);
+    }
+    cont.append(d);
+  }
+  const sumar = (se, k, a = 0, b = Infinity) => se.v.reduce((s, v, i) => s + (se.t[i] >= a && se.t[i] < b ? v[k] : 0), 0);
+  const mediana = (a) => { const v = a.filter((x) => x != null).sort((x, y) => x - y); return v.length ? v[Math.floor(v.length / 2)] : null; };
+  const LEY_RPS = leyenda([["var(--data)", "Atendidas"], ["var(--err)", "Rechazadas (503)"]]);
+
+  // Sostenida
+  const so = D.corridas.filter((c) => c.perfil === "sostenida" && c.series && /DURACION=30m/.test(c.argumentos || "")).at(-1);
+  if (so) {
+    const se = so.series, r = se.recursos;
+    const rech = sumar(se, "SATURACION");
+    const memIni = mediana(r.filter((x) => x.t > 60 && x.t < 180).map((x) => x.mem)), memFin = mediana(r.filter((x) => x.t > se.t.at(-1) - 120).map((x) => x.mem));
+    bloque("Carga sostenida · 600 rps durante 30 min",
+      "Una tasa fija bastante por encima del pico de producción (518 rps) y por debajo de la capacidad operativa, con la mezcla de la línea base. Busca degradación con el tiempo: latencia que sube, memoria que crece sin techo, conexiones que se pierden.",
+      [["p95 total (mediana de ventanas)", `${fmt(mediana(se.v.map(p95)), 2)}<small>ms</small>`, "ok"],
+       ["Rechazos", `${fmt(100 * rech / (so.k6?.peticiones || 1), 2)}<small>%</small>`, "ok"],
+       ["Memoria gateway", `${ent(memIni)} → ${ent(memFin)}<small>MB</small>`],
+       ["Errores no controlados", `${ent(sumar(se, "5xx") - rech)}<small>5xx</small>`, "ok"]],
+      [["Peticiones por segundo", grafico([{ pts: pts(se, rps("2xx")), color: "var(--data)" }, { pts: pts(se, rps("SATURACION")), color: "var(--err)" }], { ymax: 700 }), LEY_RPS],
+       ["p95 total y memoria del gateway", grafico([{ pts: pts(se, p95), color: "var(--tail)" }], { log: true, ymin: 0.5, ymax: 100, etqY: (v) => `${v} ms` }), leyenda([["var(--tail)", "p95 total por ventana"]])],
+       ["Memoria del gateway", grafico([{ pts: r.map((x) => [x.t, x.mem]), color: "var(--ok)" }], { ymax: 512, refs: [[512, "límite 512 MB"]], etqY: (v) => `${ent(v)} MB` }), ""],
+       ["CPU del gateway", grafico([{ pts: r.map((x) => [x.t, x.cpu]), color: "var(--data)" }], { ymax: 200, refs: [[200, "2 CPU"]], etqY: (v) => `${ent(v)} %` }), ""]],
+      "Los 251 rechazos se concentran en cuatro ventanas de los primeros seis minutos. La ventana de 18,7 ms cerca del minuto 3:20 coincide con la generación del resumen anterior en la misma máquina, que le quitó CPU al laboratorio. La memoria sube unos 25 MB en 30 min y se estabiliza en el último tercio; una corrida más larga diría si tiene techo. El gateway consumió 1,23 ms de CPU por petición: el pico de producción (518 rps) ocuparía unos 0,64 núcleos.");
+  }
+
+  // Picos
+  const pi = ultima("picos");
+  if (pi) {
+    const se = pi.series;
+    const tramos = [[120, 170, 600], [340, 390, 1200], [560, 610, 2400]];
+    bloque("Picos de carga · 90 rps con saltos a 600, 1200 y 2400",
+      "La operación normal de la línea base (90 rps) con tres saltos de 30 s. Mide cuánto se rechaza durante el pico y si el gateway vuelve a la latencia de base inmediatamente después.",
+      tramos.map(([a, b, objetivo]) => {
+        const at = sumar(se, "2xx", a, b), re = sumar(se, "SATURACION", a, b);
+        return [`Rechazos en el pico de ${ent(objetivo)}`, `${fmt(100 * re / (at + re), 1)}<small>%</small>`, re ? "mal" : "ok"];
+      }).concat([["Recuperación", "≤ 10<small>s</small>", "ok"]]),
+      [["Peticiones por segundo", grafico([{ pts: pts(se, rps("2xx")), color: "var(--data)" }, { pts: pts(se, rps("SATURACION")), color: "var(--err)" }]), LEY_RPS],
+       ["p95 total", grafico([{ pts: pts(se, p95), color: "var(--tail)" }], { log: true, ymin: 0.5, ymax: 100, etqY: (v) => `${v} ms` }), ""]],
+      "Los picos de 600 y 1200 rps (1,2× y 2,3× el pico de producción) se absorben sin un solo rechazo. El de 2400 queda por encima de la capacidad: se atiende al tope (unas 1560 rps) y el resto se rechaza en la cola de la fuente, sin 5xx no controlados. En la ventana siguiente a cada pico el p95 ya está en su valor de base. El p95 de base (~4 ms a 90 rps) es mayor que a 600 rps (~1,9 ms): con poca carga la máquina baja la frecuencia de CPU; es una hipótesis, no está medida.");
+  }
+
+  // Ruptura
+  const ru = ultima("ruptura");
+  if (ru) {
+    const se = ru.series;
+    const atendMax = Math.max(...se.v.map((v) => v["2xx"] / 10));
+    const iCodo = se.v.findIndex((v) => v.SATURACION / (v["2xx"] + v.SATURACION) > 0.01);
+    const fin = se.v.slice(-15);
+    bloque("Punto de ruptura · rampa continua hasta 6000 rps",
+      "La tasa sube de forma continua durante 10 min hasta seis veces la capacidad operativa, se sostiene 1 min y después corre una fase de recuperación a 90 rps. Busca dónde deja de responder y cómo falla: rechazo explícito o errores, caída del proceso.",
+      [["Atendidas máximas", `${ent(atendMax)}<small>rps</small>`],
+       ["Rechazos > 1 % desde", iCodo >= 0 ? `${ent(se.v[iCodo].rps)}<small>rps</small>` : "—", "mal"],
+       ["Atendidas a 6000 rps", `${ent(se.v[se.v.findIndex((v) => v.rps > 5950)]["2xx"] / 10)}<small>rps</small>`, "mal"],
+       ["Recuperación a 90 rps", `${fmt(mediana(fin.map(p95)), 1)}<small>ms p95 · 0 errores</small>`, "ok"]],
+      [["Ofrecidas, atendidas y rechazadas", grafico([{ pts: pts(se, (v) => v.rps), color: "var(--muted)", w: 1.4, dash: "4 3" }, { pts: pts(se, rps("2xx")), color: "var(--data)" }, { pts: pts(se, rps("SATURACION")), color: "var(--err)" }]), leyenda([["var(--muted)", "Ofrecidas", 1], ["var(--data)", "Atendidas"], ["var(--err)", "Rechazadas (503)"]])],
+       ["p95 total y espera de conexión", grafico([{ pts: pts(se, p95), color: "var(--tail)" }, { pts: pts(se, (v) => v.adquisicion_p95_ms), color: "var(--err)", w: 1.4 }], { log: true, ymin: 0.005, ymax: 200, etqY: (v) => `${v} ms` }), leyenda([["var(--tail)", "p95 total (atendidas)"], ["var(--err)", "Espera de conexión p95"]])]],
+      `No hay punto de ruptura en el sentido de caída: hasta 6000 rps el proceso sigue vivo, sin OOM, y todo exceso sale como 503 SATURACION; no hay 500, 502 ni 504. La latencia de las atendidas se queda en ~35 ms, que es la espera en la cola del pool. Lo que sí se degrada es el caudal útil: de ~${ent(atendMax)} rps atendidas en el codo a ~1000 rps a 6000 ofrecidas, porque rechazar también consume la CPU del gateway. k6 no llegó a enviar 3521 peticiones (0,16 %) en el tramo final: el generador comparte la máquina.`);
+  }
+
+  // Saturación
+  const sa = ultima("saturacion");
+  if (sa) {
+    const F = sa.series.fuentes, le = F["oracle-lento"] || [], te = F["oracle-estres"] || [], pg = F["postgres-estres"] || [];
+    const meseta = le.filter((r) => r.t >= 70 && r.t < 360);
+    bloque("Saturación de una fuente · servicio lento a 800 rps",
+      "Un servicio de 50 ms en su propia fuente Oracle (pool de 10) recibe hasta 800 rps, cuatro veces lo que el pool puede atender. A la vez, dos testigos en otras fuentes: Oracle a 100 rps y PostgreSQL a 50 rps. Verifica que la saturación de una fuente no se propague (A27).",
+      [["Atendidas por la fuente lenta", `${ent(mediana(meseta.map((r) => r["2xx"] / 10)))}<small>rps · teórico 200</small>`],
+       ["p95 testigo Oracle", `${fmt(mediana(te.map((r) => r.total_p95_ms)), 1)}<small>ms · 0 errores</small>`, "ok"],
+       ["p95 testigo PostgreSQL", `${fmt(mediana(pg.map((r) => r.total_p95_ms)), 2)}<small>ms · 0 errores</small>`, "ok"],
+       ["Rechazos de la fuente lenta", `${fmt(100 * le.reduce((a, r) => a + r.SATURACION, 0) / le.reduce((a, r) => a + r.n, 0), 0)}<small>%</small>`, "mal"]],
+      [["Fuente lenta: atendidas y rechazadas", grafico([{ pts: ptsF(le, (r) => r.rps), color: "var(--muted)", w: 1.4, dash: "4 3" }, { pts: ptsF(le, (r) => r["2xx"] / 10), color: "var(--data)" }, { pts: ptsF(le, (r) => r.SATURACION / 10), color: "var(--err)" }]), leyenda([["var(--muted)", "Ofrecidas", 1], ["var(--data)", "Atendidas"], ["var(--err)", "Rechazadas (503)"]])],
+       ["p95 total por fuente", grafico([{ pts: ptsF(le, (r) => r.total_p95_ms), color: "var(--err)" }, { pts: ptsF(te, (r) => r.total_p95_ms), color: "var(--data)" }, { pts: ptsF(pg, (r) => r.total_p95_ms), color: "var(--ok)" }], { log: true, ymin: 0.1, ymax: 1000, etqY: (v) => `${v} ms` }), leyenda([["var(--err)", "Fuente lenta"], ["var(--data)", "Testigo Oracle"], ["var(--ok)", "Testigo PostgreSQL"]])]],
+      "La fuente lenta atiende ~195 rps, lo que permite el pool (10 conexiones ÷ 50 ms = 200 rps), y rechaza el resto. Sus atendidas esperan hasta ~270 ms en la cola (factor de cola 2). Los testigos no se enteran: misma latencia que sin la fuente saturada y ningún error.");
+  }
+
+  // Aislamiento
+  const ai = ultima("aislamiento");
+  if (ai) {
+    const F = ai.series.fuentes, ora = F["oracle-estres"] || [], pg = F["postgres-estres"] || [], ht = F["http-estres"] || [];
+    const ev = ai.series.eventos, caida = ev.find((e) => /detenido/.test(e.txt))?.t, vuelta = ev.find((e) => /iniciado/.test(e.txt))?.t;
+    const primeraOk = ora.find((r) => r.t > vuelta && r["2xx"] > 0)?.t;
+    const otros = (ai.k6?.estados?.["502"]) || 0;
+    bloque("Caída de una fuente · Oracle detenido 3 min",
+      "Tres fuentes a tasa constante (Oracle 100 rps, PostgreSQL 50, HTTP 50). A los 3 min se detiene el contenedor de Oracle y a los 6 min se vuelve a iniciar. Verifica la falla rápida, el aislamiento de las demás fuentes y la recuperación (A21).",
+      [["Respuesta con Oracle caído", `${fmt(mediana(ora.filter((r) => r.t > caida + 10 && r.t < vuelta).map((r) => r.total_p95_ms)), 2)}<small>ms p95 · 503</small>`, "ok"],
+       ["Errores en PostgreSQL y HTTP", `${ent([...pg, ...ht].reduce((a, r) => a + r["5xx"] + r["4xx"], 0))}`, "ok"],
+       ["Vuelve a atender", primeraOk != null ? `≤ ${ent(primeraOk + 10 - vuelta)}<small>s del arranque</small>` : "—"],
+       ["502 en el instante de la caída", `${otros}<small>cuentan para la racha (R16)</small>`]],
+      [["Oracle: atendidas y rechazadas", grafico([{ pts: ptsF(ora, (r) => r["2xx"] / 10), color: "var(--data)" }, { pts: ptsF(ora, (r) => r.FUENTE_NO_DISPONIBLE / 10), color: "var(--err)" }], { ymax: 120, marcas: caida != null ? [[caida, vuelta, "Oracle detenido"]] : [] }), leyenda([["var(--data)", "Atendidas"], ["var(--err)", "503 FUENTE_NO_DISPONIBLE"]])],
+       ["p95 total por fuente", grafico([{ pts: ptsF(ora, (r) => r.total_p95_ms), color: "var(--data)" }, { pts: ptsF(pg, (r) => r.total_p95_ms), color: "var(--ok)" }, { pts: ptsF(ht, (r) => r.total_p95_ms), color: "var(--tail)" }], { log: true, ymin: 0.1, ymax: 100, etqY: (v) => `${v} ms`, marcas: caida != null ? [[caida, vuelta, ""]] : [] }), leyenda([["var(--data)", "Oracle"], ["var(--ok)", "PostgreSQL"], ["var(--tail)", "HTTP"]])]],
+      `Con Oracle caído, sus peticiones se rechazan en menos de 0,5 ms con 503 FUENTE_NO_DISPONIBLE, sin esperar el tiempo de espera de conexión. PostgreSQL y HTTP no tienen ningún error. Su p95 sube de ~0,65 a ~2,4 ms mientras Oracle está caído y vuelve al valor anterior junto con Oracle; la causa no está medida (puede ser la frecuencia de CPU con menos carga, como en los picos). El tiempo hasta volver a atender incluye el arranque de Oracle Free, que no se separa del de la verificación del gateway. Los ${otros} 502 son peticiones que estaban en curso cuando se cortó la conexión: el resultado es incierto, así que siguen siendo 502, pero desde R16 cuentan para la regla de tres fallas. La fuente pasó a no disponible a los 46 ms del primer corte, frente a 117 ms en la corrida anterior a la corrección. Corrida <code>${esc(ai.dir)}</code>.`);
+  }
+
+  // Memoria: antes y después de R15
+  const memoria = D.corridas.filter((c) => c.perfil === "memoria" && c.series && !c.descartada);
+  const tam = (c) => (c.argumentos || "").replace("TAMANO_MB=", "");
+  const COL = { "1": "var(--ok)", "5": "var(--tail)", "9.5": "var(--err)" };
+  const bloqueMem = (me, titulo, intro, nota, extra) => {
+    if (!me.length) return;
+    bloque(titulo, intro,
+      me.map((c) => {
+        const oom = c.proceso?.oom === "true", mx = Math.max(...c.series.recursos.map((r) => r.mem));
+        return [`${tam(c).replace(".", ",")} MB`, oom ? `OOM<small>a ${c.series.t.at(-1) < 160 ? 25 : 50} VU</small>` : `${ent(mx)}<small>MB máx.</small>`, oom ? "mal" : "ok"];
+      }).concat(extra ? [extra] : []),
+      [["Memoria del gateway", grafico(me.map((c) => ({ pts: c.series.recursos.filter((r) => r.mem > 0).map((r) => [r.t, r.mem]), color: COL[tam(c)] })), { ymax: 540, refs: [[512, "límite 512 MB"]], etqY: (v) => `${ent(v)} MB`, alto: 260 }), leyenda(me.map((c) => [COL[tam(c)], `${tam(c).replace(".", ",")} MB`]))],
+       ["Atendidas y rechazadas por segundo", grafico(me.flatMap((c) => [{ pts: pts(c.series, rps("2xx")), color: COL[tam(c)] }, { pts: pts(c.series, rps("SATURACION")), color: COL[tam(c)], w: 1.2, dash: "4 3" }]), { alto: 260 }), leyenda([["var(--muted)", "Línea llena: atendidas"], ["var(--muted)", "Punteada: 503", 1]])]],
+      nota);
+  };
+  const INTRO_MEM = "Peticiones POST con un cuerpo de 1, 5 o 9,5 MB (el límite es 10 MB, A42) y concurrencia creciente: 5, 10, 25 y 50 usuarios virtuales, 1 min cada uno. Busca a partir de qué memoria en vuelo el gateway deja de funcionar dentro de sus 512 MB.";
+  bloqueMem(memoria.filter((c) => c.dir < "20261030"), "Memoria · antes de la corrección (29/10)", INTRO_MEM,
+    "Con 1 MB el gateway llega a ~175 MB con 50 en vuelo. Con 5 MB y 50 usuarios, y con 9,5 MB y 25, el sistema mata el proceso por memoria (exit 137) y las peticiones en curso se pierden. Cada petición en vuelo ocupa unas 2,5 a 3 veces su cuerpo, y la cola por fuente no protege porque el cuerpo ya está en memoria cuando llega a ella. Las dos corridas con OOM figuran como descartadas por A32 (faltan líneas de las peticiones perdidas); el resultado es justamente ese.",
+    ["Memoria por petición en vuelo", "~2,5–3×<small>el cuerpo</small>"]);
+  bloqueMem(memoria.filter((c) => c.dir >= "20261030"), "Memoria · después de la corrección R15 (31/10)",
+    "Mismo guion, con un presupuesto de 64 MB para la suma de cuerpos en curso (<code>SING_CUERPOS_EN_VUELO_MAX_BYTES</code>). Cada petición reserva su tamaño antes de leer el cuerpo; si no entra, 503 SATURACION en el borde, sin leerlo.",
+    "Ninguna corrida cae: la memoria máxima no pasa de ~210 MB. Mientras la suma de cuerpos entra en el presupuesto no hay rechazos (5 MB × 10 = 50 MB); por encima, el exceso se rechaza en el borde con un p95 de 97 µs. Con 9,5 MB las atendidas bajan de 36 a 13 por segundo con 50 usuarios: los clientes de la prueba reintentan sin pausa y cada intento empieza a subir 9,5 MB antes del corte. La mayoría de esos 503 le llegan a k6 como conexión cortada, porque el gateway responde y cierra sin leer el cuerpo, como con el 413; se documentó (R19) con la recomendación de <code>Expect: 100-continue</code>. Con 1 MB los 503 son de la cola de la fuente (A27), no del presupuesto.",
+    ["Rechazo en el borde", "97 µs<small>p95</small>", "ok"]);
+  if (!hay) $("sec-perfiles").hidden = true;
+}
+
+/* ---------- costo de observar ---------- */
+{
+  const obs = D.corridas.filter((c) => c.perfil === "sostenida" && c.servidor && /DURACION=8m/.test(c.argumentos || ""));
+  if (!obs.length) $("sec-observar").hidden = true;
+  else {
+    const prop = (c) => Number(c.entorno?.SING_TRAZAS_PROPORCION ?? 0.1);
+    obs.sort((a, b) => prop(a) - prop(b));
+    $("tabla-obs").innerHTML = `<thead><tr><th class="l">Trazado</th><th>Peticiones</th><th>Propio p50</th><th>Propio p95</th><th>Propio p99</th><th>Total p95</th><th>CPU por petición</th><th class="l">Corrida</th></tr></thead><tbody>` +
+      obs.map((c) => { const v = c.servidor; return `<tr class="${prop(c) === 0.1 ? "cap" : ""}"><td class="l">${fmt(100 * prop(c), 0)} %${prop(c) === 0.1 ? " (defecto)" : ""}</td><td>${ent(v.n)}</td><td>${fmt(v.propio_p50, 2)} ms</td><td>${fmt(v.propio_p95, 2)} ms</td><td>${fmt(v.propio_p99, 2)} ms</td><td>${fmt(v.total_p95, 2)} ms</td><td>${fmt(v.cpu_ms_por_peticion, 2)} ms</td><td class="l mono">${esc(c.dir)}</td></tr>`; }).join("") + "</tbody>";
+    $("nota-obs").innerHTML = "Al 10 % el efecto del trazado queda por debajo del ruido entre corridas iguales (~0,1 ms): la corrida sin trazado dio un p95 mayor. Al 100 % sube algo la mediana y la CPU por petición. El micro-benchmark de la fase 8 midió 1,9 µs por petición al 10 %. Sin colector OTLP en el laboratorio: las trazas se generan pero no se exportan; la exportación es en lotes, fuera del camino de la petición.";
+  }
+}
+
+/* ---------- comparativa ---------- */
+{
+  const so = D.corridas.filter((c) => c.perfil === "sostenida" && c.series && /DURACION=30m/.test(c.argumentos || "")).at(-1);
+  const r404 = D.corridas.filter((c) => c.perfil === "rechazo" && c.servidor).at(-1);
+  const cap = (inc.find((e) => e.objetivo === 1000)) || {};
+  $("kpis-comp").innerHTML = [
+    ["data", "Costo propio p95 / p95 de producción", "≈ 2<small>%</small>", `${fmt(cap.propio_p95, 2)} ms frente a 94,4 ms (global)`],
+    ["ok", "Capacidad / carga normal", "11<small>×</small>", "~1000 rps en una instancia de 2 CPU frente a 88,6 rps"],
+    ["ok", "Rechazo de ruta inexistente, p95", r404 ? `${fmt(r404.servidor.total_p95, 2)}<small>ms</small>` : "—", "api-helios: 5,6 ms"],
+    ["", "CPU por petición", "1,23<small>ms</small>", "pico de producción ≈ 0,64 núcleos"],
+  ].map(([c, k, v, n]) => `<div class="kpi ${c}"><div class="k">${k}</div><div class="v">${v}</div><div class="n">${n}</div></div>`).join("");
+  const filas = [["Registro único (85,7 %)", 74.9, 1.37], ["Escritura (9,6 %)", 82.0, 1.60], ["Conjunto de resultados (4,6 %)", 149.0, 0.75], ["Global (a 1000 rps)", 94.4, cap.propio_p95 ?? 1.72]];
+  $("tabla-comp").innerHTML = `<thead><tr><th class="l">Perfil</th><th>api-helios p95</th><th>Gateway propio p95</th><th>Proporción</th></tr></thead><tbody>` +
+    filas.map(([n, a, g]) => `<tr><td class="l">${n}</td><td>${fmt(a, 1)} ms</td><td>${fmt(g, 2)} ms</td><td>${fmt(100 * g / a, 1)} %</td></tr>`).join("") + "</tbody>";
+  $("tabla-404").innerHTML = `<thead><tr><th class="l"></th><th>p50</th><th>p95</th><th>p99</th></tr></thead><tbody>` +
+    `<tr><td class="l">api-helios (producción, 502.366)</td><td>2,8 ms</td><td>5,6 ms</td><td>18,0 ms</td></tr>` +
+    (r404 ? `<tr class="cap"><td class="l">Gateway (laboratorio, ${ent(r404.servidor.n)} a 90 rps)</td><td>${fmt(r404.servidor.total_p50, 2)} ms</td><td>${fmt(r404.servidor.total_p95, 2)} ms</td><td>${fmt(r404.servidor.total_p99, 2)} ms</td></tr>` : "") + "</tbody>";
+}
+
+/* ---------- seguridad ---------- */
+if (!seg.length) {
+  $("sec-seguridad").hidden = true;
+} else {
+  const PUNTOS = [
+    ["Autenticación", "Ninguna ruta sin credencial válida; seis tokens adversos (A12, A25)."],
+    ["Autorización", "Ningún consumidor fuera de su alcance (A11)."],
+    ["Inyección", "Valores maliciosos enlazados y devueltos literales por Oracle y PostgreSQL (A41)."],
+    ["Validación", "Tipos, cuerpo bien formado y rutas antes de tocar la fuente (A40)."],
+    ["Credenciales", "Secretos ausentes de la base, el disco, el log y los endpoints; administración aislada (A22, A42)."],
+    ["Errores", "Sin detalle nativo hacia el consumidor; rango reservado y cabeceras (A13, A16, A26)."],
+    ["Tráfico", "Cuota por consumidor sin afectar a otros; X-Forwarded-For no confiable (A34, A42)."],
+  ];
+  $("intro-seg").innerHTML = `Caja negra: la imagen del gateway contra Oracle, PostgreSQL y un upstream HTTP reales, con un catálogo propio y claves distintivas para detectar fugas. Complementa los tests de unidad e integración de las fases 4 a 10. Corrida <code>${esc(D.seguridad.corrida)}</code>.`;
+  $("matriz").innerHTML = PUNTOS.map(([p, d]) => {
+    const cs = seg.filter((c) => c.punto === p), ok = cs.filter((c) => c.resultado === "✓").length;
+    if (!cs.length) return "";
+    return `<div class="punto"><div class="cab"><b>${p}</b><span class="cnt">${ok}/${cs.length}</span></div><div class="barra"><span style="width:${100 * ok / cs.length}%"></span></div><p>${d}</p></div>`;
+  }).join("") + `<div class="punto"><div class="cab"><b>Transporte</b><span class="st pen">No verificado</span></div><p>El TLS termina en el balanceador (A42) y hacia las fuentes depende de la cadena de conexión. Sin TLS en el laboratorio: queda como limitación.</p></div>`;
+  let filtro = "todos";
+  const pintar = () => {
+    const cs = seg.filter((c) => filtro === "todos" || (filtro === "falla" ? c.resultado !== "✓" : c.punto === filtro));
+    $("tabla-seg").innerHTML = `<thead><tr><th class="l">Caso</th><th class="l">Punto</th><th class="l">Decisión</th><th class="l">Qué se verifica</th><th class="l">Esperado</th><th class="l">Obtenido</th><th class="l">Resultado</th></tr></thead><tbody>` +
+      cs.map((c) => `<tr><td class="l mono">${esc(c.id)}</td><td class="l">${esc(c.punto)}</td><td class="l">${esc(c.decision)}</td><td class="l w">${esc(c.caso)}</td><td class="l w">${esc(c.esperado)}</td><td class="l w">${esc(c.obtenido)}</td><td class="l">${c.resultado === "✓" ? est("ok", "Cumple") : est("no", "No cumple")}</td></tr>`).join("") + "</tbody>";
+    for (const b of $("filtro-seg").children) b.setAttribute("aria-pressed", b.dataset.f === filtro);
+  };
+  const fallas = seg.filter((c) => c.resultado !== "✓").length;
+  $("filtro-seg").innerHTML = [["todos", `Todos (${seg.length})`], ...(fallas ? [["falla", `No cumple (${fallas})`]] : []), ...PUNTOS.filter(([p]) => seg.some((c) => c.punto === p)).map(([p]) => [p, p])]
+    .map(([f, t]) => `<button type="button" data-f="${esc(f)}">${esc(t)}</button>`).join("");
+  $("filtro-seg").addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (b) { filtro = b.dataset.f; pintar(); } });
+  pintar();
+}
+
+/* ---------- hallazgos ---------- */
+$("hallazgos").innerHTML = [
+  ["ok", "R15 · Capacidad", "Cuerpos grandes concurrentes agotaban la memoria",
+    "Con cuerpos de 5 MB y 50 peticiones en vuelo, o de 9,5 MB y 25, el gateway superaba sus 512 MB y el sistema lo mataba. A42 limita cada cuerpo, no la suma, y la cola por fuente (A27) llega tarde: el cuerpo ya se leyó.",
+    "Corregido: presupuesto de 64 MB para la suma de cuerpos en curso, reservado antes de leer; sin lugar, 503 SATURACION en el borde. Repetido: ninguna corrida cae, memoria máxima ~210 MB."],
+  ["ok", "R16 · Errores", "El corte de una conexión ya tomada no contaba como falla de conexión",
+    "Al caer Oracle, las peticiones que ya tenían conexión recibían 502 y no alimentaban la regla de tres fallas (A41).",
+    "Corregido en Oracle y PostgreSQL: sigue 502 (el resultado es incierto), pero cuenta para la racha. Repetido: la fuente pasa a no disponible a los 46 ms del corte (antes 117 ms)."],
+  ["ok", "R17 · Seguridad", "Una fuente podía resolver cualquier variable de entorno del proceso",
+    "<code>{\"$secreto\":\"NOMBRE\"}</code> se resolvía sin restricción: una fuente podía pedir <code>SING_CATALOGO_DSN</code> o <code>SING_CREDENCIAL_ADMIN</code>.",
+    "Corregido: solo se resuelven nombres <code>SING_SECRETO_*</code>; caso CR7. Limitación: no separa los secretos de una fuente de los de otra."],
+  ["ok", "R18 · Validación", "Una query con «;» sin codificar se aceptaba en silencio",
+    "La biblioteca estándar descartaba el par y el parámetro llegaba como ausente (caso IN13).",
+    "Corregido: 400 PARAMETRO_INVALIDO con detalles «consulta», antes de delegar."],
+  ["pen", "R19 · Capacidad", "Los rechazos de cuerpos grandes llegan como conexión cortada",
+    "El gateway responde 503 (o 413) y cierra sin leer el cuerpo; un cliente que todavía envía ve <code>connection reset</code>.",
+    "Documentado, sin cambio: se recomienda a los consumidores de cuerpos grandes <code>Expect: 100-continue</code> (docs/operacion.md)."],
+  ["pen", "R20 · Dependencias", "govulncheck: 12 vulnerabilidades alcanzables",
+    "Todas en la biblioteca estándar de Go 1.26.8 y en <code>golang.org/x/net</code> v0.58.0; ninguna en código propio. Las de HTTP/2 no se alcanzan por la red en el despliegue (HTTP/1.1, TLS en el balanceador).",
+    "Se dejan como limitación de Release 3; se corrigen con Go ≥ 1.26.10 y x/net ≥ v0.60.0."],
+  ["run", "Capacidad", "Bajo sobrecarga, rechazar consume la capacidad de atender",
+    "En la rampa de ruptura, las atendidas caen de ~1650 rps en el codo a ~1000 rps con 6000 ofrecidas: el gateway gasta CPU en recibir y rechazar. Sin errores no controlados ni caída del proceso.",
+    "Para el informe: comportamiento esperado sin limitación previa en el balanceador."],
+  ["run", "Capacidad", "El codo no separa CPU del gateway y pool",
+    "A 1300 rps la CPU del gateway llega a ~160 % de 200 % y, a la vez, aparece espera por conexión.",
+    "Sin atribuir: haría falta una corrida con pool más grande o más CPU."],
+].map(([c, k, t, p, q]) => `<div class="hallazgo"><span class="st ${c}">${k}</span><div><h3>${t}</h3><p>${p}</p><p class="q">${q}</p></div></div>`).join("");
+
+/* ---------- corridas ---------- */
+const nombre = Object.fromEntries(PERFILES);
+$("tabla-corridas").innerHTML = `<thead><tr><th class="l">Perfil</th><th class="l">Inicio (UTC)</th><th class="l">Parámetros</th><th>Peticiones</th><th>p95 total</th><th>No 2xx</th><th class="l">Códigos</th><th class="l">Proceso</th><th class="l">Validación</th><th class="l">Carpeta</th></tr></thead><tbody>` +
+  D.corridas.map((c) => {
+    const k = c.k6;
+    const codigos = k ? Object.entries(k.estados).map(([s, n]) => `${s}: ${ent(n)}`).join(" · ") : "";
+    const proc = c.proceso ? (c.proceso.oom === "true" ? est("no", "OOM") : c.proceso.estado === "running" ? est("ok", "Vivo") : est("no", c.proceso.estado)) : est("run", "En curso");
+    const val = c.descartada ? `<span title="${esc(c.descartada)}">${est("no", "Descartada: reposo del equipo")}</span>` : !c.fin ? est("run", "En curso") : c.valida ? est("ok", "Válida") : est("no", "Descartada");
+    const params = [c.argumentos, c.entorno?.SING_TRAZAS_PROPORCION && c.perfil === "sostenida" ? `trazas=${c.entorno.SING_TRAZAS_PROPORCION}` : ""].filter(Boolean).join(" ");
+    return `<tr><td class="l">${esc(nombre[c.perfil] || c.perfil)}</td><td class="l mono">${esc((c.inicio || "").replace("T", " ").replace("Z", ""))}</td><td class="l mono">${esc(params || "defecto")}</td><td>${k ? ent(k.peticiones) : "—"}</td><td>${k ? fmt(k.p95, 1) + " ms" : "—"}</td><td>${k ? fmt(100 * k.fallidas, 1) + " %" : "—"}</td><td class="l">${esc(codigos)}</td><td class="l">${proc}</td><td class="l">${val}</td><td class="l mono">${esc(c.dir)}</td></tr>`;
+  }).join("") + "</tbody>";
+
+/* ---------- condiciones ---------- */
+$("condiciones").innerHTML = [
+  ["Asignación fija", "El gateway corre con 2 CPU y 512 MB (memoria sin swap). Los límites que se informan valen para esa asignación, no para producción."],
+  ["Máquina compartida", "k6, Oracle Free y el gateway corren en la misma máquina (8 CPU, Docker Desktop, Apple Silicon). Oracle Free se limita a 2 hilos de CPU."],
+  ["Catálogo versionado", "Semilla <code>estres</code> (A44 §3), sin cuotas para que un 429 no corte la carga antes del límite. Pool de 10 conexiones y factor de cola 2 en todas las fuentes."],
+  ["Modelo abierto", "k6 genera la carga por tasa de llegada: la latencia de una respuesta no frena la siguiente petición, así que no se pierden mediciones bajo saturación."],
+  ["Interferencia", "La generación del resumen anterior le quitó CPU al laboratorio durante ~1 min, en el minuto 3 de la carga sostenida: una ventana con p95 de 18,7 ms. Queda como condición de la corrida; no cambia la conclusión."],
+  ["Energía", "El equipo corre a batería. La noche del 30/10 entró en reposo tres veces y Docker quedó congelado: las dos corridas de memoria que lo atravesaron se descartaron y se repitieron con el reposo inhibido (<code>caffeinate</code>). Desde entonces cada corrida registra el estado de energía."],
+  ["Supuestos", "Cuerpo de escritura de unos 500 bytes (la línea base no registra el tamaño de entrada). Un servicio por tipo de petición, sin la concentración en pocos servicios de producción. Sin GOMEMLIMIT: se mide la configuración tal como se despliega."],
+].map(([t, p]) => `<li><span class="st pen">${t}</span><div><p style="color:var(--ink)">${p}</p></div></li>`).join("");
+
+
+/* ---------- enlaces a las referencias ---------- */
+{
+  const titulo = (id) => document.querySelector(`#m-${id} h3`)?.textContent || "";
+  const REGLAS = [
+    [/costo propio|propio/i, "propio"], [/runtime/i, "runtime"], [/espera/i, "adq"],
+    [/vista por k6/i, "cliente"], [/total|latencia|respuesta con/i, "total"],
+    [/mediana de ventanas|por ventana/i, "ventana"], [/p50|p95|p99|percentil/i, "pct"],
+    [/rechaz|503|saturaci/i, "rechazo"], [/errores no controlados|5xx|502/i, "5xx"],
+    [/capacidad/i, "cap"], [/^codo/i, "codo"], [/cpu por petici/i, "cpupet"], [/cpu/i, "cpu"],
+    [/memoria/i, "mem"], [/rps|atendidas|peticiones por segundo/i, "rps"], [/validaci/i, "valida"],
+    [/api-helios|línea base/i, "base"], [/proporci/i, "prop"],
+  ];
+  const marcar = (el) => {
+    if (!el || el.querySelector("a.mref")) return;
+    const texto = el.textContent;
+    // En «Corridas», la latencia es la que midió k6, no la del servidor.
+    const ids = el.closest("#tabla-corridas") && /p95/.test(texto) ? ["cliente"] : [];
+    for (const [re, id] of REGLAS) {
+      if (ids.length === 2 || ids[0] === "cliente") break;
+      if (re.test(texto) && !ids.includes(id) && document.getElementById(`m-${id}`)) {
+        if (id === "cpu" && ids.includes("cpupet")) continue;
+        ids.push(id);
+      }
+    }
+    for (const id of ids) {
+      const a = document.createElement("a");
+      a.className = "mref"; a.href = `#m-${id}`; a.textContent = "?";
+      a.title = titulo(id); a.setAttribute("aria-label", `Qué es: ${titulo(id)}`);
+      el.append(a);
+    }
+  };
+  document.querySelectorAll("main section:not(#referencias):not(#sec-seguridad) :is(.kpi .k, .mini dt, th, .panel > h3)").forEach(marcar);
+  document.querySelectorAll("#sec-seguridad .punto .cab b").forEach((b) => {
+    const a = document.createElement("a"); a.className = "mref"; a.href = "#m-caso"; a.textContent = "?";
+    a.title = "Caso de seguridad"; a.setAttribute("aria-label", "Qué es: caso de seguridad"); b.append(a);
+  });
+}
+$("pie").innerHTML = `Generado ${esc(D.generado)} desde <code>docs/release3/</code>. Decisiones citadas: <code>docs/decisiones_arquitectura.md</code>.`;
+</script>

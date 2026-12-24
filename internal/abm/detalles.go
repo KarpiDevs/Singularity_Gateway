@@ -14,6 +14,7 @@ import (
 	"strings"
 
 	"singularity/internal/nucleo/fuentes"
+	"singularity/internal/nucleo/snapshot"
 )
 
 // Campo es un dato del formulario de detalles_conexion.
@@ -184,6 +185,10 @@ func DetallesDeFormulario(tipo string, form url.Values, anterior []byte) ([]byte
 			// A22: se guarda la referencia, nunca el valor.
 			if !reReferencia.MatchString(v) {
 				return nil, fmt.Errorf("%s: escribí el nombre de la variable de entorno (letras, dígitos y _), no el valor", c.Etiqueta)
+			}
+			// D3: el gateway solo resuelve nombres del espacio SING_SECRETO_*.
+			if !strings.HasPrefix(v, snapshot.PrefijoSecreto) || v == snapshot.PrefijoSecreto {
+				return nil, fmt.Errorf("%s: el nombre debe empezar con %s (p. ej. %sORACLE_CLAVE)", c.Etiqueta, snapshot.PrefijoSecreto, snapshot.PrefijoSecreto)
 			}
 			poner(doc, c.Ruta, map[string]any{"$secreto": v})
 		default:

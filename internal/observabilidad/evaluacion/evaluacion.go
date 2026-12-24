@@ -32,6 +32,10 @@ type Servicio struct {
 type Informe struct {
 	Lineas    int
 	Versiones []int64
+	// SinVersion cuenta las líneas con version_snapshot 0: peticiones
+	// rechazadas en el borde antes de consultar el snapshot (413, presupuesto
+	// de cuerpos de R15). No indican una recarga.
+	SinVersion int
 	Servicios map[string]*Servicio
 }
 
@@ -68,7 +72,11 @@ func Analizar(r io.Reader, esperadas int) (*Informe, error) {
 			continue
 		}
 		inf.Lineas++
-		versiones[l.Version] = true
+		if l.Version == 0 {
+			inf.SinVersion++
+		} else {
+			versiones[l.Version] = true
+		}
 		s := crudo[l.ServiceID]
 		if s == nil {
 			s = map[string][]time.Duration{}

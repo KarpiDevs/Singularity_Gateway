@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"strings"
 )
 
 // ClaveSecreto es la convención de escritura de una referencia (A22).
@@ -16,6 +17,22 @@ type ErrSecretoNoResuelto struct{ Referencia string }
 
 func (e ErrSecretoNoResuelto) Error() string {
 	return fmt.Sprintf("referencia a secreto %q sin valor", e.Referencia)
+}
+
+// PrefijoSecreto delimita el espacio de nombres resoluble (D3, Release 3):
+// una referencia solo puede nombrar variables con este prefijo, de modo que
+// una fuente no alcanza la configuración del propio proceso (SING_CATALOGO_DSN,
+// SING_CREDENCIAL_ADMIN) ni el resto del entorno. No separa los secretos de
+// una fuente de los de otra: eso queda como limitación documentada.
+const PrefijoSecreto = "SING_SECRETO_"
+
+// ErrSecretoFueraDeEspacio indica una referencia cuyo nombre no lleva
+// PrefijoSecreto. Se trata como fallo de construcción de la fuente, igual que
+// un secreto ausente; no se consulta el origen.
+type ErrSecretoFueraDeEspacio struct{ Referencia string }
+
+func (e ErrSecretoFueraDeEspacio) Error() string {
+	return fmt.Sprintf("referencia a secreto %q fuera del espacio %s*", e.Referencia, PrefijoSecreto)
 }
 
 // ResolverSecretos reemplaza todo objeto cuya única clave sea "$secreto" por
@@ -39,6 +56,13 @@ func ResolverSecretos(detalles json.RawMessage, buscar func(nombre string) (stri
 			if len(x) == 1 {
 				if nombre, ok := x[ClaveSecreto].(string); ok {
 					refs = append(refs, nombre)
+					if !strings.HasPrefix(nombre, PrefijoSecreto) || nombre == PrefijoSecreto {
+						// D3: fuera del espacio no se consulta el origen.
+						if errRes == nil {
+							errRes = ErrSecretoFueraDeEspacio{Referencia: nombre}
+						}
+						return ""
+					}
 					valor, ok := buscar(nombre)
 					if !ok && errRes == nil {
 						errRes = ErrSecretoNoResuelto{Referencia: nombre}

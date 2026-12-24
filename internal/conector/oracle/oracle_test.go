@@ -5,6 +5,7 @@ import (
 
 	"context"
 	"database/sql"
+	"database/sql/driver"
 	"encoding/json"
 	"errors"
 	"singularity/internal/abm"
@@ -190,6 +191,17 @@ func TestTraducirCodigo(t *testing.T) {
 	if e := traducirCodigo(1013, "cancel", causa); e.Codigo != contrato.TiempoAgotado {
 		t.Errorf("ORA-01013: %+v", e)
 	}
+	if e := traducirCodigo(942, "x", causa); e.ConexionPerdida {
+		t.Errorf("ORA-00942 no es pérdida de conexión: %+v", e)
+	}
+	// D2: los códigos observados en la corrida de aislamiento (ORA-01089,
+	// ORA-03135) y los de fin de canal: 502 sin detalle, cuentan para A41.
+	for _, c := range []int{1089, 3113, 3114, 3135, 1092, 28} {
+		e := traducirCodigo(c, "ORA-x: DPI-1080: connection was closed", causa)
+		if e.Estado != 502 || e.Codigo != contrato.FalloServicio || e.Detalles != "" || !e.ConexionPerdida {
+			t.Errorf("ORA-%05d: %+v", c, e)
+		}
+	}
 }
 
 func TestTraducirError(t *testing.T) {
@@ -207,11 +219,16 @@ func TestTraducirError(t *testing.T) {
 		"respuesta grande":    {errExcedida, contrato.EnvelopeNoConforme, 502},
 		"cabeceras ilegibles": {errEnvelopeInvalido, contrato.FalloServicio, 502},
 		"desconocido":         {errors.New("x"), contrato.FalloServicio, 502},
+		"conexión cerrada":    {sql.ErrConnDone, contrato.FalloServicio, 502},
+		"conexión inválida":   {driver.ErrBadConn, contrato.FalloServicio, 502},
 	}
 	for n, k := range casos {
 		e := c.TraducirError(k.err)
 		if e.Codigo != k.codigo || e.Estado != k.estado || e.Detalles != "" {
 			t.Errorf("%s: %+v", n, e)
+		}
+		if perdida := n == "conexión cerrada" || n == "conexión inválida"; e.ConexionPerdida != perdida {
+			t.Errorf("%s: ConexionPerdida=%v", n, e.ConexionPerdida)
 		}
 	}
 }

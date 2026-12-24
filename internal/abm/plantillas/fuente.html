@@ -37,7 +37,7 @@
   </div>
   <details {{if .Avanzado}}open{{end}}><summary>Avanzado: JSON adicional de <code>detalles_conexion</code> (por ejemplo, <code>retorno</code>)</summary>
     <textarea name="avanzado" aria-label="JSON adicional">{{.Avanzado}}</textarea>
-    <span class="ayuda">Los campos del formulario prevalecen sobre este JSON. Los secretos van siempre como <code>{"$secreto":"NOMBRE"}</code>.</span>
+    <span class="ayuda">Los campos del formulario prevalecen sobre este JSON. Los secretos van siempre como <code>{"$secreto":"SING_SECRETO_NOMBRE"}</code>.</span>
   </details>
   <p><button type="submit">Guardar</button></p>
 </form>
