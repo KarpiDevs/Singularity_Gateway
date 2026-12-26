@@ -1,0 +1,1 @@
+Corrida inválida: el equipo se suspendió dos veces (~15 min) durante la carga. Se repitió con caffeinate.

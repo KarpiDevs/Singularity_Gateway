@@ -1,0 +1,7 @@
+ Container singularity_gateway-oracle-1 Running 
+ Container singularity_gateway-muestreo-1 Running 
+ Container singularity_gateway-gateway-estres-1 Running 
+ Container singularity_gateway-catalogo-1 Running 
+ Container singularity_gateway-upstream-1 Running 
+ Container singularity_gateway-k6-run-98b5f9005431 Creating 
+ Container singularity_gateway-k6-run-98b5f9005431 Created 

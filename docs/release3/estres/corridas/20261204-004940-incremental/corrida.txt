@@ -1,0 +1,11 @@
+perfil: incremental
+inicio: 2026-12-04T03:49:54Z
+argumentos: ESCALONES=100,200,400,600,800,1000,1300,1600,2000,2500
+commit: 5375465 (con cambios sin commitear)
+imagen: sha256:fa9933c89160b059b7abccd6ab7eae552fa6aea9fa1ccca5c98f216ca377d26b
+recursos gateway: NanoCpus=1500000000 Memory=536870912
+entorno gateway: SING_TRAZAS_PROPORCION=0.10 
+energía: Now drawing from 'AC Power'  -InternalBattery-0 (id=25690211) 69%; charging; (no estimate) present: true 
+docker: 8 CPU, 8321798144 bytes, Docker Desktop
+fin: 2026-12-04T04:08:16Z · k6 salió con 0
+estado=running oom=false salida=0 reinicios=0

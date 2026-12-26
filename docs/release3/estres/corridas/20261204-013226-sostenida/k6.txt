@@ -1,0 +1,114 @@
+ Container singularity_gateway-catalogo-1 Running 
+ Container singularity_gateway-upstream-1 Running 
+ Container singularity_gateway-oracle-1 Running 
+ Container singularity_gateway-muestreo-1 Running 
+ Container singularity_gateway-gateway-estres-1 Running 
+ Container singularity_gateway-k6-run-8ab515d805f7 Creating 
+ Container singularity_gateway-k6-run-8ab515d805f7 Created 
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{tipo:conjunto}
+    ✓ 'p(95)>=0' p(95)=2.26ms
+
+    http_req_duration{tipo:escritura}
+    ✓ 'p(95)>=0' p(95)=2.85ms
+
+    http_req_duration{tipo:http}
+    ✓ 'p(95)>=0' p(95)=0s
+
+    http_req_duration{tipo:largo}
+    ✓ 'p(95)>=0' p(95)=0s
+
+    http_req_duration{tipo:lento}
+    ✓ 'p(95)>=0' p(95)=0s
+
+    http_req_duration{tipo:postgres}
+    ✓ 'p(95)>=0' p(95)=0s
+
+    http_req_duration{tipo:registro_unico}
+    ✓ 'p(95)>=0' p(95)=1.86ms
+
+    http_reqs{status:0}
+    ✓ 'count>=0' count=0
+
+    http_reqs{status:200}
+    ✓ 'count>=0' count=976630
+
+    http_reqs{status:201}
+    ✓ 'count>=0' count=103371
+
+    http_reqs{status:400}
+    ✓ 'count>=0' count=0
+
+    http_reqs{status:401}
+    ✓ 'count>=0' count=0
+
+    http_reqs{status:404}
+    ✓ 'count>=0' count=0
+
+    http_reqs{status:413}
+    ✓ 'count>=0' count=0
+
+    http_reqs{status:429}
+    ✓ 'count>=0' count=0
+
+    http_reqs{status:500}
+    ✓ 'count>=0' count=0
+
+    http_reqs{status:502}
+    ✓ 'count>=0' count=0
+
+    http_reqs{status:503}
+    ✓ 'count>=0' count=0
+
+    http_reqs{status:504}
+    ✓ 'count>=0' count=0
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......................: 1080001 600.027375/s
+    checks_succeeded...................: 100.00% 1080001 out of 1080001
+    checks_failed......................: 0.00%   0 out of 1080001
+
+    ✓ 2xx
+
+    HTTP
+    http_req_duration.......................................................: avg=1.29ms min=63.58µs  med=1.14ms p(90)=1.87ms p(95)=2.1ms  p(99)=2.88ms max=145.31ms count=1080001
+      { expected_response:true }............................................: avg=1.29ms min=63.58µs  med=1.14ms p(90)=1.87ms p(95)=2.1ms  p(99)=2.88ms max=145.31ms count=1080001
+      { tipo:conjunto }.....................................................: avg=1.57ms min=80.75µs  med=1.47ms p(90)=2.06ms p(95)=2.26ms p(99)=2.94ms max=104.59ms count=50876  
+      { tipo:escritura }....................................................: avg=1.98ms min=1.09ms   med=1.89ms p(90)=2.49ms p(95)=2.85ms p(99)=3.87ms max=101.86ms count=103371 
+      { tipo:http }.........................................................: avg=0s     min=0s       med=0s     p(90)=0s     p(95)=0s     p(99)=0s     max=0s       count=0      
+      { tipo:largo }........................................................: avg=0s     min=0s       med=0s     p(90)=0s     p(95)=0s     p(99)=0s     max=0s       count=0      
+      { tipo:lento }........................................................: avg=0s     min=0s       med=0s     p(90)=0s     p(95)=0s     p(99)=0s     max=0s       count=0      
+      { tipo:postgres }.....................................................: avg=0s     min=0s       med=0s     p(90)=0s     p(95)=0s     p(99)=0s     max=0s       count=0      
+      { tipo:registro_unico }...............................................: avg=1.2ms  min=63.58µs  med=1.1ms  p(90)=1.66ms p(95)=1.86ms p(99)=2.45ms max=145.31ms count=925754 
+    http_req_failed.........................................................: 0.00%   0 out of 1080001
+    http_reqs...............................................................: 1080001 600.027375/s
+      { status:0 }..........................................................: 0       0/s
+      { status:200 }........................................................: 976630  542.596475/s
+      { status:201 }........................................................: 103371  57.4309/s
+      { status:400 }........................................................: 0       0/s
+      { status:401 }........................................................: 0       0/s
+      { status:404 }........................................................: 0       0/s
+      { status:413 }........................................................: 0       0/s
+      { status:429 }........................................................: 0       0/s
+      { status:500 }........................................................: 0       0/s
+      { status:502 }........................................................: 0       0/s
+      { status:503 }........................................................: 0       0/s
+      { status:504 }........................................................: 0       0/s
+
+    EXECUTION
+    iteration_duration......................................................: avg=1.35ms min=624.58µs med=1.2ms  p(90)=1.93ms p(95)=2.17ms p(99)=2.98ms max=158.37ms count=1080001
+    iterations..............................................................: 1080001 600.027375/s
+    vus.....................................................................: 1       min=0            max=11 
+    vus_max.................................................................: 200     min=200          max=200
+
+    NETWORK
+    data_received...........................................................: 886 MB  493 kB/s
+    data_sent...............................................................: 859 MB  477 kB/s
+
+
+

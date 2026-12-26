@@ -1,0 +1,11 @@
+perfil: sostenida
+inicio: 2026-12-04T04:32:39Z
+argumentos: TASA=600 DURACION=30m
+commit: 5375465 (con cambios sin commitear)
+imagen: sha256:fa9933c89160b059b7abccd6ab7eae552fa6aea9fa1ccca5c98f216ca377d26b
+recursos gateway: NanoCpus=2000000000 Memory=536870912
+entorno gateway: SING_TRAZAS_PROPORCION=0.10 
+energía: Now drawing from 'AC Power'  -InternalBattery-0 (id=25690211) 100%; finishing charge; 0:07 remaining present: true 
+docker: 8 CPU, 8321798144 bytes, Docker Desktop
+fin: 2026-12-04T05:02:41Z · k6 salió con 0
+estado=running oom=false salida=0 reinicios=0

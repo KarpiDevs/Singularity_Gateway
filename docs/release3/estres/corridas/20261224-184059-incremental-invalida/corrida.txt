@@ -1,0 +1,9 @@
+perfil: incremental
+inicio: 2026-12-24T21:41:02Z
+argumentos: ESCALONES=100,200,400,600,800,1000,1300,1600,2000,2500
+commit: 713bca3
+imagen: sha256:baa589c70e4e9165a01a2879aa0773b306ade102883608715d52c23c3fc3689a
+recursos gateway: NanoCpus=1500000000 Memory=536870912
+entorno gateway: SING_TRAZAS_PROPORCION=0.10 
+energía: Now drawing from 'AC Power'  -InternalBattery-0 (id=25690211) 96%; charging; 0:22 remaining present: true 
+docker: 8 CPU, 8321798144 bytes, Docker Desktop
