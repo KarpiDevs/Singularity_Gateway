@@ -240,7 +240,7 @@ Las corridas de seguridad están en `docs/release3/seguridad/`, las del caso ORD
 
 ### D.4. Disponibilidad de las evidencias
 
-Las evidencias de la evaluación están en el repositorio, en la etiqueta `v1.0-libro`, salvo los datos de producción, que la autorización de la organización reserva al tribunal y a los docentes (tabla @tab:evidencias).
+Las evidencias de la evaluación están en el repositorio, en la etiqueta `v1.0-libro`, salvo los datos de producción, que la autorización de la organización reserva al tribunal y a los docentes y que están en la carpeta de acceso restringido de la sección 5.8 (tabla @tab:evidencias).
 
 Tabla: Disponibilidad de las evidencias {#tab:evidencias}
 
@@ -252,8 +252,8 @@ Tabla: Disponibilidad de las evidencias {#tab:evidencias}
 | Resumen de las pruebas, generado desde las corridas | `docs/release3/resumen_pruebas.html` | Repositorio público | Capítulo 6 |
 | Registro de decisiones y documento de cada fase | `docs/decisiones_arquitectura.md`, `docs/fase0.md` a `docs/fase11.md` | Repositorio público | Capítulos 3 a 5 y anexos A y B |
 | Este documento y sus fuentes | `docs/final/` | Repositorio público | — |
-| Serie diaria de producción (Instana) | `docs/release3/instana/` | Solo tribunal y docentes (anexo H); huellas en el repositorio | Sección 6.6 |
-| Tablero de la línea base de api-helios | Fuera del repositorio | Solo tribunal y docentes (anexo H): contiene nombres internos de servicios | Sección 1.6.2 |
+| Serie diaria de producción (Instana) | Carpeta de acceso restringido (sección 5.8) | Cuentas institucionales de la facultad (anexo H); huellas en el repositorio | Sección 6.6 |
+| Tablero de la línea base de api-helios, copia saneada | Carpeta de acceso restringido (sección 5.8) | Cuentas institucionales de la facultad (anexo H); servicios numerados en lugar de sus nombres internos | Sección 1.6.2 |
 
 **Integridad.** `docs/evidencias/SHA256SUMS` lleva la huella SHA-256 de cada archivo de evidencia de `docs/release3/` tal como se usó, incluidos los de producción que no se publican. Como GitHub no admite archivos de más de 100 MiB, los seis que superan los 95 MiB se versionan partidos en trozos de 90 MiB. `scripts/evidencias.sh reconstruir` une las partes y verifica todas las huellas; los datos de producción ausentes se informan como no publicados, no como errores.
 

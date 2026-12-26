@@ -14,4 +14,4 @@ scripts/evidencias.sh reconstruir   # une las partes y verifica las huellas de S
 
 `SHA256SUMS` tiene la huella de cada archivo tal como se usó. `partidos.txt` lista los que se versionan partidos.
 
-Los datos de producción de api-helios (`docs/release3/instana/` y el tablero de la línea base) no se publican: la autorización de la organización (anexo H del libro) limita su uso al tribunal evaluador y a los docentes responsables. Sus huellas sí están en `SHA256SUMS`, para verificar la copia que se les entrega.
+Los datos de producción de api-helios (`docs/release3/instana/` y el tablero de la línea base) no se publican: la autorización de la organización (anexo H del libro) limita su uso al tribunal evaluador y a los docentes responsables. Están en una carpeta de acceso restringido a las cuentas institucionales de la facultad (enlace en la sección 5.8 del libro); el tablero, en una copia saneada. Las huellas de la serie diaria están en `SHA256SUMS`.

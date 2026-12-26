@@ -198,4 +198,4 @@ Pedido de la profesora: confirmar la disponibilidad de las evidencias digitales 
 - **Nombre de la etiqueta:** `v1.0-libro`.
 - **Tamaño de partido:** 90 MiB, umbral 95 MiB (GitHub rechaza más de 100 MiB).
 - **«Lo que juega a favor»:** reparto del pico de producción en partes iguales entre las dos réplicas (≈ 260 rps cada una); no se midió el balanceo real.
-- **Entrega de los datos de producción al tribunal:** el libro dice que se facilitan a pedido; la vía (copia en mano o enlace privado) la define el autor.
+- **Datos de producción para el tribunal:** carpeta de Google Drive del autor, restringida a las cuentas institucionales de la facultad (decisión del autor, 26/12), con la serie de Instana y una copia saneada del tablero (servicios numerados por volumen, sin nombres ni códigos internos). El enlace está en 5.8 y en la tabla de disponibilidad del anexo D. El acceso por dominio es más amplio que «tribunal y docentes» del anexo H.
