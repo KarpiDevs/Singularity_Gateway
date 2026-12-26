@@ -1,0 +1,9 @@
+$ curl http://gateway-seguridad:8080/s/pg/clientes/1%27%20UNION%20SELECT%20current_user%20-- -H Authorization: Bearer <token>
+HTTP/1.1 200 OK
+Content-Length: 83
+Content-Type: application/json
+X-Request-Id: d2c998c6dbda0a30d583c9706037ab21
+X-Syn-Version: 1
+X-Syn-Version: 2
+Date: Thu, 24 Dec 2026 21:40:06 GMT
+{"cedula" : "1' UNION SELECT current_user --", "monto" : null, "inactivos" : false}

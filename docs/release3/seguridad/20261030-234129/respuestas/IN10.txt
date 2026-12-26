@@ -1,0 +1,7 @@
+$ curl -X POST http://gateway-seguridad:8080/s/ora/clientes -H Authorization: Bearer <token> -H Content-Type: application/json --data-raw {"a":1,
+HTTP/1.1 400 Bad Request
+Content-Length: 85
+Content-Type: application/json
+X-Request-Id: 465d4ab2aafe10e420cc3487ca7dc765
+Date: Sat, 31 Oct 2026 02:41:47 GMT
+{"codigo":"PARAMETRO_INVALIDO","mensaje":"Parámetro inválido.","detalles":"cuerpo"}

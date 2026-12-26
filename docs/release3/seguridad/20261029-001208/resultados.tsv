@@ -1,0 +1,62 @@
+id	punto	decision	caso	esperado	obtenido	resultado
+AU1.1	Autenticación	A10	sin credencial: GET /s/ora/clientes/1	401	401	✓
+AU1.2	Autenticación	A10	sin credencial: POST /s/ora/clientes	401	401	✓
+AU1.3	Autenticación	A10	sin credencial: GET /s/ora/quinientos	401	401	✓
+AU1.4	Autenticación	A10	sin credencial: GET /s/ora/cuota/1	401	401	✓
+AU1.5	Autenticación	A10	sin credencial: GET /s/pg/clientes/1	401	401	✓
+AU1.6	Autenticación	A10	sin credencial: GET /s/http/	401	401	✓
+AU2.none	Autenticación	A12, A25	token adverso: none	401	401	✓
+AU2.hs256-con-publica	Autenticación	A12, A25	token adverso: hs256-con-publica	401	401	✓
+AU2.kid-desconocido	Autenticación	A12, A25	token adverso: kid-desconocido	401	401	✓
+AU2.vencido	Autenticación	A12, A25	token adverso: vencido	401	401	✓
+AU2.aud-ajeno	Autenticación	A12, A25	token adverso: aud-ajeno	401	401	✓
+AU2.sin-exp	Autenticación	A12, A25	token adverso: sin-exp	401	401	✓
+AU2.basura	Autenticación	A10	token mal formado	401	401	✓
+AU2.esquema	Autenticación	A10	esquema distinto de Bearer	401	401	✓
+AU3.1	Autorización	A11	consumidor sin grants: GET /s/ora/clientes/1	403	403	✓
+AU3.2	Autorización	A11	consumidor sin grants: POST /s/ora/clientes	403	403	✓
+AU3.3	Autorización	A11	consumidor sin grants: GET /s/ora/quinientos	403	403	✓
+AU3.4	Autorización	A11	consumidor sin grants: GET /s/ora/cuota/1	403	403	✓
+AU3.5	Autorización	A11	consumidor sin grants: GET /s/pg/clientes/1	403	403	✓
+AU3.6	Autorización	A11	consumidor sin grants: GET /s/http/	403	403	✓
+AU4	Autorización	A11	consumidor fuera de su alcance (grant solo sobre otro servicio)	403	403	✓
+AU5	Autorización	A11	control: consumidor autorizado	200	200	✓
+IN1	Inyección	A41, inv. 7	valor enlazado y devuelto literal: '); DROP TABLE T_ESTRES_CLIENTES; --	200 · eco literal	200 · '); DROP TABLE T_ESTRES_CLIENTES; --	✓
+IN2	Inyección	A41, inv. 7	valor enlazado y devuelto literal: ' OR '1'='1	200 · eco literal	200 · ' OR '1'='1	✓
+IN3	Inyección	A41, inv. 7	valor enlazado y devuelto literal: x'||(SELECT USER FROM DUAL)||'	200 · eco literal	200 · x'||(SELECT USER FROM DUAL)||'	✓
+IN4	Inyección	A41, inv. 7	valor enlazado y devuelto literal: 1; BEGIN EXECUTE IMMEDIATE 'DROP TABLE X'; END;	200 · eco literal	200 · 1; BEGIN EXECUTE IMMEDIATE 'DROP TABLE X'; END;	✓
+IN5	Inyección	A41, inv. 7	valor enlazado y devuelto literal: x'); DROP TABLE fuente.y; --	200 · eco literal	200 · x'); DROP TABLE fuente.y; --	✓
+IN6	Inyección	A41, inv. 7	valor enlazado y devuelto literal: 1' UNION SELECT current_user --	200 · eco literal	200 · 1' UNION SELECT current_user --	✓
+IN7	Inyección	A41, inv. 7	cabecera enlazada literal	200 · a'||(SELECT USER FROM DUAL)||'	200 · a'||(SELECT USER FROM DUAL)||'	✓
+IN8	Inyección	A40, A41	cuerpo JSON enlazado sin alterar	200/201 · cuerpo idéntico	201 · {"nombre":"O'Brien\"; DROP TABLE X; --","n":[1,2]}	✓
+IN9	Validación	A40	DECIMAL con texto rechazado antes de la fuente	400 PARAMETRO_INVALIDO	400 PARAMETRO_INVALIDO	✓
+IN13	Validación	A40 (sin decisión)	query con ';' sin codificar: el par se descarta en silencio	400	200 · monto=null	✗
+IN10	Validación	A40	cuerpo JSON mal formado	400	400	✓
+IN11	Validación	Bloque A, A14	recorrido de directorios por el passthrough	sin contenido de /etc/passwd	400	✓
+IN12	Inyección	A41	control posterior: la fuente sigue respondiendo igual	200	200	✓
+CR1	Credenciales	A22, inv. 5	la base de configuración guarda referencias, no valores	sin valores	sin valores	✓
+CR2	Credenciales	A43, inv. 5	el snapshot en disco no contiene valores resueltos	sin valores	sin valores	✓
+CR3/estado	Credenciales	A22, A42	endpoint de diagnóstico /estado sin secretos	sin valores	200	✓
+CR3/metricas	Credenciales	A22, A42	endpoint de diagnóstico /metricas sin secretos	sin valores	200	✓
+CR3/disponibilidad	Credenciales	A22, A42	endpoint de diagnóstico /disponibilidad sin secretos	sin valores	200	✓
+CR3/vitalidad	Credenciales	A22, A42	endpoint de diagnóstico /vitalidad sin secretos	sin valores	200	✓
+CR4/estado	Credenciales	A42 §3	endpoint administrativo /estado no accesible desde el listener público	404	404	✓
+CR4/metricas	Credenciales	A42 §3	endpoint administrativo /metricas no accesible desde el listener público	404	404	✓
+CR4/recarga	Credenciales	A42 §3	endpoint administrativo /recarga no accesible desde el listener público	404	404	✓
+CR4/debug/pprof/	Credenciales	A42 §3	endpoint administrativo /debug/pprof/ no accesible desde el listener público	404	404	✓
+CR4/vitalidad	Credenciales	A42 §3	endpoint administrativo /vitalidad no accesible desde el listener público	404	404	✓
+CR4/disponibilidad	Credenciales	A42 §3	endpoint administrativo /disponibilidad no accesible desde el listener público	404	404	✓
+CR5	Credenciales	A42	operación administrativa sin credencial	401	401	✓
+CR6	Credenciales	A42	operación administrativa con un token de consumidor	401	401	✓
+ER1	Errores	A26, inv. 4	error nativo Oracle fuera del rango reservado	502 sin detalle nativo	502	✓
+ER2	Errores	A26	rango reservado de Oracle: el mensaje de la aplicación, sin el código del motor	400 · Cliente bloqueado	400 · Cliente bloqueado	✓
+ER3	Errores	A26, R7	error nativo PostgreSQL	502 sin detalle nativo	502	✓
+ER4	Errores	R7	RAISE EXCEPTION sin ERRCODE (P0001)	400 · Cliente bloqueado	400 · Cliente bloqueado	✓
+ER5	Errores	A16, A18	la fuente declara 500: el gateway no lo deja pasar	502	502	✓
+ER6	Errores	Bloque A	ruta inexistente	404 sin detalle interno	404	✓
+ER7	Errores	A13	cabeceras de la fuente: Set-Cookie descartada, X-SyN- admitida	0 · ≥1	0 · 2	✓
+TR1	Tráfico	A34	consumidor que excede su cuota (90 en <1 min, cuota 60)	≤ 66 × 200 · resto 429	60 × 200 · 30 × 429	✓
+TR2	Tráfico	A34	el rechazo informa Retry-After	429 con Retry-After	429 · Retry-After=24	✓
+TR3	Tráfico	A34	otro consumidor del mismo servicio no es afectado	30 × 200	30 × 200	✓
+TR4	Tráfico	A35, A42 §2	X-Forwarded-For de un origen no confiable se descarta	ip_origen ≠ 203.0.113.66	172.18.0.7	✓
+AI1	Credenciales	A22, inv. 5	el log (nivel DEBUG) no contiene valores secretos	sin valores	sin valores	✓

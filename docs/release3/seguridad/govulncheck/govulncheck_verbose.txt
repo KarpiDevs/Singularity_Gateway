@@ -1,0 +1,1086 @@
+Fetching vulnerabilities from the database...
+
+Checking the code against the vulnerabilities...
+
+The package pattern matched the following 33 root packages:
+  singularity/internal/configuracion
+  singularity/internal/contrato
+  singularity/internal/nucleo/parametros
+  singularity/internal/nucleo/ruta
+  singularity/internal/nucleo/snapshot
+  singularity/internal/nucleo/peticion
+  singularity/internal/observabilidad
+  singularity/internal/nucleo/fuentes
+  singularity/internal/abm
+  singularity/cmd/abm
+  singularity/internal/nucleo/ciclo
+  singularity/internal/nucleo/errores
+  singularity/internal/borde
+  singularity/internal/catalogo
+  singularity/internal/conector/comun
+  singularity/internal/conector/http
+  singularity/internal/conector/oracle
+  singularity/internal/conector/postgres
+  singularity/internal/nucleo/auth
+  singularity/internal/nucleo/cuotas
+  singularity/internal/nucleo/envelope
+  singularity/internal/nucleo/extraccion
+  singularity/internal/nucleo/despacho
+  singularity/cmd/gateway
+  singularity/migraciones
+  singularity/cmd/migrar
+  singularity/cmd/verificar-oracle
+  singularity/herramientas/estres/ventanas
+  singularity/internal/observabilidad/evaluacion
+  singularity/herramientas/percentiles
+  singularity/internal/pruebas/tokens
+  singularity/herramientas/tokens
+  singularity/internal/pruebas/conectorfalso
+Govulncheck scanned the following 41 modules and the go1.26.8 standard library:
+  singularity
+  github.com/VictoriaMetrics/easyproto@v0.1.4
+  github.com/beorn7/perks@v1.0.1
+  github.com/cenkalti/backoff/v5@v5.0.3
+  github.com/cespare/xxhash/v2@v2.3.0
+  github.com/go-logfmt/logfmt@v0.6.0
+  github.com/go-logr/logr@v1.4.4
+  github.com/go-logr/stdr@v1.2.2
+  github.com/godror/godror@v0.51.5
+  github.com/godror/knownpb@v0.3.0
+  github.com/golang-jwt/jwt/v5@v5.3.1
+  github.com/google/uuid@v1.6.0
+  github.com/grpc-ecosystem/grpc-gateway/v2@v2.30.0
+  github.com/jackc/pgpassfile@v1.0.0
+  github.com/jackc/pgservicefile@v0.0.0-20240606120523-5a60cdf6a761
+  github.com/jackc/pgx/v5@v5.11.0
+  github.com/jackc/puddle/v2@v2.2.2
+  github.com/munnerz/goautoneg@v0.0.0-20191010083416-a7dc8b61c822
+  github.com/prometheus/client_golang@v1.24.1
+  github.com/prometheus/client_model@v0.6.2
+  github.com/prometheus/common@v0.70.1
+  github.com/prometheus/otlptranslator@v1.0.0
+  github.com/prometheus/procfs@v0.21.1
+  go.opentelemetry.io/auto/sdk@v1.2.1
+  go.opentelemetry.io/otel@v1.46.0
+  go.opentelemetry.io/otel/exporters/otlp/otlptrace@v1.46.0
+  go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@v1.46.0
+  go.opentelemetry.io/otel/exporters/prometheus@v0.68.0
+  go.opentelemetry.io/otel/metric@v1.46.0
+  go.opentelemetry.io/otel/sdk@v1.46.0
+  go.opentelemetry.io/otel/sdk/metric@v1.46.0
+  go.opentelemetry.io/otel/trace@v1.46.0
+  go.opentelemetry.io/proto/otlp@v1.11.0
+  golang.org/x/net@v0.58.0
+  golang.org/x/sync@v0.22.0
+  golang.org/x/sys@v0.47.0
+  golang.org/x/text@v0.41.0
+  google.golang.org/genproto/googleapis/api@v0.0.0-20260819154853-08b0e4226688
+  google.golang.org/genproto/googleapis/rpc@v0.0.0-20260819154853-08b0e4226688
+  google.golang.org/grpc@v1.83.1
+  google.golang.org/protobuf@v1.36.12
+
+=== Symbol Results ===
+
+Vulnerability #1: GO-2026-6809
+    Distrust compromised intermediate certificates in crypto/x509
+  More info: https://pkg.go.dev/vuln/GO-2026-6809
+  Standard library
+    Found in: crypto/x509@go1.26.8
+    Fixed in: crypto/x509@go1.26.10
+    Example traces found:
+      #1: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls x509.Certificate.Verify
+
+Vulnerability #2: GO-2026-6617
+    HTTP/2 server crash due to HPACK encoder race in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6617
+  Module: golang.org/x/net
+    Found in: golang.org/x/net@v0.58.0
+    Fixed in: golang.org/x/net@v0.60.0
+    Example traces found:
+      #1: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http2.ConnectionError.Error
+      #2: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http2.ErrCode.String
+      #3: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http2.FrameHeader.String
+      #4: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http2.FrameType.String
+      #5: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.ReadFrame
+      #6: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.ReadFrameForHeader
+      #7: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.ReadFrameHeader
+      #8: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.WriteContinuation
+      #9: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.WriteGoAway
+      #10: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.WriteHeaders
+      #11: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.WritePing
+      #12: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.WriteRSTStream
+      #13: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.WriteSettings
+      #14: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.WriteSettingsAck
+      #15: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.WriteWindowUpdate
+      #16: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http2.GoAwayError.Error
+      #17: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http2.Setting.String
+      #18: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http2.SettingID.String
+      #19: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.SettingsFrame.ForeachSetting
+      #20: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http2.StreamError.Error
+      #21: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http2.bufferedWriterTimeoutWriter.Write
+      #22: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http2.chunkWriter.Write
+      #23: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http2.connError.Error
+      #24: cmd/verificar-oracle/main.go:35:33: verificar.main calls errors.joinError.Error, which calls http2.duplicatePseudoHeaderError.Error
+      #25: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.gzipReader.Close
+      #26: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http2.gzipReader.Read
+      #27: cmd/verificar-oracle/main.go:35:33: verificar.main calls errors.joinError.Error, which calls http2.headerFieldNameError.Error
+      #28: cmd/verificar-oracle/main.go:35:33: verificar.main calls errors.joinError.Error, which calls http2.headerFieldValueError.Error
+      #29: cmd/verificar-oracle/main.go:35:33: verificar.main calls errors.joinError.Error, which calls http2.pseudoHeaderError.Error
+      #30: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http2.stickyErrWriter.Write
+      #31: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close
+      #32: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http2.transportResponseBody.Read
+      #33: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http2.writeData.String
+
+  Standard library
+    Found in: net/http@go1.26.8
+    Fixed in: net/http@go1.26.9
+    Example traces found:
+      #1: cmd/gateway/main.go:18:2: gateway.init calls otlptracehttp.init, which eventually calls http.CanonicalHeaderKey
+      #2: cmd/gateway/main.go:18:2: gateway.init calls otlptracehttp.init, which eventually calls http.CanonicalHeaderKey
+      #3: internal/conector/http/http.go:414:34: http.Liberar calls http.Client.CloseIdleConnections
+      #4: internal/conector/http/http.go:414:34: http.Liberar calls http.Client.CloseIdleConnections
+      #5: internal/conector/http/http.go:135:27: http.Conector.Inicializar calls http.Client.Do
+      #6: internal/conector/http/http.go:135:27: http.Conector.Inicializar calls http.Client.Do
+      #7: internal/borde/admin.go:10:2: borde.init calls pprof.init, which eventually calls http.HandleFunc
+      #8: internal/borde/admin.go:10:2: borde.init calls pprof.init, which eventually calls http.HandleFunc
+      #9: internal/nucleo/envelope/envelope.go:94:19: envelope.Validar calls http.Header.Add
+      #10: internal/nucleo/envelope/envelope.go:94:19: envelope.Validar calls http.Header.Add
+      #11: internal/conector/http/http.go:253:9: http.Conector.ejecutar calls http.Header.Del
+      #12: internal/conector/http/http.go:253:9: http.Conector.ejecutar calls http.Header.Del
+      #13: internal/nucleo/auth/validar.go:56:21: auth.Validador.Autenticar calls http.Header.Get
+      #14: internal/nucleo/auth/validar.go:56:21: auth.Validador.Autenticar calls http.Header.Get
+      #15: internal/nucleo/errores/errores.go:59:16: errores.Escribir413 calls http.Header.Set
+      #16: internal/nucleo/errores/errores.go:59:16: errores.Escribir413 calls http.Header.Set
+      #17: internal/nucleo/extraccion/extraccion.go:84:37: extraccion.Extraer calls http.Header.Values
+      #18: internal/nucleo/extraccion/extraccion.go:84:37: extraccion.Extraer calls http.Header.Values
+      #19: internal/conector/http/http.go:130:40: http.Conector.Inicializar calls http.NewRequestWithContext
+      #20: internal/conector/http/http.go:130:40: http.Conector.Inicializar calls http.NewRequestWithContext
+      #21: internal/nucleo/fuentes/gestor.go:499:8: fuentes.Gestor.Liberar calls sync.WaitGroup.Go, which eventually calls http.ParseTime
+      #22: internal/nucleo/fuentes/gestor.go:499:8: fuentes.Gestor.Liberar calls sync.WaitGroup.Go, which eventually calls http.ParseTime
+      #23: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.ReadResponse
+      #24: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.ReadResponse
+      #25: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.Request.Write
+      #26: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.Request.Write
+      #27: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.Response.Write
+      #28: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.Response.Write
+      #29: internal/abm/servidor.go:130:12: abm.Servidor.Manejador calls http.ServeMux.Handle
+      #30: internal/abm/servidor.go:130:12: abm.Servidor.Manejador calls http.ServeMux.Handle
+      #31: internal/abm/servidor.go:103:16: abm.Servidor.Manejador calls http.ServeMux.HandleFunc
+      #32: internal/abm/servidor.go:103:16: abm.Servidor.Manejador calls http.ServeMux.HandleFunc
+      #33: cmd/abm/main.go:66:28: abm.ejecutar calls http.Server.ListenAndServe
+      #34: cmd/abm/main.go:66:28: abm.ejecutar calls http.Server.ListenAndServe
+      #35: cmd/gateway/main.go:177:22: gateway.ejecutar calls http.Server.Shutdown
+      #36: cmd/gateway/main.go:177:22: gateway.ejecutar calls http.Server.Shutdown
+      #37: internal/conector/http/http.go:114:53: http.Conector.Inicializar calls http.Transport.Clone
+      #38: internal/conector/http/http.go:114:53: http.Conector.Inicializar calls http.Transport.Clone
+      #39: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.body.Close
+      #40: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.body.Close
+      #41: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.body.Read
+      #42: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.body.Read
+      #43: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.bodyEOFSignal.Close
+      #44: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.bodyEOFSignal.Close
+      #45: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.bodyEOFSignal.Read
+      #46: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.bodyEOFSignal.Read
+      #47: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.bodyLocked.Read
+      #48: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.bodyLocked.Read
+      #49: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.bufioFlushWriter.Write
+      #50: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.bufioFlushWriter.Write
+      #51: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.cancelTimerBody.Close
+      #52: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.cancelTimerBody.Close
+      #53: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.cancelTimerBody.Read
+      #54: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.cancelTimerBody.Read
+      #55: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.checkConnErrorWriter.Write
+      #56: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.checkConnErrorWriter.Write
+      #57: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.chunkWriter.Write
+      #58: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.chunkWriter.Write
+      #59: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.connReader.Read
+      #60: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.connReader.Read
+      #61: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close, which eventually calls http.expectContinueReader.Close
+      #62: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close, which eventually calls http.expectContinueReader.Close
+      #63: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.expectContinueReader.Read
+      #64: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.expectContinueReader.Read
+      #65: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.gzipReader.Close
+      #66: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.gzipReader.Close
+      #67: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.gzipReader.Read
+      #68: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.gzipReader.Read
+      #69: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2ConnectionError.Error
+      #70: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2ConnectionError.Error
+      #71: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2ErrCode.String
+      #72: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2ErrCode.String
+      #73: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2FrameHeader.String
+      #74: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2FrameHeader.String
+      #75: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2FrameType.String
+      #76: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2FrameType.String
+      #77: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2FrameWriteRequest.String
+      #78: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2FrameWriteRequest.String
+      #79: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2GoAwayError.Error
+      #80: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2GoAwayError.Error
+      #81: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2Setting.String
+      #82: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2Setting.String
+      #83: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2SettingID.String
+      #84: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2SettingID.String
+      #85: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2StreamError.Error
+      #86: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2StreamError.Error
+      #87: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.http2bufferedWriterTimeoutWriter.Write
+      #88: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.http2bufferedWriterTimeoutWriter.Write
+      #89: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.http2chunkWriter.Write
+      #90: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.http2chunkWriter.Write
+      #91: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2connError.Error
+      #92: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2connError.Error
+      #93: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2duplicatePseudoHeaderError.Error
+      #94: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2duplicatePseudoHeaderError.Error
+      #95: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.http2gzipReader.Close
+      #96: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.http2gzipReader.Close
+      #97: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.http2gzipReader.Read
+      #98: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.http2gzipReader.Read
+      #99: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2headerFieldNameError.Error
+      #100: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2headerFieldNameError.Error
+      #101: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2headerFieldValueError.Error
+      #102: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2headerFieldValueError.Error
+      #103: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2pseudoHeaderError.Error
+      #104: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2pseudoHeaderError.Error
+      #105: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close, which eventually calls http.http2requestBody.Close
+      #106: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close, which eventually calls http.http2requestBody.Close
+      #107: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.http2requestBody.Read
+      #108: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.http2requestBody.Read
+      #109: internal/borde/servidor.go:136:34: borde.Registrador.Write calls http.http2responseWriter.Write
+      #110: internal/borde/servidor.go:136:34: borde.Registrador.Write calls http.http2responseWriter.Write
+      #111: internal/borde/servidor.go:129:30: borde.Registrador.WriteHeader calls http.http2responseWriter.WriteHeader
+      #112: internal/borde/servidor.go:129:30: borde.Registrador.WriteHeader calls http.http2responseWriter.WriteHeader
+      #113: herramientas/estres/ventanas/main.go:103:9: ventanas.main calls csv.Writer.Write, which eventually calls http.http2responseWriter.WriteString
+      #114: herramientas/estres/ventanas/main.go:103:9: ventanas.main calls csv.Writer.Write, which eventually calls http.http2responseWriter.WriteString
+      #115: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.http2stickyErrWriter.Write
+      #116: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.http2stickyErrWriter.Write
+      #117: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.http2transportResponseBody.Close
+      #118: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.http2transportResponseBody.Close
+      #119: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.http2transportResponseBody.Read
+      #120: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.http2transportResponseBody.Read
+      #121: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2writeData.String
+      #122: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2writeData.String
+      #123: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.loggingConn.Read
+      #124: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.loggingConn.Read
+      #125: cmd/migrar/main.go:41:13: migrar.main calls fmt.Printf, which eventually calls http.loggingConn.Write
+      #126: cmd/migrar/main.go:41:13: migrar.main calls fmt.Printf, which eventually calls http.loggingConn.Write
+      #127: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close, which eventually calls http.maxBytesReader.Close
+      #128: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close, which eventually calls http.maxBytesReader.Close
+      #129: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.maxBytesReader.Read
+      #130: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.maxBytesReader.Read
+      #131: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.onceCloseListener.Close
+      #132: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.onceCloseListener.Close
+      #133: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.persistConn.Read
+      #134: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.persistConn.Read
+      #135: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.persistConnWriter.ReadFrom
+      #136: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.persistConnWriter.ReadFrom
+      #137: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.persistConnWriter.Write
+      #138: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.persistConnWriter.Write
+      #139: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close, which eventually calls http.readTrackingBody.Close
+      #140: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close, which eventually calls http.readTrackingBody.Close
+      #141: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.readTrackingBody.Read
+      #142: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.readTrackingBody.Read
+      #143: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.readWriteCloserBody.Read
+      #144: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.readWriteCloserBody.Read
+      #145: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.response.ReadFrom
+      #146: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.response.ReadFrom
+      #147: internal/borde/servidor.go:136:34: borde.Registrador.Write calls http.response.Write
+      #148: internal/borde/servidor.go:136:34: borde.Registrador.Write calls http.response.Write
+      #149: internal/borde/servidor.go:129:30: borde.Registrador.WriteHeader calls http.response.WriteHeader
+      #150: internal/borde/servidor.go:129:30: borde.Registrador.WriteHeader calls http.response.WriteHeader
+      #151: herramientas/estres/ventanas/main.go:103:9: ventanas.main calls csv.Writer.Write, which eventually calls http.response.WriteString
+      #152: herramientas/estres/ventanas/main.go:103:9: ventanas.main calls csv.Writer.Write, which eventually calls http.response.WriteString
+      #153: internal/borde/servidor.go:136:34: borde.Registrador.Write calls http.timeoutWriter.Write
+      #154: internal/borde/servidor.go:136:34: borde.Registrador.Write calls http.timeoutWriter.Write
+      #155: internal/borde/servidor.go:129:30: borde.Registrador.WriteHeader calls http.timeoutWriter.WriteHeader
+      #156: internal/borde/servidor.go:129:30: borde.Registrador.WriteHeader calls http.timeoutWriter.WriteHeader
+      #157: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.transportReadFromServerError.Error
+      #158: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.transportReadFromServerError.Error
+
+Vulnerability #3: GO-2026-6613
+    HTTP/1 server connection desynchronization after 2xx CONNECT response in
+    net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6613
+  Standard library
+    Found in: net/http@go1.26.8
+    Fixed in: net/http@go1.26.9
+    Example traces found:
+      #1: cmd/gateway/main.go:18:2: gateway.init calls otlptracehttp.init, which eventually calls http.CanonicalHeaderKey
+      #2: internal/conector/http/http.go:414:34: http.Liberar calls http.Client.CloseIdleConnections
+      #3: internal/conector/http/http.go:135:27: http.Conector.Inicializar calls http.Client.Do
+      #4: internal/borde/admin.go:10:2: borde.init calls pprof.init, which eventually calls http.HandleFunc
+      #5: internal/nucleo/envelope/envelope.go:94:19: envelope.Validar calls http.Header.Add
+      #6: internal/conector/http/http.go:253:9: http.Conector.ejecutar calls http.Header.Del
+      #7: internal/nucleo/auth/validar.go:56:21: auth.Validador.Autenticar calls http.Header.Get
+      #8: internal/nucleo/errores/errores.go:59:16: errores.Escribir413 calls http.Header.Set
+      #9: internal/nucleo/extraccion/extraccion.go:84:37: extraccion.Extraer calls http.Header.Values
+      #10: internal/conector/http/http.go:130:40: http.Conector.Inicializar calls http.NewRequestWithContext
+      #11: internal/nucleo/fuentes/gestor.go:499:8: fuentes.Gestor.Liberar calls sync.WaitGroup.Go, which eventually calls http.ParseTime
+      #12: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.ReadResponse
+      #13: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.Request.Write
+      #14: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.Response.Write
+      #15: internal/abm/servidor.go:130:12: abm.Servidor.Manejador calls http.ServeMux.Handle
+      #16: internal/abm/servidor.go:103:16: abm.Servidor.Manejador calls http.ServeMux.HandleFunc
+      #17: cmd/abm/main.go:66:28: abm.ejecutar calls http.Server.ListenAndServe
+      #18: cmd/gateway/main.go:177:22: gateway.ejecutar calls http.Server.Shutdown
+      #19: internal/conector/http/http.go:114:53: http.Conector.Inicializar calls http.Transport.Clone
+      #20: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.body.Close
+      #21: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.body.Read
+      #22: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.bodyEOFSignal.Close
+      #23: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.bodyEOFSignal.Read
+      #24: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.bodyLocked.Read
+      #25: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.bufioFlushWriter.Write
+      #26: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.cancelTimerBody.Close
+      #27: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.cancelTimerBody.Read
+      #28: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.checkConnErrorWriter.Write
+      #29: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.chunkWriter.Write
+      #30: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.connReader.Read
+      #31: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.http2transportResponseBody.Close, which eventually calls http.expectContinueReader.Close
+      #32: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.expectContinueReader.Read
+      #33: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.gzipReader.Close
+      #34: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.gzipReader.Read
+      #35: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.loggingConn.Read
+      #36: cmd/migrar/main.go:41:13: migrar.main calls fmt.Printf, which eventually calls http.loggingConn.Write
+      #37: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.http2transportResponseBody.Close, which eventually calls http.maxBytesReader.Close
+      #38: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.maxBytesReader.Read
+      #39: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.onceCloseListener.Close
+      #40: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.persistConn.Read
+      #41: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.persistConnWriter.ReadFrom
+      #42: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.persistConnWriter.Write
+      #43: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.http2transportResponseBody.Close, which eventually calls http.readTrackingBody.Close
+      #44: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.readTrackingBody.Read
+      #45: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.readWriteCloserBody.Read
+      #46: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.response.ReadFrom
+      #47: internal/borde/servidor.go:136:34: borde.Registrador.Write calls http.response.Write
+      #48: internal/borde/servidor.go:129:30: borde.Registrador.WriteHeader calls http.response.WriteHeader
+      #49: herramientas/estres/ventanas/main.go:103:9: ventanas.main calls csv.Writer.Write, which eventually calls http.response.WriteString
+      #50: internal/borde/servidor.go:136:34: borde.Registrador.Write calls http.timeoutWriter.Write
+      #51: internal/borde/servidor.go:129:30: borde.Registrador.WriteHeader calls http.timeoutWriter.WriteHeader
+      #52: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.transportReadFromServerError.Error
+
+Vulnerability #4: GO-2026-6612
+    Double flow control refund on HTTP/2 server streams in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6612
+  Module: golang.org/x/net
+    Found in: golang.org/x/net@v0.58.0
+    Fixed in: golang.org/x/net@v0.60.0
+    Example traces found:
+      #1: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http2.ConnectionError.Error
+      #2: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http2.ErrCode.String
+      #3: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http2.FrameHeader.String
+      #4: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http2.FrameType.String
+      #5: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.ReadFrame
+      #6: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.ReadFrameForHeader
+      #7: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.ReadFrameHeader
+      #8: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.WriteContinuation
+      #9: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.WriteGoAway
+      #10: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.WriteHeaders
+      #11: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.WritePing
+      #12: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.WriteRSTStream
+      #13: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.WriteSettings
+      #14: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.WriteSettingsAck
+      #15: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.WriteWindowUpdate
+      #16: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http2.GoAwayError.Error
+      #17: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http2.Setting.String
+      #18: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http2.SettingID.String
+      #19: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.SettingsFrame.ForeachSetting
+      #20: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http2.StreamError.Error
+      #21: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http2.bufferedWriterTimeoutWriter.Write
+      #22: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http2.chunkWriter.Write
+      #23: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http2.connError.Error
+      #24: cmd/verificar-oracle/main.go:35:33: verificar.main calls errors.joinError.Error, which calls http2.duplicatePseudoHeaderError.Error
+      #25: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.gzipReader.Close
+      #26: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http2.gzipReader.Read
+      #27: cmd/verificar-oracle/main.go:35:33: verificar.main calls errors.joinError.Error, which calls http2.headerFieldNameError.Error
+      #28: cmd/verificar-oracle/main.go:35:33: verificar.main calls errors.joinError.Error, which calls http2.headerFieldValueError.Error
+      #29: cmd/verificar-oracle/main.go:35:33: verificar.main calls errors.joinError.Error, which calls http2.pseudoHeaderError.Error
+      #30: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http2.stickyErrWriter.Write
+      #31: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close
+      #32: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http2.transportResponseBody.Read
+      #33: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http2.writeData.String
+
+  Standard library
+    Found in: net/http@go1.26.8
+    Fixed in: net/http@go1.26.9
+    Example traces found:
+      #1: cmd/gateway/main.go:18:2: gateway.init calls otlptracehttp.init, which eventually calls http.CanonicalHeaderKey
+      #2: cmd/gateway/main.go:18:2: gateway.init calls otlptracehttp.init, which eventually calls http.CanonicalHeaderKey
+      #3: internal/conector/http/http.go:414:34: http.Liberar calls http.Client.CloseIdleConnections
+      #4: internal/conector/http/http.go:414:34: http.Liberar calls http.Client.CloseIdleConnections
+      #5: internal/conector/http/http.go:135:27: http.Conector.Inicializar calls http.Client.Do
+      #6: internal/conector/http/http.go:135:27: http.Conector.Inicializar calls http.Client.Do
+      #7: internal/borde/admin.go:10:2: borde.init calls pprof.init, which eventually calls http.HandleFunc
+      #8: internal/borde/admin.go:10:2: borde.init calls pprof.init, which eventually calls http.HandleFunc
+      #9: internal/nucleo/envelope/envelope.go:94:19: envelope.Validar calls http.Header.Add
+      #10: internal/nucleo/envelope/envelope.go:94:19: envelope.Validar calls http.Header.Add
+      #11: internal/conector/http/http.go:253:9: http.Conector.ejecutar calls http.Header.Del
+      #12: internal/conector/http/http.go:253:9: http.Conector.ejecutar calls http.Header.Del
+      #13: internal/nucleo/auth/validar.go:56:21: auth.Validador.Autenticar calls http.Header.Get
+      #14: internal/nucleo/auth/validar.go:56:21: auth.Validador.Autenticar calls http.Header.Get
+      #15: internal/nucleo/errores/errores.go:59:16: errores.Escribir413 calls http.Header.Set
+      #16: internal/nucleo/errores/errores.go:59:16: errores.Escribir413 calls http.Header.Set
+      #17: internal/nucleo/extraccion/extraccion.go:84:37: extraccion.Extraer calls http.Header.Values
+      #18: internal/nucleo/extraccion/extraccion.go:84:37: extraccion.Extraer calls http.Header.Values
+      #19: internal/conector/http/http.go:130:40: http.Conector.Inicializar calls http.NewRequestWithContext
+      #20: internal/conector/http/http.go:130:40: http.Conector.Inicializar calls http.NewRequestWithContext
+      #21: internal/nucleo/fuentes/gestor.go:499:8: fuentes.Gestor.Liberar calls sync.WaitGroup.Go, which eventually calls http.ParseTime
+      #22: internal/nucleo/fuentes/gestor.go:499:8: fuentes.Gestor.Liberar calls sync.WaitGroup.Go, which eventually calls http.ParseTime
+      #23: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.ReadResponse
+      #24: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.ReadResponse
+      #25: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.Request.Write
+      #26: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.Request.Write
+      #27: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.Response.Write
+      #28: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.Response.Write
+      #29: internal/abm/servidor.go:130:12: abm.Servidor.Manejador calls http.ServeMux.Handle
+      #30: internal/abm/servidor.go:130:12: abm.Servidor.Manejador calls http.ServeMux.Handle
+      #31: internal/abm/servidor.go:103:16: abm.Servidor.Manejador calls http.ServeMux.HandleFunc
+      #32: internal/abm/servidor.go:103:16: abm.Servidor.Manejador calls http.ServeMux.HandleFunc
+      #33: cmd/abm/main.go:66:28: abm.ejecutar calls http.Server.ListenAndServe
+      #34: cmd/abm/main.go:66:28: abm.ejecutar calls http.Server.ListenAndServe
+      #35: cmd/gateway/main.go:177:22: gateway.ejecutar calls http.Server.Shutdown
+      #36: cmd/gateway/main.go:177:22: gateway.ejecutar calls http.Server.Shutdown
+      #37: internal/conector/http/http.go:114:53: http.Conector.Inicializar calls http.Transport.Clone
+      #38: internal/conector/http/http.go:114:53: http.Conector.Inicializar calls http.Transport.Clone
+      #39: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.body.Close
+      #40: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.body.Close
+      #41: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.body.Read
+      #42: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.body.Read
+      #43: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.bodyEOFSignal.Close
+      #44: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.bodyEOFSignal.Close
+      #45: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.bodyEOFSignal.Read
+      #46: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.bodyEOFSignal.Read
+      #47: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.bodyLocked.Read
+      #48: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.bodyLocked.Read
+      #49: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.bufioFlushWriter.Write
+      #50: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.bufioFlushWriter.Write
+      #51: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.cancelTimerBody.Close
+      #52: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.cancelTimerBody.Close
+      #53: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.cancelTimerBody.Read
+      #54: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.cancelTimerBody.Read
+      #55: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.checkConnErrorWriter.Write
+      #56: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.checkConnErrorWriter.Write
+      #57: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.chunkWriter.Write
+      #58: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.chunkWriter.Write
+      #59: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.connReader.Read
+      #60: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.connReader.Read
+      #61: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close, which eventually calls http.expectContinueReader.Close
+      #62: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close, which eventually calls http.expectContinueReader.Close
+      #63: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.expectContinueReader.Read
+      #64: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.expectContinueReader.Read
+      #65: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.gzipReader.Close
+      #66: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.gzipReader.Close
+      #67: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.gzipReader.Read
+      #68: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.gzipReader.Read
+      #69: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2ConnectionError.Error
+      #70: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2ConnectionError.Error
+      #71: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2ErrCode.String
+      #72: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2ErrCode.String
+      #73: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2FrameHeader.String
+      #74: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2FrameHeader.String
+      #75: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2FrameType.String
+      #76: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2FrameType.String
+      #77: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2FrameWriteRequest.String
+      #78: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2FrameWriteRequest.String
+      #79: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2GoAwayError.Error
+      #80: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2GoAwayError.Error
+      #81: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2Setting.String
+      #82: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2Setting.String
+      #83: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2SettingID.String
+      #84: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2SettingID.String
+      #85: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2StreamError.Error
+      #86: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2StreamError.Error
+      #87: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.http2bufferedWriterTimeoutWriter.Write
+      #88: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.http2bufferedWriterTimeoutWriter.Write
+      #89: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.http2chunkWriter.Write
+      #90: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.http2chunkWriter.Write
+      #91: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2connError.Error
+      #92: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2connError.Error
+      #93: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2duplicatePseudoHeaderError.Error
+      #94: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2duplicatePseudoHeaderError.Error
+      #95: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.http2gzipReader.Close
+      #96: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.http2gzipReader.Close
+      #97: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.http2gzipReader.Read
+      #98: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.http2gzipReader.Read
+      #99: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2headerFieldNameError.Error
+      #100: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2headerFieldNameError.Error
+      #101: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2headerFieldValueError.Error
+      #102: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2headerFieldValueError.Error
+      #103: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2pseudoHeaderError.Error
+      #104: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2pseudoHeaderError.Error
+      #105: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close, which eventually calls http.http2requestBody.Close
+      #106: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close, which eventually calls http.http2requestBody.Close
+      #107: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.http2requestBody.Read
+      #108: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.http2requestBody.Read
+      #109: internal/borde/servidor.go:136:34: borde.Registrador.Write calls http.http2responseWriter.Write
+      #110: internal/borde/servidor.go:136:34: borde.Registrador.Write calls http.http2responseWriter.Write
+      #111: internal/borde/servidor.go:129:30: borde.Registrador.WriteHeader calls http.http2responseWriter.WriteHeader
+      #112: internal/borde/servidor.go:129:30: borde.Registrador.WriteHeader calls http.http2responseWriter.WriteHeader
+      #113: herramientas/estres/ventanas/main.go:103:9: ventanas.main calls csv.Writer.Write, which eventually calls http.http2responseWriter.WriteString
+      #114: herramientas/estres/ventanas/main.go:103:9: ventanas.main calls csv.Writer.Write, which eventually calls http.http2responseWriter.WriteString
+      #115: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.http2stickyErrWriter.Write
+      #116: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.http2stickyErrWriter.Write
+      #117: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.http2transportResponseBody.Close
+      #118: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.http2transportResponseBody.Close
+      #119: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.http2transportResponseBody.Read
+      #120: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.http2transportResponseBody.Read
+      #121: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2writeData.String
+      #122: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2writeData.String
+      #123: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.loggingConn.Read
+      #124: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.loggingConn.Read
+      #125: cmd/migrar/main.go:41:13: migrar.main calls fmt.Printf, which eventually calls http.loggingConn.Write
+      #126: cmd/migrar/main.go:41:13: migrar.main calls fmt.Printf, which eventually calls http.loggingConn.Write
+      #127: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close, which eventually calls http.maxBytesReader.Close
+      #128: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close, which eventually calls http.maxBytesReader.Close
+      #129: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.maxBytesReader.Read
+      #130: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.maxBytesReader.Read
+      #131: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.onceCloseListener.Close
+      #132: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.onceCloseListener.Close
+      #133: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.persistConn.Read
+      #134: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.persistConn.Read
+      #135: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.persistConnWriter.ReadFrom
+      #136: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.persistConnWriter.ReadFrom
+      #137: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.persistConnWriter.Write
+      #138: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.persistConnWriter.Write
+      #139: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close, which eventually calls http.readTrackingBody.Close
+      #140: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close, which eventually calls http.readTrackingBody.Close
+      #141: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.readTrackingBody.Read
+      #142: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.readTrackingBody.Read
+      #143: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.readWriteCloserBody.Read
+      #144: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.readWriteCloserBody.Read
+      #145: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.response.ReadFrom
+      #146: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.response.ReadFrom
+      #147: internal/borde/servidor.go:136:34: borde.Registrador.Write calls http.response.Write
+      #148: internal/borde/servidor.go:136:34: borde.Registrador.Write calls http.response.Write
+      #149: internal/borde/servidor.go:129:30: borde.Registrador.WriteHeader calls http.response.WriteHeader
+      #150: internal/borde/servidor.go:129:30: borde.Registrador.WriteHeader calls http.response.WriteHeader
+      #151: herramientas/estres/ventanas/main.go:103:9: ventanas.main calls csv.Writer.Write, which eventually calls http.response.WriteString
+      #152: herramientas/estres/ventanas/main.go:103:9: ventanas.main calls csv.Writer.Write, which eventually calls http.response.WriteString
+      #153: internal/borde/servidor.go:136:34: borde.Registrador.Write calls http.timeoutWriter.Write
+      #154: internal/borde/servidor.go:136:34: borde.Registrador.Write calls http.timeoutWriter.Write
+      #155: internal/borde/servidor.go:129:30: borde.Registrador.WriteHeader calls http.timeoutWriter.WriteHeader
+      #156: internal/borde/servidor.go:129:30: borde.Registrador.WriteHeader calls http.timeoutWriter.WriteHeader
+      #157: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.transportReadFromServerError.Error
+      #158: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.transportReadFromServerError.Error
+
+Vulnerability #5: GO-2026-6611
+    Excessive CPU consumption from repeated initial window changes in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6611
+  Module: golang.org/x/net
+    Found in: golang.org/x/net@v0.58.0
+    Fixed in: golang.org/x/net@v0.60.0
+    Example traces found:
+      #1: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http2.ConnectionError.Error
+      #2: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http2.ErrCode.String
+      #3: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http2.FrameHeader.String
+      #4: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http2.FrameType.String
+      #5: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.ReadFrame
+      #6: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.ReadFrameForHeader
+      #7: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.ReadFrameHeader
+      #8: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.WriteContinuation
+      #9: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.WriteGoAway
+      #10: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.WriteHeaders
+      #11: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.WritePing
+      #12: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.WriteRSTStream
+      #13: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.WriteSettings
+      #14: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.WriteSettingsAck
+      #15: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.WriteWindowUpdate
+      #16: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http2.GoAwayError.Error
+      #17: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http2.Setting.String
+      #18: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http2.SettingID.String
+      #19: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.SettingsFrame.ForeachSetting
+      #20: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http2.StreamError.Error
+      #21: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http2.bufferedWriterTimeoutWriter.Write
+      #22: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http2.chunkWriter.Write
+      #23: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http2.connError.Error
+      #24: cmd/verificar-oracle/main.go:35:33: verificar.main calls errors.joinError.Error, which calls http2.duplicatePseudoHeaderError.Error
+      #25: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.gzipReader.Close
+      #26: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http2.gzipReader.Read
+      #27: cmd/verificar-oracle/main.go:35:33: verificar.main calls errors.joinError.Error, which calls http2.headerFieldNameError.Error
+      #28: cmd/verificar-oracle/main.go:35:33: verificar.main calls errors.joinError.Error, which calls http2.headerFieldValueError.Error
+      #29: cmd/verificar-oracle/main.go:35:33: verificar.main calls errors.joinError.Error, which calls http2.pseudoHeaderError.Error
+      #30: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http2.stickyErrWriter.Write
+      #31: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close
+      #32: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http2.transportResponseBody.Read
+      #33: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http2.writeData.String
+
+  Standard library
+    Found in: net/http@go1.26.8
+    Fixed in: net/http@go1.26.9
+    Example traces found:
+      #1: cmd/gateway/main.go:18:2: gateway.init calls otlptracehttp.init, which eventually calls http.CanonicalHeaderKey
+      #2: cmd/gateway/main.go:18:2: gateway.init calls otlptracehttp.init, which eventually calls http.CanonicalHeaderKey
+      #3: internal/conector/http/http.go:414:34: http.Liberar calls http.Client.CloseIdleConnections
+      #4: internal/conector/http/http.go:414:34: http.Liberar calls http.Client.CloseIdleConnections
+      #5: internal/conector/http/http.go:135:27: http.Conector.Inicializar calls http.Client.Do
+      #6: internal/conector/http/http.go:135:27: http.Conector.Inicializar calls http.Client.Do
+      #7: internal/borde/admin.go:10:2: borde.init calls pprof.init, which eventually calls http.HandleFunc
+      #8: internal/borde/admin.go:10:2: borde.init calls pprof.init, which eventually calls http.HandleFunc
+      #9: internal/nucleo/envelope/envelope.go:94:19: envelope.Validar calls http.Header.Add
+      #10: internal/nucleo/envelope/envelope.go:94:19: envelope.Validar calls http.Header.Add
+      #11: internal/conector/http/http.go:253:9: http.Conector.ejecutar calls http.Header.Del
+      #12: internal/conector/http/http.go:253:9: http.Conector.ejecutar calls http.Header.Del
+      #13: internal/nucleo/auth/validar.go:56:21: auth.Validador.Autenticar calls http.Header.Get
+      #14: internal/nucleo/auth/validar.go:56:21: auth.Validador.Autenticar calls http.Header.Get
+      #15: internal/nucleo/errores/errores.go:59:16: errores.Escribir413 calls http.Header.Set
+      #16: internal/nucleo/errores/errores.go:59:16: errores.Escribir413 calls http.Header.Set
+      #17: internal/nucleo/extraccion/extraccion.go:84:37: extraccion.Extraer calls http.Header.Values
+      #18: internal/nucleo/extraccion/extraccion.go:84:37: extraccion.Extraer calls http.Header.Values
+      #19: internal/conector/http/http.go:130:40: http.Conector.Inicializar calls http.NewRequestWithContext
+      #20: internal/conector/http/http.go:130:40: http.Conector.Inicializar calls http.NewRequestWithContext
+      #21: internal/nucleo/fuentes/gestor.go:499:8: fuentes.Gestor.Liberar calls sync.WaitGroup.Go, which eventually calls http.ParseTime
+      #22: internal/nucleo/fuentes/gestor.go:499:8: fuentes.Gestor.Liberar calls sync.WaitGroup.Go, which eventually calls http.ParseTime
+      #23: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.ReadResponse
+      #24: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.ReadResponse
+      #25: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.Request.Write
+      #26: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.Request.Write
+      #27: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.Response.Write
+      #28: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.Response.Write
+      #29: internal/abm/servidor.go:130:12: abm.Servidor.Manejador calls http.ServeMux.Handle
+      #30: internal/abm/servidor.go:130:12: abm.Servidor.Manejador calls http.ServeMux.Handle
+      #31: internal/abm/servidor.go:103:16: abm.Servidor.Manejador calls http.ServeMux.HandleFunc
+      #32: internal/abm/servidor.go:103:16: abm.Servidor.Manejador calls http.ServeMux.HandleFunc
+      #33: cmd/abm/main.go:66:28: abm.ejecutar calls http.Server.ListenAndServe
+      #34: cmd/abm/main.go:66:28: abm.ejecutar calls http.Server.ListenAndServe
+      #35: cmd/gateway/main.go:177:22: gateway.ejecutar calls http.Server.Shutdown
+      #36: cmd/gateway/main.go:177:22: gateway.ejecutar calls http.Server.Shutdown
+      #37: internal/conector/http/http.go:114:53: http.Conector.Inicializar calls http.Transport.Clone
+      #38: internal/conector/http/http.go:114:53: http.Conector.Inicializar calls http.Transport.Clone
+      #39: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.body.Close
+      #40: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.body.Close
+      #41: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.body.Read
+      #42: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.body.Read
+      #43: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.bodyEOFSignal.Close
+      #44: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.bodyEOFSignal.Close
+      #45: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.bodyEOFSignal.Read
+      #46: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.bodyEOFSignal.Read
+      #47: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.bodyLocked.Read
+      #48: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.bodyLocked.Read
+      #49: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.bufioFlushWriter.Write
+      #50: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.bufioFlushWriter.Write
+      #51: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.cancelTimerBody.Close
+      #52: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.cancelTimerBody.Close
+      #53: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.cancelTimerBody.Read
+      #54: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.cancelTimerBody.Read
+      #55: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.checkConnErrorWriter.Write
+      #56: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.checkConnErrorWriter.Write
+      #57: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.chunkWriter.Write
+      #58: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.chunkWriter.Write
+      #59: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.connReader.Read
+      #60: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.connReader.Read
+      #61: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close, which eventually calls http.expectContinueReader.Close
+      #62: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close, which eventually calls http.expectContinueReader.Close
+      #63: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.expectContinueReader.Read
+      #64: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.expectContinueReader.Read
+      #65: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.gzipReader.Close
+      #66: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.gzipReader.Close
+      #67: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.gzipReader.Read
+      #68: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.gzipReader.Read
+      #69: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2ConnectionError.Error
+      #70: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2ConnectionError.Error
+      #71: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2ErrCode.String
+      #72: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2ErrCode.String
+      #73: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2FrameHeader.String
+      #74: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2FrameHeader.String
+      #75: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2FrameType.String
+      #76: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2FrameType.String
+      #77: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2FrameWriteRequest.String
+      #78: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2FrameWriteRequest.String
+      #79: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2GoAwayError.Error
+      #80: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2GoAwayError.Error
+      #81: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2Setting.String
+      #82: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2Setting.String
+      #83: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2SettingID.String
+      #84: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2SettingID.String
+      #85: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2StreamError.Error
+      #86: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2StreamError.Error
+      #87: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.http2bufferedWriterTimeoutWriter.Write
+      #88: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.http2bufferedWriterTimeoutWriter.Write
+      #89: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.http2chunkWriter.Write
+      #90: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.http2chunkWriter.Write
+      #91: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2connError.Error
+      #92: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2connError.Error
+      #93: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2duplicatePseudoHeaderError.Error
+      #94: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2duplicatePseudoHeaderError.Error
+      #95: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.http2gzipReader.Close
+      #96: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.http2gzipReader.Close
+      #97: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.http2gzipReader.Read
+      #98: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.http2gzipReader.Read
+      #99: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2headerFieldNameError.Error
+      #100: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2headerFieldNameError.Error
+      #101: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2headerFieldValueError.Error
+      #102: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2headerFieldValueError.Error
+      #103: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2pseudoHeaderError.Error
+      #104: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2pseudoHeaderError.Error
+      #105: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close, which eventually calls http.http2requestBody.Close
+      #106: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close, which eventually calls http.http2requestBody.Close
+      #107: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.http2requestBody.Read
+      #108: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.http2requestBody.Read
+      #109: internal/borde/servidor.go:136:34: borde.Registrador.Write calls http.http2responseWriter.Write
+      #110: internal/borde/servidor.go:136:34: borde.Registrador.Write calls http.http2responseWriter.Write
+      #111: internal/borde/servidor.go:129:30: borde.Registrador.WriteHeader calls http.http2responseWriter.WriteHeader
+      #112: internal/borde/servidor.go:129:30: borde.Registrador.WriteHeader calls http.http2responseWriter.WriteHeader
+      #113: herramientas/estres/ventanas/main.go:103:9: ventanas.main calls csv.Writer.Write, which eventually calls http.http2responseWriter.WriteString
+      #114: herramientas/estres/ventanas/main.go:103:9: ventanas.main calls csv.Writer.Write, which eventually calls http.http2responseWriter.WriteString
+      #115: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.http2stickyErrWriter.Write
+      #116: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.http2stickyErrWriter.Write
+      #117: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.http2transportResponseBody.Close
+      #118: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.http2transportResponseBody.Close
+      #119: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.http2transportResponseBody.Read
+      #120: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.http2transportResponseBody.Read
+      #121: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2writeData.String
+      #122: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2writeData.String
+      #123: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.loggingConn.Read
+      #124: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.loggingConn.Read
+      #125: cmd/migrar/main.go:41:13: migrar.main calls fmt.Printf, which eventually calls http.loggingConn.Write
+      #126: cmd/migrar/main.go:41:13: migrar.main calls fmt.Printf, which eventually calls http.loggingConn.Write
+      #127: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close, which eventually calls http.maxBytesReader.Close
+      #128: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close, which eventually calls http.maxBytesReader.Close
+      #129: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.maxBytesReader.Read
+      #130: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.maxBytesReader.Read
+      #131: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.onceCloseListener.Close
+      #132: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.onceCloseListener.Close
+      #133: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.persistConn.Read
+      #134: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.persistConn.Read
+      #135: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.persistConnWriter.ReadFrom
+      #136: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.persistConnWriter.ReadFrom
+      #137: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.persistConnWriter.Write
+      #138: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.persistConnWriter.Write
+      #139: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close, which eventually calls http.readTrackingBody.Close
+      #140: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close, which eventually calls http.readTrackingBody.Close
+      #141: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.readTrackingBody.Read
+      #142: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.readTrackingBody.Read
+      #143: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.readWriteCloserBody.Read
+      #144: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.readWriteCloserBody.Read
+      #145: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.response.ReadFrom
+      #146: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.response.ReadFrom
+      #147: internal/borde/servidor.go:136:34: borde.Registrador.Write calls http.response.Write
+      #148: internal/borde/servidor.go:136:34: borde.Registrador.Write calls http.response.Write
+      #149: internal/borde/servidor.go:129:30: borde.Registrador.WriteHeader calls http.response.WriteHeader
+      #150: internal/borde/servidor.go:129:30: borde.Registrador.WriteHeader calls http.response.WriteHeader
+      #151: herramientas/estres/ventanas/main.go:103:9: ventanas.main calls csv.Writer.Write, which eventually calls http.response.WriteString
+      #152: herramientas/estres/ventanas/main.go:103:9: ventanas.main calls csv.Writer.Write, which eventually calls http.response.WriteString
+      #153: internal/borde/servidor.go:136:34: borde.Registrador.Write calls http.timeoutWriter.Write
+      #154: internal/borde/servidor.go:136:34: borde.Registrador.Write calls http.timeoutWriter.Write
+      #155: internal/borde/servidor.go:129:30: borde.Registrador.WriteHeader calls http.timeoutWriter.WriteHeader
+      #156: internal/borde/servidor.go:129:30: borde.Registrador.WriteHeader calls http.timeoutWriter.WriteHeader
+      #157: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.transportReadFromServerError.Error
+      #158: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.transportReadFromServerError.Error
+
+Vulnerability #6: GO-2026-6610
+    HTTP/2 transport accepts malformed framing-related headers in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6610
+  Module: golang.org/x/net
+    Found in: golang.org/x/net@v0.58.0
+    Fixed in: golang.org/x/net@v0.60.0
+
+  Standard library
+    Found in: net/http@go1.26.8
+    Fixed in: net/http@go1.26.9
+    Example traces found:
+      #1: internal/conector/http/http.go:414:34: http.Liberar calls http.Client.CloseIdleConnections
+      #2: internal/conector/http/http.go:414:34: http.Liberar calls http.Client.CloseIdleConnections
+      #3: internal/conector/http/http.go:135:27: http.Conector.Inicializar calls http.Client.Do
+      #4: internal/conector/http/http.go:135:27: http.Conector.Inicializar calls http.Client.Do
+
+Vulnerability #7: GO-2026-6608
+    Memory limit bypass when parsing MIME headers in net/textproto,
+    mime/multipart
+  More info: https://pkg.go.dev/vuln/GO-2026-6608
+  Standard library
+    Found in: net/textproto@go1.26.8
+    Fixed in: net/textproto@go1.26.9
+    Example traces found:
+      #1: cmd/abm/main.go:66:28: abm.ejecutar calls http.Server.ListenAndServe, which eventually calls multipart.Reader.ReadForm
+      #2: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which eventually calls textproto.Reader.ReadMIMEHeader
+
+Vulnerability #8: GO-2026-6607
+    Reject malformed ECH outer extension references in crypto/tls
+  More info: https://pkg.go.dev/vuln/GO-2026-6607
+  Standard library
+    Found in: crypto/tls@go1.26.8
+    Fixed in: crypto/tls@go1.26.9
+    Example traces found:
+      #1: cmd/abm/main.go:66:28: abm.ejecutar calls http.Server.ListenAndServe, which eventually calls tls.Conn.HandshakeContext
+      #2: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls tls.Conn.Read
+      #3: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls tls.Conn.Write
+      #4: internal/conector/http/http.go:135:27: http.Conector.Inicializar calls http.Client.Do, which eventually calls tls.Dialer.DialContext
+
+Vulnerability #9: GO-2026-6605
+    HTTP/1 client connection desynchronization after CONNECT rejection in
+    net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6605
+  Standard library
+    Found in: net/http@go1.26.8
+    Fixed in: net/http@go1.26.9
+    Example traces found:
+      #1: internal/conector/http/http.go:414:34: http.Liberar calls http.Client.CloseIdleConnections
+      #2: internal/conector/http/http.go:135:27: http.Conector.Inicializar calls http.Client.Do
+
+Vulnerability #10: GO-2026-6603
+    HTTP/2 server memory exhaustion due to Trailer headers in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6603
+  Module: golang.org/x/net
+    Found in: golang.org/x/net@v0.58.0
+    Fixed in: golang.org/x/net@v0.60.0
+    Example traces found:
+      #1: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http2.ConnectionError.Error
+      #2: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http2.ErrCode.String
+      #3: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http2.FrameHeader.String
+      #4: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http2.FrameType.String
+      #5: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.ReadFrame
+      #6: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.ReadFrameForHeader
+      #7: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.ReadFrameHeader
+      #8: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.WriteContinuation
+      #9: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.WriteGoAway
+      #10: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.WriteHeaders
+      #11: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.WritePing
+      #12: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.WriteRSTStream
+      #13: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.WriteSettings
+      #14: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.WriteSettingsAck
+      #15: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.Framer.WriteWindowUpdate
+      #16: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http2.GoAwayError.Error
+      #17: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http2.Setting.String
+      #18: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http2.SettingID.String
+      #19: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http2.SettingsFrame.ForeachSetting
+      #20: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http2.StreamError.Error
+      #21: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http2.bufferedWriterTimeoutWriter.Write
+      #22: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http2.chunkWriter.Write
+      #23: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http2.connError.Error
+      #24: cmd/verificar-oracle/main.go:35:33: verificar.main calls errors.joinError.Error, which calls http2.duplicatePseudoHeaderError.Error
+      #25: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.gzipReader.Close
+      #26: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http2.gzipReader.Read
+      #27: cmd/verificar-oracle/main.go:35:33: verificar.main calls errors.joinError.Error, which calls http2.headerFieldNameError.Error
+      #28: cmd/verificar-oracle/main.go:35:33: verificar.main calls errors.joinError.Error, which calls http2.headerFieldValueError.Error
+      #29: cmd/verificar-oracle/main.go:35:33: verificar.main calls errors.joinError.Error, which calls http2.pseudoHeaderError.Error
+      #30: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http2.stickyErrWriter.Write
+      #31: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close
+      #32: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http2.transportResponseBody.Read
+      #33: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http2.writeData.String
+
+  Standard library
+    Found in: net/http@go1.26.8
+    Fixed in: net/http@go1.26.9
+    Example traces found:
+      #1: cmd/gateway/main.go:18:2: gateway.init calls otlptracehttp.init, which eventually calls http.CanonicalHeaderKey
+      #2: cmd/gateway/main.go:18:2: gateway.init calls otlptracehttp.init, which eventually calls http.CanonicalHeaderKey
+      #3: internal/conector/http/http.go:414:34: http.Liberar calls http.Client.CloseIdleConnections
+      #4: internal/conector/http/http.go:414:34: http.Liberar calls http.Client.CloseIdleConnections
+      #5: internal/conector/http/http.go:135:27: http.Conector.Inicializar calls http.Client.Do
+      #6: internal/conector/http/http.go:135:27: http.Conector.Inicializar calls http.Client.Do
+      #7: internal/borde/admin.go:10:2: borde.init calls pprof.init, which eventually calls http.HandleFunc
+      #8: internal/borde/admin.go:10:2: borde.init calls pprof.init, which eventually calls http.HandleFunc
+      #9: internal/nucleo/envelope/envelope.go:94:19: envelope.Validar calls http.Header.Add
+      #10: internal/nucleo/envelope/envelope.go:94:19: envelope.Validar calls http.Header.Add
+      #11: internal/conector/http/http.go:253:9: http.Conector.ejecutar calls http.Header.Del
+      #12: internal/conector/http/http.go:253:9: http.Conector.ejecutar calls http.Header.Del
+      #13: internal/nucleo/auth/validar.go:56:21: auth.Validador.Autenticar calls http.Header.Get
+      #14: internal/nucleo/auth/validar.go:56:21: auth.Validador.Autenticar calls http.Header.Get
+      #15: internal/nucleo/errores/errores.go:59:16: errores.Escribir413 calls http.Header.Set
+      #16: internal/nucleo/errores/errores.go:59:16: errores.Escribir413 calls http.Header.Set
+      #17: internal/nucleo/extraccion/extraccion.go:84:37: extraccion.Extraer calls http.Header.Values
+      #18: internal/nucleo/extraccion/extraccion.go:84:37: extraccion.Extraer calls http.Header.Values
+      #19: internal/conector/http/http.go:130:40: http.Conector.Inicializar calls http.NewRequestWithContext
+      #20: internal/conector/http/http.go:130:40: http.Conector.Inicializar calls http.NewRequestWithContext
+      #21: internal/nucleo/fuentes/gestor.go:499:8: fuentes.Gestor.Liberar calls sync.WaitGroup.Go, which eventually calls http.ParseTime
+      #22: internal/nucleo/fuentes/gestor.go:499:8: fuentes.Gestor.Liberar calls sync.WaitGroup.Go, which eventually calls http.ParseTime
+      #23: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.ReadResponse
+      #24: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.ReadResponse
+      #25: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.Request.Write
+      #26: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.Request.Write
+      #27: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.Response.Write
+      #28: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.Response.Write
+      #29: internal/abm/servidor.go:130:12: abm.Servidor.Manejador calls http.ServeMux.Handle
+      #30: internal/abm/servidor.go:130:12: abm.Servidor.Manejador calls http.ServeMux.Handle
+      #31: internal/abm/servidor.go:103:16: abm.Servidor.Manejador calls http.ServeMux.HandleFunc
+      #32: internal/abm/servidor.go:103:16: abm.Servidor.Manejador calls http.ServeMux.HandleFunc
+      #33: cmd/abm/main.go:66:28: abm.ejecutar calls http.Server.ListenAndServe
+      #34: cmd/abm/main.go:66:28: abm.ejecutar calls http.Server.ListenAndServe
+      #35: cmd/gateway/main.go:177:22: gateway.ejecutar calls http.Server.Shutdown
+      #36: cmd/gateway/main.go:177:22: gateway.ejecutar calls http.Server.Shutdown
+      #37: internal/conector/http/http.go:114:53: http.Conector.Inicializar calls http.Transport.Clone
+      #38: internal/conector/http/http.go:114:53: http.Conector.Inicializar calls http.Transport.Clone
+      #39: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.body.Close
+      #40: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.body.Close
+      #41: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.body.Read
+      #42: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.body.Read
+      #43: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.bodyEOFSignal.Close
+      #44: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.bodyEOFSignal.Close
+      #45: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.bodyEOFSignal.Read
+      #46: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.bodyEOFSignal.Read
+      #47: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.bodyLocked.Read
+      #48: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.bodyLocked.Read
+      #49: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.bufioFlushWriter.Write
+      #50: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.bufioFlushWriter.Write
+      #51: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.cancelTimerBody.Close
+      #52: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.cancelTimerBody.Close
+      #53: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.cancelTimerBody.Read
+      #54: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.cancelTimerBody.Read
+      #55: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.checkConnErrorWriter.Write
+      #56: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.checkConnErrorWriter.Write
+      #57: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.chunkWriter.Write
+      #58: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.chunkWriter.Write
+      #59: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.connReader.Read
+      #60: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.connReader.Read
+      #61: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close, which eventually calls http.expectContinueReader.Close
+      #62: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close, which eventually calls http.expectContinueReader.Close
+      #63: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.expectContinueReader.Read
+      #64: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.expectContinueReader.Read
+      #65: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.gzipReader.Close
+      #66: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.gzipReader.Close
+      #67: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.gzipReader.Read
+      #68: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.gzipReader.Read
+      #69: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2ConnectionError.Error
+      #70: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2ConnectionError.Error
+      #71: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2ErrCode.String
+      #72: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2ErrCode.String
+      #73: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2FrameHeader.String
+      #74: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2FrameHeader.String
+      #75: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2FrameType.String
+      #76: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2FrameType.String
+      #77: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2FrameWriteRequest.String
+      #78: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2FrameWriteRequest.String
+      #79: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2GoAwayError.Error
+      #80: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2GoAwayError.Error
+      #81: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2Setting.String
+      #82: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2Setting.String
+      #83: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2SettingID.String
+      #84: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2SettingID.String
+      #85: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2StreamError.Error
+      #86: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2StreamError.Error
+      #87: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.http2bufferedWriterTimeoutWriter.Write
+      #88: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.http2bufferedWriterTimeoutWriter.Write
+      #89: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.http2chunkWriter.Write
+      #90: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.http2chunkWriter.Write
+      #91: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2connError.Error
+      #92: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2connError.Error
+      #93: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2duplicatePseudoHeaderError.Error
+      #94: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2duplicatePseudoHeaderError.Error
+      #95: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.http2gzipReader.Close
+      #96: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.http2gzipReader.Close
+      #97: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.http2gzipReader.Read
+      #98: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.http2gzipReader.Read
+      #99: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2headerFieldNameError.Error
+      #100: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2headerFieldNameError.Error
+      #101: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2headerFieldValueError.Error
+      #102: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2headerFieldValueError.Error
+      #103: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2pseudoHeaderError.Error
+      #104: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.http2pseudoHeaderError.Error
+      #105: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close, which eventually calls http.http2requestBody.Close
+      #106: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close, which eventually calls http.http2requestBody.Close
+      #107: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.http2requestBody.Read
+      #108: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.http2requestBody.Read
+      #109: internal/borde/servidor.go:136:34: borde.Registrador.Write calls http.http2responseWriter.Write
+      #110: internal/borde/servidor.go:136:34: borde.Registrador.Write calls http.http2responseWriter.Write
+      #111: internal/borde/servidor.go:129:30: borde.Registrador.WriteHeader calls http.http2responseWriter.WriteHeader
+      #112: internal/borde/servidor.go:129:30: borde.Registrador.WriteHeader calls http.http2responseWriter.WriteHeader
+      #113: herramientas/estres/ventanas/main.go:103:9: ventanas.main calls csv.Writer.Write, which eventually calls http.http2responseWriter.WriteString
+      #114: herramientas/estres/ventanas/main.go:103:9: ventanas.main calls csv.Writer.Write, which eventually calls http.http2responseWriter.WriteString
+      #115: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.http2stickyErrWriter.Write
+      #116: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.http2stickyErrWriter.Write
+      #117: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.http2transportResponseBody.Close
+      #118: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http.http2transportResponseBody.Close
+      #119: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.http2transportResponseBody.Read
+      #120: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.http2transportResponseBody.Read
+      #121: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2writeData.String
+      #122: herramientas/estres/ventanas/main.go:83:15: ventanas.main calls fmt.Fprintln, which eventually calls http.http2writeData.String
+      #123: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.loggingConn.Read
+      #124: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.loggingConn.Read
+      #125: cmd/migrar/main.go:41:13: migrar.main calls fmt.Printf, which eventually calls http.loggingConn.Write
+      #126: cmd/migrar/main.go:41:13: migrar.main calls fmt.Printf, which eventually calls http.loggingConn.Write
+      #127: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close, which eventually calls http.maxBytesReader.Close
+      #128: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close, which eventually calls http.maxBytesReader.Close
+      #129: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.maxBytesReader.Read
+      #130: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.maxBytesReader.Read
+      #131: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.onceCloseListener.Close
+      #132: internal/conector/http/http.go:412:13: http.Conector.Liberar calls sync.Once.Do, which eventually calls http.onceCloseListener.Close
+      #133: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.persistConn.Read
+      #134: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.persistConn.Read
+      #135: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.persistConnWriter.ReadFrom
+      #136: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.persistConnWriter.ReadFrom
+      #137: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.persistConnWriter.Write
+      #138: herramientas/estres/ventanas/main.go:117:19: ventanas.main calls csv.Writer.Error, which eventually calls http.persistConnWriter.Write
+      #139: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close, which eventually calls http.readTrackingBody.Close
+      #140: internal/conector/http/http.go:140:17: http.Conector.Inicializar calls http2.transportResponseBody.Close, which eventually calls http.readTrackingBody.Close
+      #141: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.readTrackingBody.Read
+      #142: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.readTrackingBody.Read
+      #143: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.readWriteCloserBody.Read
+      #144: internal/conector/http/http.go:243:27: http.Conector.ejecutar calls io.ReadAll, which calls http.readWriteCloserBody.Read
+      #145: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.response.ReadFrom
+      #146: internal/conector/http/http.go:139:9: http.Conector.Inicializar calls io.Copy, which eventually calls http.response.ReadFrom
+      #147: internal/borde/servidor.go:136:34: borde.Registrador.Write calls http.response.Write
+      #148: internal/borde/servidor.go:136:34: borde.Registrador.Write calls http.response.Write
+      #149: internal/borde/servidor.go:129:30: borde.Registrador.WriteHeader calls http.response.WriteHeader
+      #150: internal/borde/servidor.go:129:30: borde.Registrador.WriteHeader calls http.response.WriteHeader
+      #151: herramientas/estres/ventanas/main.go:103:9: ventanas.main calls csv.Writer.Write, which eventually calls http.response.WriteString
+      #152: herramientas/estres/ventanas/main.go:103:9: ventanas.main calls csv.Writer.Write, which eventually calls http.response.WriteString
+      #153: internal/borde/servidor.go:136:34: borde.Registrador.Write calls http.timeoutWriter.Write
+      #154: internal/borde/servidor.go:136:34: borde.Registrador.Write calls http.timeoutWriter.Write
+      #155: internal/borde/servidor.go:129:30: borde.Registrador.WriteHeader calls http.timeoutWriter.WriteHeader
+      #156: internal/borde/servidor.go:129:30: borde.Registrador.WriteHeader calls http.timeoutWriter.WriteHeader
+      #157: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.transportReadFromServerError.Error
+      #158: internal/nucleo/ciclo/ciclo.go:174:52: ciclo.Ciclo.Recargar calls http.transportReadFromServerError.Error
+
+Vulnerability #11: GO-2026-6600
+    Recognize yield as regexp preceder keyword in html/template
+  More info: https://pkg.go.dev/vuln/GO-2026-6600
+  Standard library
+    Found in: html/template@go1.26.8
+    Fixed in: html/template@go1.26.9
+    Example traces found:
+      #1: cmd/abm/main.go:66:28: abm.ejecutar calls http.Server.ListenAndServe, which eventually calls template.Template.Execute
+      #2: cmd/abm/main.go:66:28: abm.ejecutar calls http.Server.ListenAndServe, which eventually calls template.Template.ExecuteTemplate
+
+Vulnerability #12: GO-2026-6599
+    Reset context tracking on consecutive template expressions in html/template
+  More info: https://pkg.go.dev/vuln/GO-2026-6599
+  Standard library
+    Found in: html/template@go1.26.8
+    Fixed in: html/template@go1.26.9
+    Example traces found:
+      #1: cmd/abm/main.go:66:28: abm.ejecutar calls http.Server.ListenAndServe, which eventually calls template.Template.Execute
+      #2: cmd/abm/main.go:66:28: abm.ejecutar calls http.Server.ListenAndServe, which eventually calls template.Template.ExecuteTemplate
+
+=== Package Results ===
+
+Vulnerability #1: GO-2026-6609
+    Lack of limit on size of parsed Range headers in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6609
+  Standard library
+    Found in: net/http@go1.26.8
+    Fixed in: net/http@go1.26.9
+
+Vulnerability #2: GO-2026-6604
+    Root.Mkdir(All) can follow junctions out of the root on Windows in os
+  More info: https://pkg.go.dev/vuln/GO-2026-6604
+  Standard library
+    Found in: os@go1.26.8
+    Fixed in: os@go1.26.9
+    Platforms: windows
+
+Vulnerability #3: GO-2026-6443
+    Server panic via missing authority or Host headers in google.golang.org/grpc
+  More info: https://pkg.go.dev/vuln/GO-2026-6443
+  Module: google.golang.org/grpc
+    Found in: google.golang.org/grpc@v1.83.1
+    Fixed in: google.golang.org/grpc@v1.83.2
+
+=== Module Results ===
+
+Vulnerability #1: GO-2026-6866
+    Check all ancestor namespace transitions when rendering raw text in html in
+    golang.org/x/net
+  More info: https://pkg.go.dev/vuln/GO-2026-6866
+  Module: golang.org/x/net
+    Found in: golang.org/x/net@v0.58.0
+    Fixed in: golang.org/x/net@v0.62.0
+
+Vulnerability #2: GO-2026-6860
+    Avoid quadratic complexity when coalescing text nodes in html in
+    golang.org/x/net
+  More info: https://pkg.go.dev/vuln/GO-2026-6860
+  Module: golang.org/x/net
+    Found in: golang.org/x/net@v0.58.0
+    Fixed in: golang.org/x/net@v0.62.0
+
+Your code is affected by 12 vulnerabilities from the Go standard library.
+This scan also found 3 vulnerabilities in packages you import and 2
+vulnerabilities in modules you require, but your code doesn't appear to call
+these vulnerabilities.
+exit status 3

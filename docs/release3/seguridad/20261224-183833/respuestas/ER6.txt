@@ -1,0 +1,7 @@
+$ curl http://gateway-seguridad:8080/s/no/existe -H Authorization: Bearer <token>
+HTTP/1.1 404 Not Found
+Content-Length: 87
+Content-Type: application/json
+X-Request-Id: 7a979f0ff528696dcd92e441c3adab3c
+Date: Thu, 24 Dec 2026 21:40:10 GMT
+{"codigo":"RUTA_INEXISTENTE","mensaje":"La ruta solicitada no existe.","detalles":null}

@@ -1,0 +1,7 @@
+$ curl http://gateway-seguridad:8080/s/pg/clientes/BLOQUEADO -H Authorization: Bearer <token>
+HTTP/1.1 400 Bad Request
+Content-Length: 115
+Content-Type: application/json
+X-Request-Id: 78b05f2999281305a7243b019a2dbd7a
+Date: Sat, 31 Oct 2026 02:41:51 GMT
+{"codigo":"FALLO_SERVICIO","mensaje":"El servicio no pudo completar la operación.","detalles":"Cliente bloqueado"}

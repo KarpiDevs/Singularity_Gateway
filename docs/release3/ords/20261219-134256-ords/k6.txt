@@ -1,0 +1,6 @@
+ Container singularity_gateway-catalogo-1 Running 
+ Container singularity_gateway-ords-1 Running 
+ Container singularity_gateway-oracle-ords-1 Running 
+ Container singularity_gateway-k6-run-0e13b6ab33ad Creating 
+ Container singularity_gateway-k6-run-0e13b6ab33ad Created 
+

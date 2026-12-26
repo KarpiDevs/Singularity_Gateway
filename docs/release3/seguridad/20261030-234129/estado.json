@@ -1,0 +1,35 @@
+{
+  "origen": "base",
+  "version_snapshot": 2,
+  "version_catalogo": 2,
+  "generado_en": "2026-10-31T02:41:40.693908343Z",
+  "fuentes": [
+    {
+      "fuente_id": 1,
+      "nombre": "oracle-seg",
+      "tipo_conexion": "oracle",
+      "estado": "DISPONIBLE",
+      "nivel_verificacion": "DECLARADO",
+      "intentos": 0,
+      "referencias": 0
+    },
+    {
+      "fuente_id": 2,
+      "nombre": "postgres-seg",
+      "tipo_conexion": "postgres",
+      "estado": "DISPONIBLE",
+      "nivel_verificacion": "DECLARADO",
+      "intentos": 0,
+      "referencias": 0
+    },
+    {
+      "fuente_id": 3,
+      "nombre": "http-seg",
+      "tipo_conexion": "http",
+      "estado": "DISPONIBLE",
+      "nivel_verificacion": "DECLARADO",
+      "intentos": 0,
+      "referencias": 0
+    }
+  ]
+}

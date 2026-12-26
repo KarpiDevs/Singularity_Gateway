@@ -1,0 +1,9 @@
+brazo: gateway
+inicio: 2026-12-19T16:04:44Z
+argumentos: 
+commit: 5375465 (con cambios sin commitear)
+imagen: singularity-gateway:estres sha256:5d72c3997fefd7bdebe627ccd8b3705249daec29580243757a6b037d0518d821
+recursos: NanoCpus=1500000000 Memory=536870912
+energía: Now drawing from 'AC Power'
+fin: 2026-12-19T16:12:56Z · k6 salió con 0
+estado=running oom=false reinicios=0

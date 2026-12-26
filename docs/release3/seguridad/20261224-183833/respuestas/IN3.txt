@@ -1,0 +1,9 @@
+$ curl http://gateway-seguridad:8080/s/ora/clientes/x%27%7C%7C%28SELECT%20USER%20FROM%20DUAL%29%7C%7C%27 -H Authorization: Bearer <token>
+HTTP/1.1 200 OK
+Content-Length: 118
+Content-Type: application/json
+X-Request-Id: 3f37075da1e857fba269da125257038d
+X-Syn-Version: 1
+X-Syn-Version: 2
+Date: Thu, 24 Dec 2026 21:40:05 GMT
+{"cedula":"x'||(SELECT USER FROM DUAL)||'","inactivos":"false","canal":null,"consumidor":"1","version":1,"monto":null}

@@ -1,0 +1,9 @@
+$ curl http://gateway-seguridad:8080/s/ora/clientes/%27%20OR%20%271%27%3D%271 -H Authorization: Bearer <token>
+HTTP/1.1 200 OK
+Content-Length: 99
+Content-Type: application/json
+X-Request-Id: 9377f7ac24feb039a987a8e9295a6b6d
+X-Syn-Version: 1
+X-Syn-Version: 2
+Date: Thu, 29 Oct 2026 03:12:33 GMT
+{"cedula":"' OR '1'='1","inactivos":"false","canal":null,"consumidor":"1","version":1,"monto":null}

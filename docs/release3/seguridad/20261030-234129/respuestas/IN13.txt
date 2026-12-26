@@ -1,0 +1,7 @@
+$ curl http://gateway-seguridad:8080/s/ora/clientes/1?monto=1;DROP -H Authorization: Bearer <token>
+HTTP/1.1 400 Bad Request
+Content-Length: 87
+Content-Type: application/json
+X-Request-Id: aa5dd4abbf70a48ce3ac0e92667a1e3d
+Date: Sat, 31 Oct 2026 02:41:47 GMT
+{"codigo":"PARAMETRO_INVALIDO","mensaje":"Parámetro inválido.","detalles":"consulta"}

@@ -1,0 +1,7 @@
+$ curl -X POST http://gateway-seguridad:8080/s/ora/clientes -H Content-Type: application/json --data-raw {"a":1}
+HTTP/1.1 401 Unauthorized
+Content-Length: 88
+Content-Type: application/json
+X-Request-Id: 4169a0ecd12e31c21b96bff8decc401d
+Date: Thu, 24 Dec 2026 21:40:00 GMT
+{"codigo":"NO_AUTENTICADO","mensaje":"Credencial ausente o no válida.","detalles":null}

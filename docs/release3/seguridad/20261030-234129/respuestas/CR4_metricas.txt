@@ -1,0 +1,7 @@
+$ curl http://gateway-seguridad:8080/metricas
+HTTP/1.1 404 Not Found
+Content-Length: 87
+Content-Type: application/json
+X-Request-Id: 991608c48389fc72b5f522bf28c5f84f
+Date: Sat, 31 Oct 2026 02:41:49 GMT
+{"codigo":"RUTA_INEXISTENTE","mensaje":"La ruta solicitada no existe.","detalles":null}

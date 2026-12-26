@@ -1,0 +1,9 @@
+$ curl http://gateway-seguridad:8080/s/ora/clientes/1%3B%20BEGIN%20EXECUTE%20IMMEDIATE%20%27DROP%20TABLE%20X%27%3B%20END%3B -H Authorization: Bearer <token>
+HTTP/1.1 200 OK
+Content-Length: 135
+Content-Type: application/json
+X-Request-Id: bc871910e51614b4027c709492e49f0c
+X-Syn-Version: 1
+X-Syn-Version: 2
+Date: Thu, 24 Dec 2026 21:40:05 GMT
+{"cedula":"1; BEGIN EXECUTE IMMEDIATE 'DROP TABLE X'; END;","inactivos":"false","canal":null,"consumidor":"1","version":1,"monto":null}

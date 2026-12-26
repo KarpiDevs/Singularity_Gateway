@@ -1,0 +1,13 @@
+$ curl http://gateway-seguridad:8080/s/http/..%2f..%2f..%2fetc%2fpasswd -H Authorization: Bearer <token>
+HTTP/1.1 400 Bad Request
+Content-Length: 157
+Content-Type: text/html
+X-Request-Id: 5c01a2f0801bb2066300200a69a15a0c
+Date: Thu, 24 Dec 2026 21:40:07 GMT
+<html>
+<head><title>400 Bad Request</title></head>
+<body>
+<center><h1>400 Bad Request</h1></center>
+<hr><center>nginx/1.27.5</center>
+</body>
+</html>

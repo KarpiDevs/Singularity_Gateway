@@ -1,0 +1,7 @@
+$ curl http://gateway-seguridad:8080/s/ora/clientes/1 -H Authorization: Bearer <token>
+HTTP/1.1 401 Unauthorized
+Content-Length: 88
+Content-Type: application/json
+X-Request-Id: e19a881edd34a708d8a967ffbf01f37b
+Date: Thu, 24 Dec 2026 21:40:03 GMT
+{"codigo":"NO_AUTENTICADO","mensaje":"Credencial ausente o no válida.","detalles":null}

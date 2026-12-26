@@ -1,0 +1,8 @@
+$ curl http://gateway-seguridad:8080/s/ora/cuota/1 -H Authorization: Bearer <token>
+HTTP/1.1 429 Too Many Requests
+Content-Length: 110
+Content-Type: application/json
+Retry-After: 50
+X-Request-Id: ffeb1346f63bac1f5730ed8e98a38f04
+Date: Thu, 24 Dec 2026 21:40:11 GMT
+{"codigo":"CUOTA_EXCEDIDA","mensaje":"Se excedió la cuota de peticiones para este servicio.","detalles":null}

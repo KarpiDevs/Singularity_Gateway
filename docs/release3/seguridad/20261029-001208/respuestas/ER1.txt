@@ -1,0 +1,7 @@
+$ curl http://gateway-seguridad:8080/s/ora/clientes/SIN_TABLA -H Authorization: Bearer <token>
+HTTP/1.1 502 Bad Gateway
+Content-Length: 100
+Content-Type: application/json
+X-Request-Id: 5ad71c778a9d9dac5a00d867c82e3b57
+Date: Thu, 29 Oct 2026 03:12:36 GMT
+{"codigo":"FALLO_SERVICIO","mensaje":"El servicio no pudo completar la operación.","detalles":null}

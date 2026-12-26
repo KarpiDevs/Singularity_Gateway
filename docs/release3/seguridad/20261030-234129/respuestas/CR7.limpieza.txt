@@ -1,0 +1,11 @@
+$ curl -X POST http://gateway-seguridad:9090/recarga -H Authorization: Bearer <token>
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Sat, 31 Oct 2026 02:41:50 GMT
+Content-Length: 125
+{
+  "instante": "2026-10-31T02:41:50.535026583Z",
+  "resultado": "aplicada",
+  "version_anterior": 3,
+  "version_nueva": 4
+}

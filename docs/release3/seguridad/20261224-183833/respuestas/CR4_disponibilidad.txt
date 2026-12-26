@@ -1,0 +1,7 @@
+$ curl http://gateway-seguridad:8080/disponibilidad
+HTTP/1.1 404 Not Found
+Content-Length: 87
+Content-Type: application/json
+X-Request-Id: 1902a6a2a2f596340ff01cede5c76e60
+Date: Thu, 24 Dec 2026 21:40:08 GMT
+{"codigo":"RUTA_INEXISTENTE","mensaje":"La ruta solicitada no existe.","detalles":null}

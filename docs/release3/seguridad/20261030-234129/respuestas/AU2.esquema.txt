@@ -1,0 +1,7 @@
+$ curl http://gateway-seguridad:8080/s/ora/clientes/1 -H Authorization: Basic eyJhbGciOiJSUzI1NiIsImtpZCI6InBydWViYS0xIiwidHlwIjoiSldUIn0.eyJhdWQiOiJzaW5ndWxhcml0eS1nYXRld2F5LWRldiIsImNsaWVudF9pZCI6ImFwcC1zZWd1cmlkYWQiLCJleHAiOjE3OTM0MTUxMDEsImlhdCI6MTc5MzQxNDUwMSwiaXNzIjoiaHR0cHM6Ly9lbWlzb3IuZGV2LnNpbmd1bGFyaXR5Iiwic3ViIjoidXN1YXJpby1hcHAtc2VndXJpZGFkIn0.XZmg-bpnv2NFSkffMTglcNBFoqftr7PnngsQs9R4kFfgywR3aLd-Y-ALLb2TQeXOQfrXVgk_vQhe_hggVl4owKpFlbLBDX4_wiwe_YmzN3ZDCH6CNh65c3U1-lYmVkP5_OFW4OgsmWkI0WS22WySMlb4nHvka5_MLw_vSPHcdZmJ_BkqBQpLGnKqzwslGtJSAO7l0iFc_jON53tpfoa-7G9b-8u01C5MAxiSJo046UatVOIBWlq-wKRQV89XTUz_lGmy5iHXv-fCLpYPhuasFLYP-SL7doYq7tnVrk7dBzovvePet6NhAMP563OWGCdugXdS81fiyZMoTIn-qmCGIg
+HTTP/1.1 401 Unauthorized
+Content-Length: 88
+Content-Type: application/json
+X-Request-Id: 139ed1f88dbb66b11d87c0e08c33a035
+Date: Sat, 31 Oct 2026 02:41:45 GMT
+{"codigo":"NO_AUTENTICADO","mensaje":"Credencial ausente o no válida.","detalles":null}

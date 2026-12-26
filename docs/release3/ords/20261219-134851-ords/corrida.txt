@@ -1,0 +1,11 @@
+brazo: ords
+inicio: 2026-12-19T16:49:19Z
+argumentos: 
+commit: 5375465 (con cambios sin commitear)
+imagen: container-registry.oracle.com/database/ords:26.3.2 sha256:2baf7dae9d8f9ed7b5e51e4bce0b4cbe3acdd7b4ef805a70b1e635bca219bb4b
+recursos: NanoCpus=4000000000 Memory=2147483648
+energía: Now drawing from 'AC Power'
+calentamiento: 5,10,20,40 (30 s por escalón)
+fin: 2026-12-19T17:00:41Z · k6 salió con 0
+estado=running oom=false reinicios=0
+diagnóstico: COMPARADO_CPUS=4, JDK_JAVA_OPTIONS=-Xmx1536m (no es la cuota de comparación)

@@ -1,0 +1,7 @@
+$ curl http://gateway-seguridad:8080/s/http/
+HTTP/1.1 401 Unauthorized
+Content-Length: 88
+Content-Type: application/json
+X-Request-Id: 51815746d14e8b54016677c2051c4497
+Date: Thu, 24 Dec 2026 21:40:01 GMT
+{"codigo":"NO_AUTENTICADO","mensaje":"Credencial ausente o no válida.","detalles":null}

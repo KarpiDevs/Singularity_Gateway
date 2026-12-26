@@ -1,0 +1,7 @@
+$ curl http://gateway-seguridad:8080/vitalidad
+HTTP/1.1 404 Not Found
+Content-Length: 87
+Content-Type: application/json
+X-Request-Id: ff842b3412cca228d787c492daa288cf
+Date: Thu, 29 Oct 2026 03:12:35 GMT
+{"codigo":"RUTA_INEXISTENTE","mensaje":"La ruta solicitada no existe.","detalles":null}

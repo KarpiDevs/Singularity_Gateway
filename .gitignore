@@ -2,7 +2,26 @@
 /bin/
 *.test
 *.out
-docs/
+# Archivos de bloqueo de Word
+~$*
 # Variables locales de desarrollo y clave privada de prueba: no se versionan.
 dev.env
 herramientas/tokens/prueba/clave_privada.pem
+
+# Datos de producción de api-helios: la autorización de la organización (anexo H del libro)
+# los limita al tribunal evaluador y a los docentes responsables. No se publican; sus
+# huellas sí están en docs/evidencias/SHA256SUMS para verificar la copia entregada.
+docs/release3/instana/
+docs/L*nea base de api-helios.html
+
+# Borradores en Word que duplican fuentes Markdown versionadas
+docs/final/Informe_Final_borrador*.docx
+docs/release3/Entrega_3.docx
+
+# Originales de más de 95 MiB: se versionan partidos (scripts/evidencias.sh reconstruir)
+/docs/release3/estres/corridas/20261027-204142-incremental/gateway.log.gz
+/docs/release3/estres/corridas/20261029-005710-ruptura/gateway.log.gz
+/docs/release3/estres/corridas/20261029-005710-ruptura/k6.csv.gz
+/docs/release3/estres/corridas/20261204-010859-incremental/gateway.log.gz
+/docs/release3/estres/corridas/20261204-021648-ruptura/gateway.log.gz
+/docs/release3/estres/corridas/20261204-021648-ruptura/k6.csv.gz

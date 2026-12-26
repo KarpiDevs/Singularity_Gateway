@@ -1,0 +1,8 @@
+$ curl http://gateway-seguridad:9090/vitalidad
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Thu, 29 Oct 2026 03:12:35 GMT
+Content-Length: 23
+{
+  "estado": "vivo"
+}

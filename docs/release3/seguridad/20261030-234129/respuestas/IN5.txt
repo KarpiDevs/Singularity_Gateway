@@ -1,0 +1,9 @@
+$ curl http://gateway-seguridad:8080/s/pg/clientes/x%27%29%3B%20DROP%20TABLE%20fuente.y%3B%20-- -H Authorization: Bearer <token>
+HTTP/1.1 200 OK
+Content-Length: 80
+Content-Type: application/json
+X-Request-Id: 4fb1548a7a1b1a7f876933575ceccfdb
+X-Syn-Version: 1
+X-Syn-Version: 2
+Date: Sat, 31 Oct 2026 02:41:47 GMT
+{"cedula" : "x'); DROP TABLE fuente.y; --", "monto" : null, "inactivos" : false}

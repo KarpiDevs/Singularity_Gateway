@@ -1,0 +1,6 @@
+docs/release3/estres/corridas/20261027-204142-incremental/gateway.log.gz
+docs/release3/estres/corridas/20261029-005710-ruptura/gateway.log.gz
+docs/release3/estres/corridas/20261029-005710-ruptura/k6.csv.gz
+docs/release3/estres/corridas/20261204-010859-incremental/gateway.log.gz
+docs/release3/estres/corridas/20261204-021648-ruptura/gateway.log.gz
+docs/release3/estres/corridas/20261204-021648-ruptura/k6.csv.gz

@@ -1,0 +1,9 @@
+$ curl http://gateway-seguridad:8080/s/ora/clientes/%27%29%3B%20DROP%20TABLE%20T_ESTRES_CLIENTES%3B%20-- -H Authorization: Bearer <token>
+HTTP/1.1 200 OK
+Content-Length: 124
+Content-Type: application/json
+X-Request-Id: 7432e91dad12d16551ca8c2c018f90f1
+X-Syn-Version: 1
+X-Syn-Version: 2
+Date: Thu, 29 Oct 2026 03:12:33 GMT
+{"cedula":"'); DROP TABLE T_ESTRES_CLIENTES; --","inactivos":"false","canal":null,"consumidor":"1","version":1,"monto":null}

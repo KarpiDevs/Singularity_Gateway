@@ -1,0 +1,14 @@
+{
+  "base": "http://upstream:80",
+  "verificacion": {"ruta": "/"}
+} {
+  "conexion": {"cadena": "oracle:1521/FREEPDB1", "usuario": "seg", "clave": {"$secreto": "SING_SECRETO_ORACLE_SEG_CLAVE"}},
+  "pool": {"max_abiertas": 4, "factor_cola": 2},
+  "verificacion": {"operacion": "FUENTE.PKG_DEMO.SALUD", "forma_retorno": "TERNA", "tiempo_maximo_s": 5},
+  "modo_invocacion": "direct"
+} {
+  "conexion": {"cadena": "postgres://catalogo:5432/fuente_demo?sslmode=disable", "usuario": "seg_lector",
+               "clave": {"$secreto": "SING_SECRETO_POSTGRES_SEG_CLAVE"}},
+  "pool": {"max_abiertas": 4, "factor_cola": 2},
+  "verificacion": {"operacion": "fuente.salud"}
+}

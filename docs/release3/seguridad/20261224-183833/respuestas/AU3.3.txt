@@ -1,0 +1,7 @@
+$ curl http://gateway-seguridad:8080/s/ora/quinientos -H Authorization: Bearer <token>
+HTTP/1.1 403 Forbidden
+Content-Length: 106
+Content-Type: application/json
+X-Request-Id: 82e6416c2c297c611b08935541b66aba
+Date: Thu, 24 Dec 2026 21:40:04 GMT
+{"codigo":"SIN_PERMISO","mensaje":"La credencial no está autorizada para este servicio.","detalles":null}

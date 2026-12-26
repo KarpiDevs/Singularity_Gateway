@@ -1,0 +1,9 @@
+$ curl http://gateway-seguridad:9090/disponibilidad
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Sat, 31 Oct 2026 02:41:48 GMT
+Content-Length: 54
+{
+  "estado": "disponible",
+  "version_snapshot": 2
+}

@@ -1,0 +1,7 @@
+$ curl -X POST http://gateway-seguridad:8080/s/ora/clientes -H Authorization: Bearer <token> -H Content-Type: application/json --data-raw {"nombre":"O'Brien\"; DROP TABLE X; --","n":[1,2]}
+HTTP/1.1 201 Created
+Content-Length: 85
+Content-Type: application/json
+X-Request-Id: c124798dbe0abfa8bf6316c3bbc7eac5
+Date: Thu, 24 Dec 2026 21:40:06 GMT
+{"largo":50,"usuario":"","cuerpo":{"nombre":"O'Brien\"; DROP TABLE X; --","n":[1,2]}}

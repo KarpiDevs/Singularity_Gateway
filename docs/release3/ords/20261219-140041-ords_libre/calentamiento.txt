@@ -1,0 +1,33 @@
+ Container singularity_gateway-oracle-ords-1 Running 
+ Container singularity_gateway-catalogo-1 Running 
+ Container singularity_gateway-ords-1 Running 
+ Container singularity_gateway-k6-run-92084ca53c83 Creating 
+ Container singularity_gateway-k6-run-92084ca53c83 Created 
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......................: 2824    17.649015/s
+    checks_succeeded...................: 100.00% 2824 out of 2824
+    checks_failed......................: 0.00%   0 out of 2824
+
+    ✓ 2xx
+
+    HTTP
+    http_req_duration.......................................................: avg=8.83ms min=3.33ms med=6.72ms p(90)=16.86ms p(95)=20.92ms p(99)=27.15ms max=41.62ms
+      { expected_response:true }............................................: avg=8.83ms min=3.33ms med=6.72ms p(90)=16.86ms p(95)=20.92ms p(99)=27.15ms max=41.62ms
+    http_req_failed.........................................................: 0.00%  0 out of 2824
+    http_reqs...............................................................: 2824   17.649015/s
+
+    EXECUTION
+    iteration_duration......................................................: avg=9.14ms min=3.41ms med=6.9ms  p(90)=17.51ms p(95)=22.28ms p(99)=29.08ms max=44.72ms
+    iterations..............................................................: 2824   17.649015/s
+    vus.....................................................................: 1      min=0         max=2  
+    vus_max.................................................................: 200    min=200       max=200
+
+    NETWORK
+    data_received...........................................................: 667 kB 4.2 kB/s
+    data_sent...............................................................: 260 kB 1.6 kB/s
+
+
+

@@ -1,0 +1,56 @@
+$ curl http://gateway-seguridad:9090/estado
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Sat, 31 Oct 2026 02:41:50 GMT
+Content-Length: 1250
+{
+  "origen": "base",
+  "version_snapshot": 3,
+  "version_catalogo": 3,
+  "generado_en": "2026-10-31T02:41:50.1419515Z",
+  "ultima_recarga": {
+    "instante": "2026-10-31T02:41:50.140692Z",
+    "resultado": "aplicada",
+    "version_anterior": 2,
+    "version_nueva": 3
+  },
+  "fuentes": [
+    {
+      "fuente_id": 1,
+      "nombre": "oracle-seg",
+      "tipo_conexion": "oracle",
+      "estado": "DISPONIBLE",
+      "nivel_verificacion": "DECLARADO",
+      "intentos": 0,
+      "referencias": 0
+    },
+    {
+      "fuente_id": 2,
+      "nombre": "postgres-seg",
+      "tipo_conexion": "postgres",
+      "estado": "DISPONIBLE",
+      "nivel_verificacion": "DECLARADO",
+      "intentos": 0,
+      "referencias": 0
+    },
+    {
+      "fuente_id": 3,
+      "nombre": "http-seg",
+      "tipo_conexion": "http",
+      "estado": "DISPONIBLE",
+      "nivel_verificacion": "DECLARADO",
+      "intentos": 0,
+      "referencias": 0
+    },
+    {
+      "fuente_id": 4,
+      "nombre": "seg-intrusa",
+      "tipo_conexion": "postgres",
+      "estado": "NO_DISPONIBLE",
+      "intentos": 0,
+      "clase_fallo": "construccion",
+      "detalle_fallo": "referencia a secreto \"SING_CATALOGO_DSN\" fuera del espacio SING_SECRETO_*",
+      "referencias": 0
+    }
+  ]
+}

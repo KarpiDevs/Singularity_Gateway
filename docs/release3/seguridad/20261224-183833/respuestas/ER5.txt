@@ -1,0 +1,7 @@
+$ curl http://gateway-seguridad:8080/s/ora/quinientos -H Authorization: Bearer <token>
+HTTP/1.1 502 Bad Gateway
+Content-Length: 122
+Content-Type: application/json
+X-Request-Id: 34b3236ddbcfb3079b96890da3bd7a85
+Date: Thu, 24 Dec 2026 21:40:10 GMT
+{"codigo":"ENVELOPE_NO_CONFORME","mensaje":"La fuente devolvió una respuesta que no cumple el contrato.","detalles":null}

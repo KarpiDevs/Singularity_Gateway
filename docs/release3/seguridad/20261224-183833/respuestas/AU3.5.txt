@@ -1,0 +1,7 @@
+$ curl http://gateway-seguridad:8080/s/pg/clientes/1 -H Authorization: Bearer <token>
+HTTP/1.1 403 Forbidden
+Content-Length: 106
+Content-Type: application/json
+X-Request-Id: 889bdef25a2b729073ad709fadeb95eb
+Date: Thu, 24 Dec 2026 21:40:05 GMT
+{"codigo":"SIN_PERMISO","mensaje":"La credencial no está autorizada para este servicio.","detalles":null}
