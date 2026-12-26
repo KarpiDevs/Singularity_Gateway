@@ -1,0 +1,6 @@
+líneas: 138510 · versiones: [0 2]
+servicio          n   propio p50   propio p95   propio p99  runtime p95    total p95
+8             14748  31.521667ms  83.860459ms  117.06325ms 244.899084ms 319.496792ms  (reintentos aparte: 0)
+sin_ruta          0           0s           0s           0s           0s     55.041µs  (reintentos aparte: 0)
+CORRIDA DESCARTADA: la corrida atravesó una recarga: más de una version_snapshot (A31): [0 2]
+exit status 1

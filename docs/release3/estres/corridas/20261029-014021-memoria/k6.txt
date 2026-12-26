@@ -1,0 +1,375 @@
+ Container singularity_gateway-muestreo-1 Running 
+ Container singularity_gateway-gateway-estres-1 Running 
+ Container singularity_gateway-catalogo-1 Running 
+ Container singularity_gateway-upstream-1 Running 
+ Container singularity_gateway-oracle-1 Running 
+ Container singularity_gateway-k6-run-434bccf0b799 Creating 
+ Container singularity_gateway-k6-run-434bccf0b799 Created 
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": write tcp 172.18.0.7:52960->172.18.0.5:8080: write: connection reset by peer"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": read tcp 172.18.0.7:34884->172.18.0.5:8080: read: connection reset by peer"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": read tcp 172.18.0.7:52918->172.18.0.5:8080: read: connection reset by peer"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": read tcp 172.18.0.7:52946->172.18.0.5:8080: read: connection reset by peer"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": write tcp 172.18.0.7:34800->172.18.0.5:8080: write: connection reset by peer"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": read tcp 172.18.0.7:38484->172.18.0.5:8080: read: connection reset by peer"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": read tcp 172.18.0.7:34856->172.18.0.5:8080: read: connection reset by peer"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": write tcp 172.18.0.7:34766->172.18.0.5:8080: write: broken pipe"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": read tcp 172.18.0.7:52820->172.18.0.5:8080: read: connection reset by peer"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": read tcp 172.18.0.7:52754->172.18.0.5:8080: read: connection reset by peer"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": EOF"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:43:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial tcp 172.18.0.5:8080: connect: connection refused"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:26Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+time="2026-10-29T04:44:56Z" level=warning msg="Request Failed" error="Post \"http://gateway-estres:8080/e/largo\": dial: i/o timeout"
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{tipo:conjunto}
+    ✓ 'p(95)>=0' p(95)=0s
+
+    http_req_duration{tipo:escritura}
+    ✓ 'p(95)>=0' p(95)=0s
+
+    http_req_duration{tipo:http}
+    ✓ 'p(95)>=0' p(95)=0s
+
+    http_req_duration{tipo:largo}
+    ✓ 'p(95)>=0' p(95)=545.35ms
+
+    http_req_duration{tipo:lento}
+    ✓ 'p(95)>=0' p(95)=0s
+
+    http_req_duration{tipo:postgres}
+    ✓ 'p(95)>=0' p(95)=0s
+
+    http_req_duration{tipo:registro_unico}
+    ✓ 'p(95)>=0' p(95)=0s
+
+    http_reqs{status:0}
+    ✓ 'count>=0' count=260
+
+    http_reqs{status:200}
+    ✓ 'count>=0' count=13034
+
+    http_reqs{status:201}
+    ✓ 'count>=0' count=0
+
+    http_reqs{status:400}
+    ✓ 'count>=0' count=0
+
+    http_reqs{status:401}
+    ✓ 'count>=0' count=0
+
+    http_reqs{status:404}
+    ✓ 'count>=0' count=0
+
+    http_reqs{status:413}
+    ✓ 'count>=0' count=0
+
+    http_reqs{status:429}
+    ✓ 'count>=0' count=0
+
+    http_reqs{status:500}
+    ✓ 'count>=0' count=0
+
+    http_reqs{status:502}
+    ✓ 'count>=0' count=0
+
+    http_reqs{status:503}
+    ✓ 'count>=0' count=229
+
+    http_reqs{status:504}
+    ✓ 'count>=0' count=0
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......................: 13523  52.006327/s
+    checks_succeeded...................: 96.38% 13034 out of 13523
+    checks_failed......................: 3.61%  489 out of 13523
+
+    ✗ 2xx
+      ↳  96% — ✓ 13034 / ✗ 489
+
+    HTTP
+    http_req_duration.......................................................: avg=199.96ms min=0s     med=144.28ms p(90)=414.45ms p(95)=545.35ms p(99)=895.38ms max=3.34s  count=13523
+      { expected_response:true }............................................: avg=202.34ms min=36.7ms med=146.92ms p(90)=417.55ms p(95)=545.17ms p(99)=857.18ms max=2.61s  count=13034
+      { tipo:conjunto }.....................................................: avg=0s       min=0s     med=0s       p(90)=0s       p(95)=0s       p(99)=0s       max=0s     count=0    
+      { tipo:escritura }....................................................: avg=0s       min=0s     med=0s       p(90)=0s       p(95)=0s       p(99)=0s       max=0s     count=0    
+      { tipo:http }.........................................................: avg=0s       min=0s     med=0s       p(90)=0s       p(95)=0s       p(99)=0s       max=0s     count=0    
+      { tipo:largo }........................................................: avg=199.96ms min=0s     med=144.28ms p(90)=414.45ms p(95)=545.35ms p(99)=895.38ms max=3.34s  count=13523
+      { tipo:lento }........................................................: avg=0s       min=0s     med=0s       p(90)=0s       p(95)=0s       p(99)=0s       max=0s     count=0    
+      { tipo:postgres }.....................................................: avg=0s       min=0s     med=0s       p(90)=0s       p(95)=0s       p(99)=0s       max=0s     count=0    
+      { tipo:registro_unico }...............................................: avg=0s       min=0s     med=0s       p(90)=0s       p(95)=0s       p(99)=0s       max=0s     count=0    
+    http_req_failed.........................................................: 3.61%  489 out of 13523
+    http_reqs...............................................................: 13523  52.006327/s
+      { status:0 }..........................................................: 260    0.9999/s
+      { status:200 }........................................................: 13034  50.125747/s
+      { status:201 }........................................................: 0      0/s
+      { status:400 }........................................................: 0      0/s
+      { status:401 }........................................................: 0      0/s
+      { status:404 }........................................................: 0      0/s
+      { status:413 }........................................................: 0      0/s
+      { status:429 }........................................................: 0      0/s
+      { status:500 }........................................................: 0      0/s
+      { status:502 }........................................................: 0      0/s
+      { status:503 }........................................................: 229    0.880681/s
+      { status:504 }........................................................: 0      0/s
+
+    EXECUTION
+    iteration_duration......................................................: avg=422.84ms min=1ms    med=146.87ms p(90)=431.54ms p(95)=574.15ms p(99)=1.36s    max=30.02s count=13523
+    iterations..............................................................: 13523  52.006327/s
+    vus.....................................................................: 50     min=1            max=50
+    vus_max.................................................................: 50     min=50           max=50
+
+    NETWORK
+    data_received...........................................................: 2.3 MB 8.9 kB/s
+    data_sent...............................................................: 70 GB  268 MB/s
+
+
+

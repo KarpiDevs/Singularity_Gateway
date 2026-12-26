@@ -1,0 +1,1 @@
+CORRIDA DESCARTADA (31/10/2026): el equipo entró en reposo durante la corrida (pmset: 23:42:31–23:50:18 y 23:55:51–23:58:53, hora local) y Docker quedó congelado; ver el hueco en recursos.csv. Se repitió en 20261031-002320-memoria (1 MB) y 20261031-002804-memoria (5 MB).

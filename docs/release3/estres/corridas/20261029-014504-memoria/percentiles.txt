@@ -1,0 +1,5 @@
+CORRIDA DESCARTADA: líneas peticion_completada distintas de las peticiones enviadas (A32): 4135 líneas, 5255 enviadas
+líneas: 4135 · versiones: [1]
+servicio          n   propio p50   propio p95   propio p99  runtime p95    total p95
+8              4135  64.110208ms 135.625084ms 166.223708ms 313.860875ms 422.495375ms  (reintentos aparte: 0)
+exit status 1

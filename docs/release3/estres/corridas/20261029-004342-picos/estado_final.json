@@ -1,0 +1,44 @@
+{
+  "origen": "base",
+  "version_snapshot": 1,
+  "version_catalogo": 1,
+  "generado_en": "2026-10-29T03:43:44.494755965Z",
+  "fuentes": [
+    {
+      "fuente_id": 5,
+      "nombre": "oracle-estres",
+      "tipo_conexion": "oracle",
+      "estado": "DISPONIBLE",
+      "nivel_verificacion": "DECLARADO",
+      "intentos": 0,
+      "referencias": 0
+    },
+    {
+      "fuente_id": 6,
+      "nombre": "oracle-lento",
+      "tipo_conexion": "oracle",
+      "estado": "DISPONIBLE",
+      "nivel_verificacion": "DECLARADO",
+      "intentos": 0,
+      "referencias": 0
+    },
+    {
+      "fuente_id": 7,
+      "nombre": "postgres-estres",
+      "tipo_conexion": "postgres",
+      "estado": "DISPONIBLE",
+      "nivel_verificacion": "DECLARADO",
+      "intentos": 0,
+      "referencias": 0
+    },
+    {
+      "fuente_id": 8,
+      "nombre": "http-estres",
+      "tipo_conexion": "http",
+      "estado": "DISPONIBLE",
+      "nivel_verificacion": "DECLARADO",
+      "intentos": 0,
+      "referencias": 0
+    }
+  ]
+}

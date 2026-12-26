@@ -1,0 +1,11 @@
+perfil: memoria
+inicio: 2026-10-31T03:23:33Z
+argumentos: TAMANO_MB=1
+commit: 5375465 (con cambios sin commitear)
+imagen: sha256:04e62d206978addd0f598e849730d140921c42dd21838a4b29cc02685ae7a252
+recursos gateway: NanoCpus=2000000000 Memory=536870912
+entorno gateway: SING_TRAZAS_PROPORCION=0.10 
+energía: Now drawing from 'Battery Power'  -InternalBattery-0 (id=21561443) 76%; discharging; 4:19 remaining present: true 
+docker: 8 CPU, 8321798144 bytes, Docker Desktop
+fin: 2026-10-31T03:27:55Z · k6 salió con 0
+estado=running oom=false salida=0 reinicios=0

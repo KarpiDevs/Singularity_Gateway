@@ -1,0 +1,9 @@
+perfil: incremental
+inicio: 2026-10-27T23:41:56Z
+argumentos: 
+commit: 5375465 (con cambios sin commitear)
+imagen: sha256:460f9b4fa939f79c920dbda565c69f2a4ec831c984877661fa577cd7540aaa59
+recursos gateway: NanoCpus=2000000000 Memory=536870912
+docker: 8 CPU, 8321798144 bytes, Docker Desktop
+fin: 2026-10-28T00:03:58Z · k6 salió con 0
+estado=running oom=false salida=0 reinicios=0

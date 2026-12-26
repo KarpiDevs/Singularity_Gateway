@@ -1,0 +1,9 @@
+perfil: memoria
+inicio: 2026-10-29T04:35:51Z
+argumentos: TAMANO_MB=1
+commit: 5375465 (con cambios sin commitear)
+imagen: sha256:d82232d013f9d3a1f07d470cf94e6f3ffd2f5059332bb6f1146971d71ea75c10
+recursos gateway: NanoCpus=2000000000 Memory=536870912
+docker: 8 CPU, 8321798144 bytes, Docker Desktop
+fin: 2026-10-29T04:40:12Z · k6 salió con 0
+estado=running oom=false salida=0 reinicios=0

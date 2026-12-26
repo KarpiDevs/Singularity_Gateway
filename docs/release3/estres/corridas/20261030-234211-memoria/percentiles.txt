@@ -1,0 +1,3 @@
+líneas: 58464 · versiones: [2]
+servicio          n   propio p50   propio p95   propio p99  runtime p95    total p95
+8             54793   4.425375ms  73.478625ms 146.330125ms  93.594583ms 216.849625ms  (reintentos aparte: 0)
