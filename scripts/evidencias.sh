@@ -31,8 +31,15 @@ partir() {
       echo "partido: $f ($(ls "$f".parte-* | wc -l | tr -d ' ') partes)"
     done
   # Huellas de los originales (no de las partes), en orden estable.
+  # Se excluye lo que git ignora y no es evidencia (borradores en Word), salvo los
+  # originales partidos y los datos de producción, que sí son evidencia.
   find "$RAIZ" -type f ! -name '*.parte-*' ! -name '.DS_Store' | LC_ALL=C sort |
-    while read -r f; do sha "$f"; done > "$MANIFIESTO"
+    while read -r f; do
+      if git check-ignore -q "$f" && ! grep -qxF "$f" "$LISTA"; then
+        case "$f" in "$RAIZ"/instana/*) ;; *) continue ;; esac
+      fi
+      sha "$f"
+    done > "$MANIFIESTO"
   echo "manifiesto: $MANIFIESTO ($(wc -l < "$MANIFIESTO" | tr -d ' ') archivos)"
 }
 
