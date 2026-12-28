@@ -199,3 +199,10 @@ Pedido de la profesora: confirmar la disponibilidad de las evidencias digitales 
 - **Tamaño de partido:** 90 MiB, umbral 95 MiB (GitHub rechaza más de 100 MiB).
 - **«Lo que juega a favor»:** reparto del pico de producción en partes iguales entre las dos réplicas (≈ 260 rps cada una); no se midió el balanceo real.
 - **Datos de producción para el tribunal:** carpeta de Google Drive del autor, restringida a las cuentas institucionales de la facultad (decisión del autor, 26/12), con la serie de Instana y una copia saneada del tablero (servicios numerados por volumen, sin nombres ni códigos internos). El enlace está en 5.8 y en la tabla de disponibilidad del anexo D. El acceso por dominio es más amplio que «tribunal y docentes» del anexo H.
+
+### Presentación final actualizada (28/12)
+
+- Alineada con el libro final: 1300 rps con 0,003 % de rechazos (no «sin rechazos»), condiciones de las dos cifras del criterio y cifra de control (1,61 ms) en la diapositiva 13 y sus notas.
+- Sin numeración de decisiones ni resoluciones (pedido del autor): la diapositiva 7 y las notas hablan del «registro de decisiones»; los releases se nombran sin «R1–R3»; las referencias a secciones del libro van como «sección N».
+- Tres diapositivas de respaldo nuevas (19 a 21): qué significa aceptar la hipótesis, condiciones de carga del criterio y disponibilidad de las evidencias.
+- Se editó el `.pptx` vigente, no `herramientas/libro/presentacion.js`, que quedó desactualizado respecto del archivo (tutora, diapositiva del problema y otros cambios hechos después). La versión anterior quedó en `docs/final/Presentacion_Final_28-12_previa.pptx`.
